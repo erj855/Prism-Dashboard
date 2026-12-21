@@ -2,7 +2,7 @@
 // Synchronized with ha-bambulab-cards repository (https://github.com/greghesp/ha-bambulab-cards)
 const BAMBU_MANUFACTURER = 'Bambu Lab';
 const PRINTER_IMAGE_BASE = '/local/community/Prism-Dashboard/images/';
-const BUNDLED_PRINTER_IMAGES = ['printer-bambu-h2d.png', 'printer-bambu-h3c.png', 'printer-bambu-x1.png'];
+const BUNDLED_PRINTER_IMAGES = ['printer-bambu-h2d.png', 'printer-bambu-h3c.png', 'printer-bambu-p3c.png', 'printer-bambu-x1.png'];
 const HOTEND_RACK_MODEL = 'Hotend Rack';
 const BAMBU_PRINTER_MODELS = [
   // A-Series
@@ -13,6 +13,8 @@ const BAMBU_PRINTER_MODELS = [
   'H3C',
   // P-Series
   'P1P', 'P1S', 'P2S',
+  // P3C (Swaptek tool changer with up to 7 PrintTools, bundled AMS 3P)
+  'P3C',
   // X-Series (professional, dual-extruder flagship X2D added Apr 2026)
   'X1', 'X1C', 'X1E', 'X2D'
 ];
@@ -24,8 +26,15 @@ const BAMBU_AMS_MODELS = [
   'AMS 2 Pro',     // AMS 2 Pro (newer, for H2D etc.)
   'AMS HT',        // AMS High Temperature
   'AMS 3H',        // AMS 3H (9 slots, two drying zones, for H3C)
+  'AMS 3P',        // AMS 3P (7 slots, optional drying zone on slots 2+4, for P3C)
   'External Spool' // External spool holder
 ];
+
+// Rack AMS models (built into the Swaptek printers): report their readings per zone, never as one cabinet value
+const RACK_AMS_SLOT_COUNTS = {
+  'AMS3H': 9,
+  'AMS3P': 7
+};
 
 // Entity keys to look for (based on translation_key from ha-bambulab)
 const ENTITY_KEYS = [
@@ -84,6 +93,7 @@ class PrismBambuCard extends HTMLElement {
 
     const model = (this._hass?.devices?.[this.config?.printer]?.model || '').toUpperCase().replace(/[\s_-]/g, '');
     if (model.startsWith('H3C')) return base + 'printer-bambu-h3c.png';
+    if (model.startsWith('P3C')) return base + 'printer-bambu-p3c.png';
     if (model.startsWith('H2')) return base + 'printer-bambu-h2d.png';
     if (model.startsWith('X1')) return base + 'printer-bambu-x1.png';
     return base + 'printer-blank.jpg';
@@ -163,7 +173,7 @@ class PrismBambuCard extends HTMLElement {
             },
             {
               name: 'hotend_rack_device',
-              label: 'Hotend Rack (H3C / H2C, optional - auto-detected)',
+              label: 'Hotend Rack (H3C / P3C / H2C, optional - auto-detected)',
               selector: { device: { filter: [{ manufacturer: BAMBU_MANUFACTURER, model: HOTEND_RACK_MODEL }] } }
             },
             {
@@ -357,7 +367,7 @@ class PrismBambuCard extends HTMLElement {
             },
             {
               name: 'show_active_tool',
-              label: 'Show active PrintTool (H3C / H2C hotend rack, if available)',
+              label: 'Show active PrintTool (H3C / P3C / H2C hotend rack, if available)',
               default: true,
               selector: { boolean: {} }
             }
@@ -3817,8 +3827,12 @@ class PrismBambuCard extends HTMLElement {
 
     const isExternalSpool = amsModel.toLowerCase().includes('external spool') ||
                             amsName.toLowerCase().includes('externalspool');
-    const isAms3h = amsModel.toUpperCase().replace(/[\s_]/g, '') === 'AMS3H';
-    const minSlots = isAms3h ? 9 : 4;
+    // Rack AMS units (H3C's AMS 3H with 9 slots, P3C's AMS 3P with 7 slots)
+    const amsModelKey = amsModel.toUpperCase().replace(/[\s_]/g, '');
+    const rackSlots = RACK_AMS_SLOT_COUNTS[amsModelKey] || 0;
+    const isAms3h = amsModelKey === 'AMS3H';
+    const isAms3p = amsModelKey === 'AMS3P';
+    const minSlots = rackSlots || 4;
 
     PrismBambuCard.log(`AMS unit ${unitIndex + 1}:`, amsName, 'model:', amsModel, 'isExternalSpool:', isExternalSpool);
 
@@ -4015,18 +4029,30 @@ class PrismBambuCard extends HTMLElement {
       }
     }
 
-    // AMS 3H: the dry box is the zone with the fewest slots (6 and 8 on current units, zone numbering
-    // isn't fixed); the other zone is the rest of the AMS and fills the regular AMS info bar
+    // AMS 3H / AMS 3P: the dry box is the zone with the fewest slots (6 and 8 on current AMS 3H
+    // units, 2 and 4 with the AMS 3P's optional dryer module; zone numbering isn't fixed);
+    // the other zone is the rest of the AMS and fills the regular AMS info bar.
+    // A single zone (AMS 3P without the dryer module) describes the whole unit.
     const zones = Object.values(zoneMap).sort((a, b) => a.zone - b.zone);
     let dryZone = null;
     if (zones.length > 1) {
-      dryZone = zones.reduce((a, b) => (b.slots.length < a.slots.length ? b : a));
+      const sortedBySlots = [...zones].sort((a, b) => a.slots.length - b.slots.length);
+      const smallest = sortedBySlots[0];
+      const largest = sortedBySlots[sortedBySlots.length - 1];
+      if (smallest.slots.length > 0 && smallest.slots.length < largest.slots.length) {
+        dryZone = smallest;
+      }
       const cabinetZone = zones.find(z => z !== dryZone);
-      if (temperature === null) temperature = cabinetZone.temperature;
-      if (humidity === null) humidity = cabinetZone.humidity;
+      if (cabinetZone) {
+        if (temperature === null) temperature = cabinetZone.temperature;
+        if (humidity === null) humidity = cabinetZone.humidity;
+      }
+    } else if (zones.length === 1) {
+      if (temperature === null) temperature = zones[0].temperature;
+      if (humidity === null) humidity = zones[0].humidity;
     }
 
-    return { name: displayName, deviceId: amsDeviceId, amsData, isExternalSpool, isAms3h, zones, dryZone, temperature, humidity };
+    return { name: displayName, deviceId: amsDeviceId, amsData, isExternalSpool, isRackAms: rackSlots > 0, isAms3h, isAms3p, zones, dryZone, temperature, humidity };
   }
 
   _getAmsZoneField(translationKey, entityIdLower) {
@@ -4041,8 +4067,10 @@ class PrismBambuCard extends HTMLElement {
   }
 
   _renderAmsSlotsHtml(slots, spoolView, amsName, dryZone = null, showAmsInfo = true) {
+    // 7 slots = AMS 3P (P3C), 9 slots = AMS 3H (H3C): both get the staggered rack layout
+    const rackClass = slots.length === 7 ? 'slots-7' : (slots.length > 4 ? 'slots-9' : '');
     return `
-        <div class="ams-grid ${slots.length <= 3 ? 'slots-' + slots.length : ''} ${slots.length > 4 ? 'slots-9' : ''} ${spoolView === 'front' ? 'front-view' : ''}">
+        <div class="ams-grid ${slots.length <= 3 ? 'slots-' + slots.length : ''} ${rackClass} ${spoolView === 'front' ? 'front-view' : ''}">
             ${slots.map(slot => `
                 <div class="ams-slot ${slot.active ? 'active' : ''} ${!slot.empty ? 'clickable' : ''} ${slot.transparent ? 'transparent' : ''} ${spoolView === 'front' ? 'front-view' : ''}"
                      ${!slot.empty ? `data-slot-id="${slot.id}"
@@ -4102,8 +4130,8 @@ class PrismBambuCard extends HTMLElement {
         </div>`;
   }
 
-  // AMS 3H dry box: outline around its slots in the 9-slot grid (slot n starts at column n; even slots
-  // are the back row on top), readings as a small label on the top edge
+  // AMS 3H / AMS 3P dry box: outline around its slots in the rack grid (slot n starts at column n;
+  // even slots are the back row on top), readings as a small label on the top edge
   _renderAmsDryBoxHtml(dryZone, showAmsInfo) {
     if (!dryZone || !dryZone.slots.length) return '';
     const slots = dryZone.slots;
@@ -4164,7 +4192,7 @@ class PrismBambuCard extends HTMLElement {
         </div>`;
   }
 
-  // PrintTools (H3C Swaptek) and hotends (H2C Vortek) live on a separate "Hotend Rack" device.
+  // PrintTools (H3C / P3C Swaptek) and hotends (H2C Vortek) live on a separate "Hotend Rack" device.
   // The rack must belong to THIS printer, otherwise every Bambu card would show it (H2D/X1 have none).
   _getHotendRackDeviceId() {
     if (!this._hass || !this.config?.printer) return null;
@@ -4196,8 +4224,9 @@ class PrismBambuCard extends HTMLElement {
     return null;
   }
 
-  // H3C "PrintTool N" sensors have no translation_key (match by entity_id / friendly_name);
-  // H2C hotends use translation_key hotend_rack_hotend
+  // Swaptek PrintTools (H3C: 9, P3C: up to 7) use translation_key hotend_rack_printtool; older
+  // ha-bambulab versions had no translation_key, so also match entity_id / friendly_name ("PrintTool N").
+  // H2C hotends use translation_key hotend_rack_hotend.
   _getHotendRackTools() {
     const rackId = this._getHotendRackDeviceId();
     if (!rackId) return [];
@@ -4216,10 +4245,11 @@ class PrismBambuCard extends HTMLElement {
       if (!state) continue;
       const attr = state.attributes || {};
       const isH2c = entityInfo.translation_key === 'hotend_rack_hotend';
+      const isPrintTool = entityInfo.translation_key === 'hotend_rack_printtool';
       const match = isH2c ? null : (entityId.match(toolPattern) || (attr.friendly_name || '').match(namePattern));
-      if (!isH2c && !match) continue;
+      if (!isH2c && !isPrintTool && !match) continue;
 
-      const number = parseInt(isH2c ? attr.slot : (attr.tool ?? match[1]));
+      const number = parseInt(isH2c ? attr.slot : (attr.tool ?? match?.[1] ?? entityInfo.translation_placeholders?.tool_number));
       if (isNaN(number)) continue;
       const color = typeof attr.color === 'string' && /^#[0-9a-f]{6}/i.test(attr.color) ? attr.color.substring(0, 7) : null;
 
@@ -5079,15 +5109,13 @@ class PrismBambuCard extends HTMLElement {
         .ams-grid.hidden {
             display: none;
         }
-        /* AMS 3H as on the unit (and in Bambu Studio): back row 2/4/6/8 on top, front row 1/3/5/7/9 below.
-           Each slot spans 2 of 10 columns, so the back row sits offset between the front spools. */
+        /* Rack AMS units (AMS 3H, AMS 3P) as on the unit (and in Bambu Studio): the even slots sit in
+           the back row on top, the odd slots in the front row below. Each slot spans 2 columns, so
+           the back row sits offset between the front spools. */
+        /* AMS 3H (H3C): back row 2/4/6/8, front row 1/3/5/7/9 -> 10 columns */
         .ams-grid.slots-9 {
             grid-template-columns: repeat(10, 1fr);
             gap: 8px 6px;
-        }
-        .ams-grid.slots-9 .ams-slot {
-            padding: 6px;
-            border-radius: 12px;
         }
         .ams-grid.slots-9 .ams-slot:nth-child(odd) { grid-row: 2; }
         .ams-grid.slots-9 .ams-slot:nth-child(even) { grid-row: 1; }
@@ -5100,17 +5128,40 @@ class PrismBambuCard extends HTMLElement {
         .ams-grid.slots-9 .ams-slot:nth-child(7) { grid-column: 7 / span 2; }
         .ams-grid.slots-9 .ams-slot:nth-child(8) { grid-column: 8 / span 2; }
         .ams-grid.slots-9 .ams-slot:nth-child(9) { grid-column: 9 / span 2; }
-        .ams-grid.slots-9 .ams-type {
+        /* AMS 3P (P3C): back row 2/4/6, front row 1/3/5/7 -> 8 columns */
+        .ams-grid.slots-7 {
+            grid-template-columns: repeat(8, 1fr);
+            gap: 8px 6px;
+        }
+        .ams-grid.slots-7 .ams-slot:nth-child(odd) { grid-row: 2; }
+        .ams-grid.slots-7 .ams-slot:nth-child(even) { grid-row: 1; }
+        .ams-grid.slots-7 .ams-slot:nth-child(1) { grid-column: 1 / span 2; }
+        .ams-grid.slots-7 .ams-slot:nth-child(2) { grid-column: 2 / span 2; }
+        .ams-grid.slots-7 .ams-slot:nth-child(3) { grid-column: 3 / span 2; }
+        .ams-grid.slots-7 .ams-slot:nth-child(4) { grid-column: 4 / span 2; }
+        .ams-grid.slots-7 .ams-slot:nth-child(5) { grid-column: 5 / span 2; }
+        .ams-grid.slots-7 .ams-slot:nth-child(6) { grid-column: 6 / span 2; }
+        .ams-grid.slots-7 .ams-slot:nth-child(7) { grid-column: 7 / span 2; }
+        .ams-grid.slots-9 .ams-slot,
+        .ams-grid.slots-7 .ams-slot {
+            padding: 6px;
+            border-radius: 12px;
+        }
+        .ams-grid.slots-9 .ams-type,
+        .ams-grid.slots-7 .ams-type {
             font-size: 9px;
         }
-        .ams-grid.slots-9 .remaining-badge {
+        .ams-grid.slots-9 .remaining-badge,
+        .ams-grid.slots-7 .remaining-badge {
             font-size: 8px;
             padding: 1px 4px;
         }
-        .ams-grid.slots-9 .spool-front-label-type {
+        .ams-grid.slots-9 .spool-front-label-type,
+        .ams-grid.slots-7 .spool-front-label-type {
             font-size: 8px;
         }
-        .ams-grid.slots-9 .spool-front-label-weight {
+        .ams-grid.slots-9 .spool-front-label-weight,
+        .ams-grid.slots-7 .spool-front-label-weight {
             font-size: 7px;
         }
         /* Hotend Rack view (SVG) */
@@ -5169,7 +5220,7 @@ class PrismBambuCard extends HTMLElement {
             fill: #fb923c;
         }
 
-        /* AMS 3H dry box: outline around its slots, readings as a label on the top edge */
+        /* AMS 3H (H3C) / AMS 3P (P3C) dry box: outline around its slots, readings as a label on the top edge */
         .ams-dry-box {
             position: relative;
             margin: -3px;

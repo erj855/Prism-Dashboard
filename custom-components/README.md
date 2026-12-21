@@ -469,10 +469,11 @@ A Bambu Lab 3D printer card with AMS (Automatic Material System) support, glassm
 - ✅ **Real-Time 3D Model Build-Up**: Model preview builds up from bottom to top during printing with transparent ghost image in background
 - ✅ **Smart Status Detection**: Intelligently combines `print_status` and `stage` entities for accurate status (e.g., "Filament Change", "Pause", "Printing")
 - ✅ **Push Notifications**: Configurable notifications for print complete, pause, failed, and filament change events (multi-device support)
-- ✅ **Multi-AMS Support**: Up to 4 AMS units (AMS, AMS Lite, AMS 2 Pro, AMS HT, AMS 3H, External Spool) with tabs or stacked display
+- ✅ **Multi-AMS Support**: Up to 4 AMS units (AMS, AMS Lite, AMS 2 Pro, AMS HT, AMS 3H, AMS 3P, External Spool) with tabs or stacked display
 - ✅ **AMS Support**: Shows all 4 AMS slots per unit with color visualization
 - ✅ **H3C + AMS 3H** (requires ha-bambulab v2.4.0-beta1 or newer): The 9 AMS 3H slots are laid out like the unit: back row 2 / 4 / 6 / 8 on top, front row 1 / 3 / 5 / 7 / 9 below. The dry box (slots 6 and 8) gets an outline with its temperature and humidity on the top edge, plus the remaining time while drying (the outline turns orange). The info bar shows temperature and humidity of the rest of the AMS. The active Swaptek PrintTool is shown as an overlay pill (e.g. `T3 · 0.4`, hide with `show_active_tool: false`)
-- ✅ **Hotend Rack (H3C / H2C)**: The PrintTools come from the separate "Hotend Rack" device, which is detected automatically (or set `hotend_rack_device`). The nozzle button in the header switches the AMS area to a drawing of the rack: filament tubes in the tool's color arc into the docks, with numbered LEDs (white = docked, pulsing green = mounted, orange = hot) and the tool heads hanging below. The mounted tool shows as a dashed outline (it sits in the printhead), and each column shows the nozzle diameter, or the temperature while hot. Tap a tool for details: state, nozzle, temperature, max temperature, wear, print time, filament, AMS slot and serial
+- ✅ **P3C + AMS 3P**: The 7 AMS 3P slots are laid out like the unit: back row 2 / 4 / 6 on top, front row 1 / 3 / 5 / 7 below. When the optional AMS 3P dryer module is attached, the dry box (slots 2 and 4) gets an outline with its temperature and humidity on the top edge; without the dryer, the single AMS 3P climate zone fills the info bar. Up to 7 Swaptek PrintTools are read from the separate "Hotend Rack" device and shown in the rack view and the active PrintTool pill
+- ✅ **Hotend Rack (H3C / P3C / H2C)**: The PrintTools come from the separate "Hotend Rack" device, which is detected automatically (or set `hotend_rack_device`). The nozzle button in the header switches the AMS area to a drawing of the rack: filament tubes in the tool's color arc into the docks, with numbered LEDs (white = docked, pulsing green = mounted, orange = hot) and the tool heads hanging below. The mounted tool shows as a dashed outline (it sits in the printhead), and each column shows the nozzle diameter, or the temperature while hot. Tap a tool for details: state, nozzle, temperature, max temperature, wear, print time, filament, AMS slot and serial
 - ✅ **AMS Humidity Display**: Supports both numeric values (newer systems) and A-E levels (older systems without real sensors)
 - ✅ **Filament Type Detection**: Supports PCTG, PETG, PLA, ABS, TPU, ASA, PA-CF, PA, PC, PVA, HIPS, PP
 - ✅ **Transparent Filament Display**: Detects transparent filaments via alpha channel or keywords (e.g., "clear", "transparent") with chessboard pattern
@@ -492,7 +493,7 @@ A Bambu Lab 3D printer card with AMS (Automatic Material System) support, glassm
 **Configuration in Visual Editor:**
 
 1. **Printer Device**: Select your Bambu Lab printer device from the device list
-2. **AMS Unit 1-4** (optional): Select up to 4 AMS devices (AMS, AMS Lite, AMS 2 Pro, AMS HT, External Spool)
+2. **AMS Unit 1-4** (optional): Select up to 4 AMS devices (AMS, AMS Lite, AMS 2 Pro, AMS HT, AMS 3H, AMS 3P, External Spool)
 3. **Multi-AMS Display** (optional): Choose "Tabs" (compact, switch between units) or "Stacked" (show all units at once)
 4. **Name** (optional): Custom name for the card
 4. **Camera Entity** (optional): Camera entity for live stream
@@ -536,7 +537,7 @@ The card reads AMS data from tray entities (`sensor.*_slot_1`, `sensor.*_slot_2`
 **Images:**
 - Printer images are shipped with HACS (in `/hacsfiles/Prism-Dashboard/images/`) and survive updates, so you no longer need to upload them yourself
 - If `image` is empty (or set to `printer-blank.jpg`), the card picks the image from the printer model automatically:
-  - prism-bambu: `printer-bambu-h3c.png` (H3C), `printer-bambu-h2d.png` (H2D / H2D Pro / H2S / H2C), `printer-bambu-x1.png` (X1 / X1C / X1E)
+  - prism-bambu: `printer-bambu-h3c.png` (H3C), `printer-bambu-p3c.png` (P3C), `printer-bambu-h2d.png` (H2D / H2D Pro / H2S / H2C), `printer-bambu-x1.png` (X1 / X1C / X1E)
   - prism-creality: `printer-creality-k1.jpg` (K1 series), `printer-creality-k2.jpg` (K2 series)
   - All other models use `printer-blank.jpg`
 - You can specify a custom image path in the `image` field if needed. Store your own images outside the HACS folder (e.g. `/local/...`), because HACS replaces its folder on every update
