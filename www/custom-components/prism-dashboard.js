@@ -33947,11 +33947,14 @@ window.customCards.push({
 // Synchronized with ha-bambulab-cards repository (https://github.com/greghesp/ha-bambulab-cards)
 const BAMBU_MANUFACTURER = 'Bambu Lab';
 const PRINTER_IMAGE_BASE = '/local/community/Prism-Dashboard/images/';
-const BUNDLED_PRINTER_IMAGES = ['printer-bambu-h2d.png', 'printer-bambu-h3c.png', 'printer-bambu-p3c.png', 'printer-bambu-x1.png'];
+const BUNDLED_PRINTER_IMAGES = [
+  'printer-bambu-a1.png', 'printer-bambu-a1mini.png',
+  'printer-bambu-h2d.png', 'printer-bambu-h3c.png', 'printer-bambu-p3c.png', 'printer-bambu-x1.png'
+];
 const HOTEND_RACK_MODEL = 'Hotend Rack';
 const BAMBU_PRINTER_MODELS = [
-  // A-Series
-  'A1', 'A1 MINI', 'A1 Mini', 'A1MINI', 'A1Mini', 'A1mini',
+  // A-Series (A1 and A1 mini: open-frame, AMS Lite or external spool, no chamber heater / chamber temp)
+  'A1', 'A1 MINI', 'A1 Mini', 'A1 mini', 'A1MINI', 'A1Mini', 'A1mini',
   // H-Series (newer desktop printers)
   'H2C', 'H2D', 'H2DPRO', 'H2S',
   // H3C (Swaptek tool changer with 9 PrintTools, ha-bambulab >= v2.4.0)
@@ -33967,7 +33970,7 @@ const BAMBU_PRINTER_MODELS = [
 // AMS Models - synchronized with ha-bambulab-cards
 const BAMBU_AMS_MODELS = [
   'AMS',           // Original AMS (4 slots)
-  'AMS Lite',      // AMS Lite (4 slots, for A1)
+  'AMS Lite',      // AMS Lite (4 slots, for A1 / A1 mini; no climate sensors)
   'AMS 2 Pro',     // AMS 2 Pro (newer, for H2D etc.)
   'AMS HT',        // AMS High Temperature
   'AMS 3H',        // AMS 3H (9 slots, two drying zones, for H3C)
@@ -33983,7 +33986,7 @@ const RACK_AMS_SLOT_COUNTS = {
 
 // Entity keys to look for (based on translation_key from ha-bambulab)
 const ENTITY_KEYS = [
-  'aux_fan_speed', 'bed_temp', 'chamber_fan_speed', 'chamber_light', 'chamber_temp',
+  'aux_fan_speed', 'bed_temp', 'camera_light', 'chamber_fan_speed', 'chamber_light', 'chamber_temp',
   'cooling_fan_speed', 'cover_image', 'current_layer', 'door_open', 'humidity',
   'heatbreak_fan_speed', 'nozzle_temp', 'power', 'print_progress', 'print_status', 'remaining_time',
   'speed_profile', 'stage', 'target_bed_temp', 'target_bed_temperature',
@@ -34037,6 +34040,9 @@ class PrismBambuCard extends HTMLElement {
     }
 
     const model = (this._hass?.devices?.[this.config?.printer]?.model || '').toUpperCase().replace(/[\s_-]/g, '');
+    // A1 mini must be checked before A1 (both normalise to an "A1" prefix)
+    if (model.startsWith('A1MINI')) return base + 'printer-bambu-a1mini.png';
+    if (model.startsWith('A1')) return base + 'printer-bambu-a1.png';
     if (model.startsWith('H3C')) return base + 'printer-bambu-h3c.png';
     if (model.startsWith('P3C')) return base + 'printer-bambu-p3c.png';
     if (model.startsWith('H2')) return base + 'printer-bambu-h2d.png';
@@ -34455,6 +34461,10 @@ class PrismBambuCard extends HTMLElement {
         }
       }
     }
+    // The A1 mini reports its toolhead light as "camera_light"; treat it as the chamber light
+    if (!result['chamber_light'] && result['camera_light']) {
+      result['chamber_light'] = result['camera_light'];
+    }
     
     return result;
   }
@@ -34493,6 +34503,10 @@ class PrismBambuCard extends HTMLElement {
           result[entityId] = entityInfo;
         }
       }
+    }
+    // The A1 mini reports its toolhead light as "camera_light"; treat it as the chamber light
+    if (!result['chamber_light'] && result['camera_light']) {
+      result['chamber_light'] = result['camera_light'];
     }
     return result;
   }
@@ -34854,7 +34868,9 @@ class PrismBambuCard extends HTMLElement {
     };
     
     updatePill('part-fan', `${data.partFanSpeed}%`);
-    updatePill('aux-fan', `${data.auxFanSpeed}%`);
+    if (data.auxFanSpeed !== null && data.auxFanSpeed !== undefined) {
+      updatePill('aux-fan', `${data.auxFanSpeed}%`);
+    }
     if (data.activeTool) {
       updatePill('active-tool', this._formatActiveTool(data.activeTool));
       const toolIcon = this.shadowRoot.querySelector('[data-pill="active-tool"] .pill-icon-container ha-icon');
@@ -34934,7 +34950,9 @@ class PrismBambuCard extends HTMLElement {
     // Update temperatures
     updatePill('nozzle-temp', `${Math.round(data.nozzleTemp)}°`);
     updatePill('bed-temp', `${Math.round(data.bedTemp)}°`);
-    updatePill('chamber-temp', `${Math.round(data.chamberTemp)}°`);
+    if (data.chamberTemp !== null && data.chamberTemp !== undefined) {
+      updatePill('chamber-temp', `${Math.round(data.chamberTemp)}°`);
+    }
     if (data.customTemp !== null) {
       updatePill('custom-temp', `${Math.round(data.customTemp)}°`);
     }
@@ -36477,6 +36495,7 @@ class PrismBambuCard extends HTMLElement {
                 </div>
               </div>
               
+              ${data.chamberTemp !== null && data.chamberTemp !== undefined ? `
               <div class="prism-info-stat">
                 <div class="prism-info-stat-icon chamber">
                   <ha-icon icon="mdi:thermometer" style="width:14px;height:14px;"></ha-icon>
@@ -36486,6 +36505,7 @@ class PrismBambuCard extends HTMLElement {
                   <div class="prism-info-stat-value" data-field="chamber">${Math.round(data.chamberTemp)}°</div>
                 </div>
               </div>
+              ` : ''}
               
               <div class="prism-info-status">
                 <div class="prism-info-status-dot"></div>
@@ -36773,7 +36793,9 @@ class PrismBambuCard extends HTMLElement {
       if (bedValue) bedValue.innerHTML = `${Math.round(newData.bedTemp)}° <span class="target">/ ${Math.round(newData.targetBedTemp)}°</span>`;
       
       const chamberValue = overlay.querySelector('[data-field="chamber"]');
-      if (chamberValue) chamberValue.textContent = `${Math.round(newData.chamberTemp)}°`;
+      if (chamberValue && newData.chamberTemp !== null && newData.chamberTemp !== undefined) {
+        chamberValue.textContent = `${Math.round(newData.chamberTemp)}°`;
+      }
       
       // Update status
       const statusText = overlay.querySelector('[data-field="status"]');
@@ -37777,6 +37799,9 @@ class PrismBambuCard extends HTMLElement {
     const rackSlots = RACK_AMS_SLOT_COUNTS[amsModelKey] || 0;
     const isAms3h = amsModelKey === 'AMS3H';
     const isAms3p = amsModelKey === 'AMS3P';
+    // The AMS Lite (A1 / A1 mini) has no temperature, humidity or drying hardware; any such
+    // readings surfaced on its device are not real, so they are ignored below
+    const isAmsLite = amsModelKey === 'AMSLITE';
     const minSlots = rackSlots || 4;
 
     PrismBambuCard.log(`AMS unit ${unitIndex + 1}:`, amsName, 'model:', amsModel, 'isExternalSpool:', isExternalSpool);
@@ -37920,54 +37945,57 @@ class PrismBambuCard extends HTMLElement {
     let humidity = null;
     const zoneMap = {};
 
-    for (const entityId in this._hass.entities) {
-      const entityInfo = this._hass.entities[entityId];
-      if (entityInfo.device_id !== amsDeviceId) continue;
+    // AMS Lite has no climate hardware (see above); skip its sensors entirely
+    if (!isAmsLite) {
+      for (const entityId in this._hass.entities) {
+        const entityInfo = this._hass.entities[entityId];
+        if (entityInfo.device_id !== amsDeviceId) continue;
 
-      const state = this._hass.states[entityId];
-      const eidLower = entityId.toLowerCase();
-      const tk = entityInfo.translation_key?.toLowerCase() || '';
+        const state = this._hass.states[entityId];
+        const eidLower = entityId.toLowerCase();
+        const tk = entityInfo.translation_key?.toLowerCase() || '';
 
-      // AMS 3H: measurements are reported per drying zone, never for the whole unit
-      const zoneField = this._getAmsZoneField(tk, eidLower);
-      if (zoneField) {
-        const attr = state?.attributes || {};
-        const zoneMatch = eidLower.match(/zone_(\d+)/);
-        const zoneNum = parseInt(attr.zone ?? (attr.zone_id !== undefined ? attr.zone_id + 1 : zoneMatch?.[1]));
-        if (isNaN(zoneNum)) continue;
-        const zone = zoneMap[zoneNum] || (zoneMap[zoneNum] = {
-          zone: zoneNum, slots: [], temperature: null, humidity: null, dryTime: null, entityIds: {}
-        });
-        if (Array.isArray(attr.slots) && attr.slots.length) zone.slots = attr.slots.map(Number);
-        zone.entityIds[zoneField] = entityId;
-        const v = parseFloat(state?.state);
-        if (!isNaN(v)) zone[zoneField] = v;
-        continue;
-      }
-
-      if ((eidLower.includes('temperature') || tk.includes('temperature') ||
-           eidLower.includes('temp') || tk.includes('temp')) &&
-          !eidLower.includes('nozzle') && !eidLower.includes('bed')) {
-        const v = parseFloat(state?.state);
-        if (!isNaN(v) && state?.state !== 'unavailable' && state?.state !== 'unknown') {
-          temperature = v;
+        // AMS 3H: measurements are reported per drying zone, never for the whole unit
+        const zoneField = this._getAmsZoneField(tk, eidLower);
+        if (zoneField) {
+          const attr = state?.attributes || {};
+          const zoneMatch = eidLower.match(/zone_(\d+)/);
+          const zoneNum = parseInt(attr.zone ?? (attr.zone_id !== undefined ? attr.zone_id + 1 : zoneMatch?.[1]));
+          if (isNaN(zoneNum)) continue;
+          const zone = zoneMap[zoneNum] || (zoneMap[zoneNum] = {
+            zone: zoneNum, slots: [], temperature: null, humidity: null, dryTime: null, entityIds: {}
+          });
+          if (Array.isArray(attr.slots) && attr.slots.length) zone.slots = attr.slots.map(Number);
+          zone.entityIds[zoneField] = entityId;
+          const v = parseFloat(state?.state);
+          if (!isNaN(v)) zone[zoneField] = v;
+          continue;
         }
-      }
 
-      if (eidLower.includes('humidity') || tk.includes('humidity')) {
-        const sv = state?.state;
-        const uom = state?.attributes?.unit_of_measurement;
-        if (/^[A-E]$/i.test(sv)) {
-          humidity = sv.toUpperCase();
-        } else {
-          const hv = parseFloat(sv);
-          if (!isNaN(hv) && sv !== 'unavailable' && sv !== 'unknown') {
-            if (uom === '%' || uom === 'percent') {
-              humidity = hv;
-            } else if (hv >= 1 && hv <= 5 && Number.isInteger(hv)) {
-              humidity = ['A', 'B', 'C', 'D', 'E'][hv - 1];
-            } else {
-              humidity = hv;
+        if ((eidLower.includes('temperature') || tk.includes('temperature') ||
+             eidLower.includes('temp') || tk.includes('temp')) &&
+            !eidLower.includes('nozzle') && !eidLower.includes('bed')) {
+          const v = parseFloat(state?.state);
+          if (!isNaN(v) && state?.state !== 'unavailable' && state?.state !== 'unknown') {
+            temperature = v;
+          }
+        }
+
+        if (eidLower.includes('humidity') || tk.includes('humidity')) {
+          const sv = state?.state;
+          const uom = state?.attributes?.unit_of_measurement;
+          if (/^[A-E]$/i.test(sv)) {
+            humidity = sv.toUpperCase();
+          } else {
+            const hv = parseFloat(sv);
+            if (!isNaN(hv) && sv !== 'unavailable' && sv !== 'unknown') {
+              if (uom === '%' || uom === 'percent') {
+                humidity = hv;
+              } else if (hv >= 1 && hv <= 5 && Number.isInteger(hv)) {
+                humidity = ['A', 'B', 'C', 'D', 'E'][hv - 1];
+              } else {
+                humidity = hv;
+              }
             }
           }
         }
@@ -37997,7 +38025,11 @@ class PrismBambuCard extends HTMLElement {
       if (humidity === null) humidity = zones[0].humidity;
     }
 
-    return { name: displayName, deviceId: amsDeviceId, amsData, isExternalSpool, isRackAms: rackSlots > 0, isAms3h, isAms3p, zones, dryZone, temperature, humidity };
+    return {
+      name: displayName, deviceId: amsDeviceId, amsData, isExternalSpool,
+      isRackAms: rackSlots > 0, isAms3h, isAms3p, isAmsLite,
+      zones, dryZone, temperature, humidity
+    };
   }
 
   _getAmsZoneField(translationKey, entityIdLower) {
@@ -38506,13 +38538,16 @@ class PrismBambuCard extends HTMLElement {
     const targetNozzleTemp = this.getEntityValue('target_nozzle_temp') || this.getEntityValue('target_nozzle_temperature');
     const bedTemp = this.getEntityValue('bed_temp');
     const targetBedTemp = this.getEntityValue('target_bed_temp') || this.getEntityValue('target_bed_temperature');
-    const chamberTemp = this.getEntityValue('chamber_temp');
+    // Optional hardware (A1 / A1 mini have no chamber temperature, aux fan or chamber fan).
+    // Missing entities become null so the card hides those pills instead of showing 0.
+    const hasEntity = key => !!this._deviceEntities[key]?.entity_id;
+    const chamberTemp = hasEntity('chamber_temp') ? this.getEntityValue('chamber_temp') : null;
     
     // Fans
     const partFanSpeed = this.getEntityValue('cooling_fan_speed');
-    const auxFanSpeed = this.getEntityValue('aux_fan_speed');
-    const chamberFanSpeed = this.getEntityValue('chamber_fan_speed');
-    const heatbreakFanSpeed = this.getEntityValue('heatbreak_fan_speed');
+    const auxFanSpeed = hasEntity('aux_fan_speed') ? this.getEntityValue('aux_fan_speed') : null;
+    const chamberFanSpeed = hasEntity('chamber_fan_speed') ? this.getEntityValue('chamber_fan_speed') : null;
+    const heatbreakFanSpeed = hasEntity('heatbreak_fan_speed') ? this.getEntityValue('heatbreak_fan_speed') : null;
     
     // Layer info (only show when printing)
     let currentLayer = 0;
@@ -40569,7 +40604,7 @@ class PrismBambuCard extends HTMLElement {
                         </div>
                     </div>
                     ` : ''}
-                    ${data.showAuxFan ? `
+                    ${data.showAuxFan && data.auxFanSpeed !== null && data.auxFanSpeed !== undefined ? `
                     <div class="overlay-pill" data-pill="aux-fan">
                         <div class="pill-icon-container"><ha-icon icon="mdi:weather-windy"></ha-icon></div>
                         <div class="pill-content">
@@ -40644,7 +40679,7 @@ class PrismBambuCard extends HTMLElement {
                         </div>
                     </div>
                     ` : ''}
-                    ${data.showChamberTemp ? `
+                    ${data.showChamberTemp && data.chamberTemp !== null && data.chamberTemp !== undefined ? `
                     <div class="overlay-pill right" data-pill="chamber-temp">
                         <div class="pill-icon-container"><ha-icon icon="mdi:thermometer" style="color: #4ade80;"></ha-icon></div>
                         <div class="pill-content">
