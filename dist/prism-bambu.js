@@ -4101,8 +4101,8 @@ class PrismBambuCard extends HTMLElement {
   _renderAmsSlotsHtml(slots, spoolView, amsName, dryZone = null, showAmsInfo = true) {
     // 7 slots = AMS 3P (P3C), 9 slots = AMS 3H (H3C): both get the staggered rack layout
     const rackClass = slots.length === 7 ? 'slots-7' : (slots.length > 4 ? 'slots-9' : '');
-    return `
-        <div class="ams-grid ${slots.length <= 3 ? 'slots-' + slots.length : ''} ${rackClass} ${spoolView === 'front' ? 'front-view' : ''}">
+    const gridClass = `ams-grid ${slots.length <= 3 ? 'slots-' + slots.length : ''} ${rackClass} ${spoolView === 'front' ? 'front-view' : ''}`;
+    const gridInner = `
             ${slots.map(slot => `
                 <div class="ams-slot ${slot.active ? 'active' : ''} ${!slot.empty ? 'clickable' : ''} ${slot.transparent ? 'transparent' : ''} ${spoolView === 'front' ? 'front-view' : ''}"
                      ${!slot.empty ? `data-slot-id="${slot.id}"
@@ -4159,7 +4159,26 @@ class PrismBambuCard extends HTMLElement {
                 </div>
             `).join('')}
             ${slots.length > 4 ? this._renderAmsDryBoxHtml(dryZone, showAmsInfo) : ''}
+    `;
+
+    // AMS 3P (P3C): keep the two staggered rack rows, but fit them into the height of a regular
+    // single-row AMS so the card ends up exactly as tall as a card with a 4-slot AMS (A1, X1, ...).
+    // The hidden 4-slot sizer uses the regular grid CSS and defines the row height; the rack grid
+    // is laid over it.
+    if (rackClass === 'slots-7') {
+      const frontClass = spoolView === 'front' ? 'front-view' : '';
+      const sizerSlot = spoolView === 'front'
+        ? `<div class="ams-slot front-view"><div class="ams-info"><div class="ams-type">&nbsp;</div></div></div>`
+        : `<div class="ams-slot"><div class="spool-visual"><div class="spool-center"></div></div><div class="ams-info"><div class="ams-type">&nbsp;</div></div></div>`;
+      return `
+        <div class="ams-rack-wrap">
+            <div class="ams-grid ams-rack-sizer ${frontClass}" aria-hidden="true">${[0, 1, 2, 3].map(() => sizerSlot).join('')}</div>
+            <div class="${gridClass} rack-overlay">${gridInner}</div>
         </div>`;
+    }
+
+    return `
+        <div class="${gridClass}">${gridInner}</div>`;
   }
 
   // AMS 3H / AMS 3P dry box: outline around its slots in the rack grid (slot n starts at column n;
@@ -5198,6 +5217,61 @@ class PrismBambuCard extends HTMLElement {
         .ams-grid.slots-9 .spool-front-label-weight,
         .ams-grid.slots-7 .spool-front-label-weight {
             font-size: 7px;
+        }
+        /* AMS 3P (P3C): the two staggered rack rows are fitted into the height of a regular
+           single-row AMS so a P3C card is exactly as tall as a card with a 4-slot AMS. The hidden
+           sizer is a regular 4-slot grid (same CSS as the 4-slot layout) that defines the height;
+           the rack grid is overlaid on top of it. */
+        .ams-rack-wrap {
+            position: relative;
+            margin-bottom: 24px;
+        }
+        .ams-rack-sizer {
+            visibility: hidden;
+            pointer-events: none;
+            margin-bottom: 0;
+        }
+        .ams-rack-wrap > .ams-grid.rack-overlay {
+            position: absolute;
+            inset: 0;
+            margin-bottom: 0;
+            height: 100%;
+            gap: 6px;
+            grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .ams-grid.slots-7.rack-overlay .ams-slot {
+            aspect-ratio: auto;
+            box-sizing: border-box;
+            height: 100%;
+            min-height: 0;
+            padding: 3px 6px;
+            gap: 1px;
+            justify-content: center;
+        }
+        .ams-grid.slots-7.rack-overlay .spool-visual {
+            flex: 1 1 0;
+            min-height: 0;
+            height: auto;
+            width: auto;
+            max-width: 100%;
+            aspect-ratio: 1 / 1;
+            padding-bottom: 0;
+            align-self: center;
+        }
+        .ams-grid.slots-7.rack-overlay .ams-info {
+            flex: 0 0 auto;
+            width: auto;
+            padding-top: 4px;
+            line-height: 1;
+        }
+        .ams-grid.slots-7.rack-overlay .ams-type {
+            font-size: 8px;
+            line-height: 1;
+        }
+        .ams-grid.slots-7.rack-overlay .remaining-badge {
+            font-size: 7px;
+            padding: 0 3px;
+            bottom: -5px;
         }
         /* Hotend Rack view (SVG) */
         .tool-rack {
