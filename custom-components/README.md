@@ -447,7 +447,7 @@ A Bambu Lab 3D printer card with AMS (Automatic Material System) support, glassm
   name: Bambu Lab Printer
   camera_entity: camera.x1c_1_kamera  # Optional: Camera Entity
   camera_live_stream: true  # Optional: Enable live camera stream
-  show_cover_image: true  # Optional: Show 3D model preview with build-up effect
+  cover_preview_mode: auto  # Optional: auto (default - only while printing/paused), always, never
   cover_image_entity: image.x1c_1_titelbild  # Optional: Entity for 3D model preview
   image: /local/custom-components/images/prism-bambu-pic.png  # Optional: .png or .jpg
   # Push Notifications (optional)
@@ -498,8 +498,8 @@ A Bambu Lab 3D printer card with AMS (Automatic Material System) support, glassm
 3. **Multi-AMS Display** (optional): Choose "Tabs" (compact, switch between units) or "Stacked" (show all units at once)
 4. **Name** (optional): Custom name for the card
 4. **Camera Entity** (optional): Camera entity for live stream
-5. **Show Cover Image** (optional): Enable 3D model preview with real-time build-up effect
-6. **Cover Image Entity** (optional): Select entity for 3D model preview (e.g., `image.x1c_1_titelbild`)
+5. **Model Preview Mode** (optional): `auto` (default – only while printing / paused), `always`, or `never`
+6. **Cover Image Entity** (optional): Select entity for 3D model preview (auto-detected from the printer device, e.g. `image.p3c_cover_image`)
 7. **Image** (optional): Path to printer image (`.png` or `.jpg`)
 
 **Notifications Configuration (Expandable Section):**
@@ -547,13 +547,16 @@ The card reads AMS data from tray entities (`sensor.*_slot_1`, `sensor.*_slot_2`
 
 **3D Model Preview with Real-Time Build-Up:**
 
-The card features a unique visual enhancement that shows the actual 3D model preview building up in real-time as the print progresses:
+When a print starts, the slicer's plate preview (the ha-bambulab cover image entity, e.g. `image.p3c_cover_image`) is overlaid on the printer image, centred on the square printer picture. Placement is tuned per bundled model (P3C on the lower build plate, A1 / A1 mini at the open-frame bed, H3C and X1 family), so the preview sits on the print bed instead of floating over the chamber.
 
-- **Ghost Image**: Semi-transparent model preview in the background (visible when idle)
-- **Progressive Build-Up**: The model "builds" from bottom to top matching print progress (0-100%)
-- **Shape-Conforming Glow**: Active printing shows a glow effect that follows the actual model shape (not rectangular)
-- **Automatic Detection**: Uses `image.printer_titelbild` entity from Bambu Lab integration
-- **Idle State**: Ghost image becomes darker when printer is idle
+- **Shown automatically while printing**: no `show_cover_image` option is required anymore. The preview appears as soon as the printer is preparing / printing / paused, and is hidden again when the print finishes or the printer is idle
+- **Mode selection**: `cover_preview_mode: auto` (default), `always` (also show the dimmed ghost when idle), `never` (hide). The old `show_cover_image: true / false` values are still honoured
+- **Entity auto-detection**: finds the printer's `cover_image` (or localised `titelbild`) image entity automatically; override with `cover_image_entity`
+- **Live updates**: the preview URL is versioned with the image entity's `image_last_updated`, so a new plate preview is fetched when the next print starts, and the DOM is rebuilt when the preview becomes available mid-print
+- **Progressive Build-Up**: the model "builds" from bottom to top matching print progress (0-100%)
+- **Shape-Conforming Glow**: active printing shows a glow effect that follows the actual model shape (not rectangular)
+- **Paused State**: yellow glow while the print is paused
+- **Requirement**: the ha-bambulab cover image entity only has a picture when the integration is connected via Bambu Cloud, or has FTP enabled
 
 **Smart Status Detection:**
 
@@ -637,6 +640,51 @@ automation:
 
 **ha-bambulab Integration:**
 The card is compatible with the [ha-bambulab Integration](https://github.com/greghesp/ha-bambulab) and works like the [official Bambu Lab Cards](https://github.com/greghesp/ha-bambulab-cards).
+
+---
+
+### prism-dryer
+
+A filament dryer card with a clear 3-tier dryer illustration (three filament spools, transparent lid, white base with knob and rocker panel). It controls the three dryer switches (**制热 / 风扇 / 干燥**) and the target temperature, and shows the current temperature from the dryer's temperature sensor.
+
+**Usage:**
+
+```yaml
+type: custom:prism-dryer
+name: 烘干机
+temperature_sensor: sensor.dryer_temperature        # current temperature
+temperature_control: number.dryer_target_temperature # target: number.* / input_number.* / climate.*
+heating_switch: switch.dryer_heating                # 制热开关
+fan_switch: switch.dryer_fan                        # 风扇开关
+drying_switch: switch.dryer_drying                  # 干燥开关
+# Optional
+humidity_sensor: sensor.dryer_humidity
+min_temp: 35          # Optional, defaults to the control entity's min / 30
+max_temp: 75          # Optional, defaults to the control entity's max / 80
+temp_step: 5          # Optional, defaults to the control entity's step / 1
+```
+
+**Entity options:**
+
+| Option | Domain | Description |
+| --- | --- | --- |
+| `temperature_sensor` | `sensor` | Current dryer temperature (displayed in the header and on the knob scale) |
+| `temperature_control` | `number`, `input_number`, `climate` | Target temperature. `number` / `input_number` use `set_value`, `climate` uses `climate.set_temperature` and also provides `current_temperature` as a sensor fallback |
+| `heating_switch` | `switch`, `input_boolean` | 制热 switch – toggled via `homeassistant.toggle` |
+| `fan_switch` | `switch`, `input_boolean` | 风扇 switch |
+| `drying_switch` | `switch`, `input_boolean` | 干燥 switch |
+| `humidity_sensor` | `sensor` | Optional – adds a humidity chip in the stage corner |
+
+**Features:**
+- ✅ **3-tier dryer artwork**: transparent chamber, red / gold / green spools on perforated trays, white base with red rocker, LED and temperature knob, drawn as inline SVG (no image upload needed)
+- ✅ **Three switch tiles**: 制热 / 风扇 / 干燥 with live on/off state, coloured glow when on, disabled/离线 state when an entity is unavailable
+- ✅ **Live status animations**: warm chamber glow and rising heat waves when heating, spinning fan emblem when the fan runs, green indicator when drying; all animations respect `prefers-reduced-motion`
+- ✅ **Temperature control**: `−` / `+` buttons (step configurable), slider with live preview while dragging, and the panel knob rotates to the target temperature ratio
+- ✅ **Temperature readout**: current temperature from the sensor (one decimal, unit from the entity)
+- ✅ **Resilient**: missing/unavailable entities show `--` / `离线` instead of breaking the card; works with `number`, `input_number` and `climate` target entities
+- ✅ **Visual editor**: every entity picker is filtered to the right domains
+
+**Status text logic:** 干燥中 · 制热 → 干燥中 → 制热中 → 风扇运行 → 待机.
 
 ---
 

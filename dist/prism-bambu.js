@@ -105,6 +105,68 @@ class PrismBambuCard extends HTMLElement {
     return base + 'printer-blank.jpg';
   }
 
+  // Find the ha-bambulab cover image entity (slicer preview of the current / last plate)
+  _getCoverImageEntity() {
+    const configured = this.config?.cover_image_entity;
+    if (configured && configured.startsWith('image.')) return configured;
+
+    const mapped = this._deviceEntities?.['cover_image'] || this._deviceEntities?.['titelbild'];
+    if (mapped?.entity_id?.startsWith('image.')) return mapped.entity_id;
+
+    // Scan the entity registry for an image entity on this printer. The translation key or the
+    // entity id can be localised (e.g. German "titelbild"), so match both loosely.
+    const entities = this._hass?.entities || {};
+    const deviceId = this.config?.printer;
+    for (const entityId in entities) {
+      const info = entities[entityId];
+      if (!info || info.platform !== 'bambu_lab' || info.device_id !== deviceId) continue;
+      if (!entityId.startsWith('image.')) continue;
+      const key = String(info.translation_key || '').toLowerCase();
+      const id = entityId.toLowerCase();
+      if (key === 'cover_image' || key === 'titelbild' || id.includes('cover_image') || id.includes('titelbild')) {
+        return entityId;
+      }
+    }
+    return null;
+  }
+
+  // Build the entity_picture URL for the cover image; returns null while no preview is available
+  _getCoverImageUrl(entityId) {
+    if (!entityId) return null;
+    const state = this._hass?.states?.[entityId];
+    if (!state || state.state === 'unavailable' || state.state === 'unknown') return null;
+
+    let url = state.attributes?.entity_picture || null;
+    if (!url && state.attributes?.access_token) {
+      url = `/api/image_proxy/${entityId}?token=${state.attributes.access_token}`;
+    }
+    if (!url) return null;
+
+    const isAbsolute = /^(https?:)?\/\//.test(url);
+    if (!isAbsolute && !url.startsWith('/')) url = '/' + url;
+    if (!isAbsolute) {
+      // Image entity state is image_last_updated: use it as a cache key so a new plate
+      // preview is fetched even while the proxy token stays the same.
+      url += `${url.includes('?') ? '&' : '?'}v=${encodeURIComponent(state.state)}`;
+    }
+    return url;
+  }
+
+  // Model preview placement, relative to the square printer image (bundled images are 1024x1024)
+  _getCoverPreviewLayout() {
+    const img = String(this._getPrinterImage() || '').toLowerCase();
+    if (img.includes('printer-bambu-p3c')) return { bottom: '9%', width: '30%', maxWidth: '128px' };
+    if (img.includes('printer-bambu-a1mini')) return { bottom: '20%', width: '33%', maxWidth: '136px' };
+    if (img.includes('printer-bambu-a1')) return { bottom: '20%', width: '35%', maxWidth: '146px' };
+    if (img.includes('printer-bambu-h3c')) return { bottom: '29%', width: '34%', maxWidth: '138px' };
+    return { bottom: '29%', width: '38%', maxWidth: '150px' };
+  }
+
+  _getCoverPreviewStyle() {
+    const layout = this._getCoverPreviewLayout();
+    return `--cover-bottom: ${layout.bottom}; --cover-width: ${layout.width}; --cover-max-width: ${layout.maxWidth};`;
+  }
+
   static getConfigForm() {
     // Build filter for printer device selector
     const printerFilterCombinations = BAMBU_PRINTER_MODELS.map(model => ({
@@ -232,9 +294,17 @@ class PrismBambuCard extends HTMLElement {
           selector: { text: {} }
         },
         {
-          name: 'show_cover_image',
-          label: 'Show 3D model preview (Titelbild) with print progress',
-          selector: { boolean: {} }
+          name: 'cover_preview_mode',
+          label: 'Model preview on the printer image',
+          selector: {
+            select: {
+              options: [
+                { value: 'auto', label: 'Auto - while printing or paused (default)' },
+                { value: 'always', label: 'Always - also show dimmed when idle' },
+                { value: 'never', label: 'Never' }
+              ]
+            }
+          }
         },
         {
           name: 'cover_image_entity',
@@ -855,7 +925,9 @@ class PrismBambuCard extends HTMLElement {
     const data = this.getPrinterData();
     const dryingZones = (data.amsUnits || []).map(u => (u.zones || []).map(z => (z.dryTime > 0 ? 1 : 0)).join('')).join('|');
     const toolStates = (data.rackTools || []).map(t => `${t.number}:${t.state}`).join(',');
-    const newStatus = `${data.isIdle}-${data.isPrinting}-${data.isPaused}-${!!data.chamberLightEntity}-${!!data.cameraEntity}-${!!data.powerSwitch}-${data.isPowerOn}-${dryingZones}-${!!data.activeTool}-${toolStates}-${this._showToolRack}`;
+    // showCoverImage in the signature so the preview is mounted/unmounted when a print starts
+    // (or the cover image entity becomes available) while the status itself does not change
+    const newStatus = `${data.isIdle}-${data.isPrinting}-${data.isPaused}-${!!data.chamberLightEntity}-${!!data.cameraEntity}-${!!data.powerSwitch}-${data.isPowerOn}-${dryingZones}-${!!data.activeTool}-${toolStates}-${this._showToolRack}-${!!data.showCoverImage}`;
     
     // Check for status changes and send notifications
     if (!firstTime) {
@@ -4700,46 +4772,22 @@ class PrismBambuCard extends HTMLElement {
     // Debug: Log camera entity
     PrismBambuCard.log('Camera entity:', cameraEntity, 'Has image:', !!cameraImage);
     
-    // Cover image (Titelbild / 3D model preview) - auto-detect or use config
-    let coverImageEntity = this.config.cover_image_entity;
-    if (!coverImageEntity) {
-      // Try to find cover_image entity from device entities
-      const coverImageInfo = this._deviceEntities['cover_image'] || this._deviceEntities['titelbild'];
-      if (coverImageInfo?.entity_id?.startsWith('image.')) {
-        coverImageEntity = coverImageInfo.entity_id;
-      } else {
-        // Fallback: Search all device entities for one starting with 'image.' and containing titelbild/cover
-        for (const key in this._deviceEntities) {
-          const info = this._deviceEntities[key];
-          if (info?.entity_id?.startsWith('image.') && 
-              (info.entity_id.toLowerCase().includes('titelbild') || 
-               info.entity_id.toLowerCase().includes('cover'))) {
-            coverImageEntity = info.entity_id;
-            break;
-          }
-        }
-      }
-    }
-    // Verify the cover image entity is from image domain
-    if (coverImageEntity && !coverImageEntity.startsWith('image.')) {
-      console.warn('Prism Bambu: Cover image entity is not from image domain:', coverImageEntity);
-      coverImageEntity = null;
-    }
-    
-    // Get cover image URL from entity state
-    let coverImageUrl = null;
-    if (coverImageEntity && this.config.show_cover_image) {
-      const coverState = this._hass.states[coverImageEntity];
-      // Image entities have entity_picture attribute with the actual image URL
-      coverImageUrl = coverState?.attributes?.entity_picture || null;
-      // Sometimes the URL needs the HA base URL prepended
-      if (coverImageUrl && !coverImageUrl.startsWith('http') && !coverImageUrl.startsWith('/')) {
-        coverImageUrl = '/' + coverImageUrl;
-      }
-    }
-    
+    // Cover image (3D model preview of the plate) - auto-detected from the printer device
+    const coverImageEntity = this._getCoverImageEntity();
+    const coverImageUrl = this._getCoverImageUrl(coverImageEntity);
+
+    // cover_preview_mode: 'auto' (default, only while a print is running / paused),
+    // 'always' (also dimmed when idle) or 'never'. Legacy show_cover_image boolean still works.
+    const previewMode = this.config.cover_preview_mode
+      || (this.config.show_cover_image === false ? 'never'
+        : this.config.show_cover_image === true ? 'always' : 'auto');
+    const coverPreviewVisible = previewMode === 'never'
+      ? false
+      : (previewMode === 'always' ? true : (isPrinting || isPaused));
+    const showCoverImage = !!(coverPreviewVisible && coverImageUrl);
+
     // Debug: Log cover image entity
-    PrismBambuCard.log('Cover image entity:', coverImageEntity, 'URL:', coverImageUrl);
+    PrismBambuCard.log('Cover image entity:', coverImageEntity, 'URL:', coverImageUrl, 'Visible:', showCoverImage);
     
     // Image path - use configured image or default
     // Supports both .png and .jpg formats
@@ -4781,8 +4829,9 @@ class PrismBambuCard extends HTMLElement {
       cameraImage,
       printerImg,
       coverImageEntity,
-      coverImageUrl,
-      showCoverImage: this.config.show_cover_image && coverImageUrl,
+      coverImageUrl: showCoverImage ? coverImageUrl : null,
+      showCoverImage,
+      coverPreviewStyle: this._getCoverPreviewStyle(),
       amsData,
       isExternalSpool,
       amsUnits,
@@ -4857,6 +4906,7 @@ class PrismBambuCard extends HTMLElement {
       coverImageEntity: null,
       coverImageUrl: null,
       showCoverImage: false,
+      coverPreviewStyle: this._getCoverPreviewStyle(),
       amsData: [
         { id: 1, type: 'PLA', color: '#FF4444', remaining: 85, active: false },
         { id: 2, type: 'PETG', color: '#4488FF', remaining: 42, active: true },
@@ -5964,6 +6014,8 @@ class PrismBambuCard extends HTMLElement {
             display: flex;
             align-items: center;
             justify-content: center;
+            /* lets the cover stage size itself to the square printer image (100cqw/100cqh) */
+            container-type: size;
         }
         
         /* Power Button - Neumorphism Style */
@@ -6205,15 +6257,33 @@ class PrismBambuCard extends HTMLElement {
             background: rgba(0,0,0,0.5);
         }
         
-        /* Cover Image (3D Model Preview) - positioned on print bed */
+        /* Cover Image (3D Model Preview) - centered square stage matching the contained printer image */
+        .cover-stage {
+            position: absolute;
+            inset: 0;
+            z-index: 15;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+        .cover-stage-box {
+            position: relative;
+            /* Fallback for browsers without container query units */
+            width: 100%;
+            height: 100%;
+            /* Square image area: the bundled printer images use object-fit: contain */
+            width: min(100cqw, 100cqh);
+            height: min(100cqw, 100cqh);
+        }
         .cover-image-container {
             position: absolute;
-            /* Position on the print bed area - adjust based on printer image */
-            bottom: 29%;
+            /* Position on the print bed area - per-model offsets are passed in as CSS vars */
+            bottom: var(--cover-bottom, 29%);
             left: 50%;
             transform: translateX(-50%);
-            width: 38%;
-            max-width: 150px;
+            width: var(--cover-width, 38%);
+            max-width: var(--cover-max-width, 150px);
             z-index: 15;
             pointer-events: none;
         }
@@ -6714,12 +6784,16 @@ class PrismBambuCard extends HTMLElement {
                 </div>
                 
                 ${data.showCoverImage ? `
-                <div class="cover-image-container">
-                    <div class="cover-image-wrapper ${data.isPrinting ? 'printing' : ''} ${data.isPaused ? 'paused' : ''} ${data.isIdle ? 'idle' : ''}">
-                        <img src="${data.coverImageUrl}" class="cover-image" alt="" />
-                        <img src="${data.coverImageUrl}" class="cover-image-progress" style="--progress-height: ${data.progress}%;" alt="" />
-                        <div class="cover-progress-badge">${Math.round(data.progress)}%</div>
+                <div class="cover-stage">
+                  <div class="cover-stage-box">
+                    <div class="cover-image-container" style="${data.coverPreviewStyle}">
+                        <div class="cover-image-wrapper ${data.isPrinting ? 'printing' : ''} ${data.isPaused ? 'paused' : ''} ${data.isIdle ? 'idle' : ''}">
+                            <img src="${data.coverImageUrl}" class="cover-image" alt="" />
+                            <img src="${data.coverImageUrl}" class="cover-image-progress" style="--progress-height: ${data.progress}%;" alt="" />
+                            <div class="cover-progress-badge">${Math.round(data.progress)}%</div>
+                        </div>
                     </div>
+                  </div>
                 </div>
                 ` : ''}
                 
