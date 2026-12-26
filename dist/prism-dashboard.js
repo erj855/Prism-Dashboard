@@ -50292,6 +50292,7 @@ window.customCards.push({
  *                         "keep" = never switch mode, unset = auto-pick from hvac_modes)
  *   heating_switch      - heating switch (switch.* / input_boolean.*)
  *   fan_switch          - fan switch
+ *   deadband_sensor     - optional dead-band / holding sensor (e.g. Drying-Box 死区状态, 0/1)
  *   humidity_sensor     - optional humidity sensor
  */
 
@@ -50307,6 +50308,11 @@ class PrismDryerCard extends HTMLElement {
 
     // Delegated listeners live on the shadow root, so they survive re-renders
     this.shadowRoot.addEventListener('click', (e) => {
+      const chip = e.target.closest?.('.climate-chip');
+      if (chip && !chip.disabled && !chip.hidden) {
+        this._toggleClimatePower();
+        return;
+      }
       const tile = e.target.closest?.('.switch-tile');
       if (tile) {
         this._toggleSwitch(tile.dataset.key);
@@ -50334,10 +50340,10 @@ class PrismDryerCard extends HTMLElement {
   static getStubConfig() {
     return {
       name: '烘干机',
-      temperature_sensor: 'sensor.dryer_temperature',
-      temperature_control: 'climate.living_room_ac',
-      heating_switch: 'switch.dryer_heating',
-      fan_switch: 'switch.dryer_fan'
+      temperature_sensor: 'sensor.box_temp',
+      temperature_control: 'climate.pid_box_controller',
+      heating_switch: 'switch.heater',
+      fan_switch: 'switch.fan'
     };
   }
 
@@ -50373,6 +50379,11 @@ class PrismDryerCard extends HTMLElement {
           name: 'fan_switch',
           label: '风扇开关',
           selector: { entity: { domain: ['switch', 'input_boolean'] } }
+        },
+        {
+          name: 'deadband_sensor',
+          label: '恒温（死区）状态传感器（可选，如 Drying-Box 死区状态 0/1）',
+          selector: { entity: { domain: ['sensor', 'binary_sensor'] } }
         },
         {
           name: 'humidity_sensor',
@@ -50900,6 +50911,9 @@ class PrismDryerCard extends HTMLElement {
           50% { opacity: 1; }
         }
         .is-heating .rocker { filter: drop-shadow(0 0 5px rgba(255, 84, 66, 0.55)); }
+        .is-holding .heat-waves { opacity: 0.35; }
+        .is-holding .heat-glow { animation: none; opacity: 0.55; }
+        .is-holding .pwr-led .led-halo { animation: none; opacity: 0.7; }
 
         /* Switches */
         .switches {
@@ -50984,9 +50998,11 @@ class PrismDryerCard extends HTMLElement {
         .climate-chip {
           display: inline-flex;
           align-items: center;
+          gap: 3px;
           margin-left: 7px;
           padding: 1px 7px;
           border-radius: 999px;
+          font-family: inherit;
           font-size: 10px;
           font-weight: 600;
           letter-spacing: 0.2px;
@@ -50995,12 +51011,38 @@ class PrismDryerCard extends HTMLElement {
           background: rgba(96, 165, 250, 0.16);
           border: 1px solid rgba(96, 165, 250, 0.32);
           vertical-align: 1px;
+          cursor: pointer;
+          -webkit-tap-highlight-color: transparent;
+          transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
         }
         .climate-chip[hidden] { display: none; }
+        .climate-chip:disabled { cursor: default; opacity: 0.55; }
+        .climate-chip:not(.off):not(:disabled):hover {
+          background: rgba(96, 165, 250, 0.26);
+          border-color: rgba(96, 165, 250, 0.5);
+        }
+        .climate-chip ha-icon {
+          --mdc-icon-size: 12px;
+          width: 12px;
+          height: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .climate-chip-text {
+          max-width: 132px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
         .climate-chip.off {
           color: rgba(255, 255, 255, 0.55);
           background: rgba(255, 255, 255, 0.06);
           border-color: rgba(255, 255, 255, 0.12);
+        }
+        .climate-chip.off:not(:disabled):hover {
+          color: rgba(255, 255, 255, 0.85);
+          background: rgba(255, 255, 255, 0.12);
         }
         .temp-head {
           display: flex;
@@ -51009,6 +51051,9 @@ class PrismDryerCard extends HTMLElement {
           margin-bottom: 4px;
         }
         .temp-title {
+          display: inline-flex;
+          align-items: center;
+          min-width: 0;
           font-size: 11.5px;
           color: rgba(255, 255, 255, 0.5);
           letter-spacing: 0.4px;
@@ -51114,7 +51159,8 @@ class PrismDryerCard extends HTMLElement {
         }
         .temp-slider:focus-visible,
         .temp-btn:focus-visible,
-        .switch-tile:focus-visible {
+        .switch-tile:focus-visible,
+        .climate-chip:focus-visible {
           outline: 2px solid rgba(255, 178, 125, 0.65);
           outline-offset: 2px;
         }
@@ -51162,7 +51208,7 @@ class PrismDryerCard extends HTMLElement {
 
         <div class="temp-control">
           <div class="temp-head">
-            <span class="temp-title">目标温度<span class="climate-chip" hidden></span></span>
+            <span class="temp-title">目标温度<button class="climate-chip" type="button" hidden><ha-icon icon="mdi:power"></ha-icon><span class="climate-chip-text"></span></button></span>
             <span class="temp-target"><span class="target-value">--</span><span class="target-unit">°C</span></span>
           </div>
           <div class="temp-row">
@@ -51174,6 +51220,32 @@ class PrismDryerCard extends HTMLElement {
         </div>
       </div>`;
     this._rendered = true;
+    const root = this.shadowRoot;
+    const tileRoot = (key) => root.querySelector(`.switch-tile[data-key="${key}"]`);
+    const heatingTile = tileRoot('heating');
+    const fanTile = tileRoot('fan');
+    this._refs = {
+      card: root.querySelector('.card'),
+      name: root.querySelector('.name'),
+      statusText: root.querySelector('.status-text'),
+      tempValue: root.querySelector('.temp-value'),
+      tempUnit: root.querySelector('.temp-unit'),
+      stageChip: root.querySelector('.stage-chip'),
+      humidityText: root.querySelector('.humidity-text'),
+      tiles: {
+        heating: { root: heatingTile, state: heatingTile?.querySelector('.tile-state') },
+        fan: { root: fanTile, state: fanTile?.querySelector('.tile-state') }
+      },
+      tempControl: root.querySelector('.temp-control'),
+      targetValue: root.querySelector('.target-value'),
+      climateChip: root.querySelector('.climate-chip'),
+      climateChipText: root.querySelector('.climate-chip-text'),
+      slider: root.querySelector('.temp-slider'),
+      scaleMin: root.querySelector('.scale-min'),
+      scaleMax: root.querySelector('.scale-max'),
+      tempBtns: Array.from(root.querySelectorAll('.temp-btn')),
+      knobPointer: root.querySelector('.knob-pointer')
+    };
   }
 
   // ---------------------------------------------------------------------------
@@ -51197,6 +51269,15 @@ class PrismDryerCard extends HTMLElement {
     return Number.isInteger(v) ? String(v) : String(parseFloat(v.toFixed(1)));
   }
 
+  // Dead-band sensors on the Drying-Box report numeric "0.0" / "1.0"; binary sensors "on"/"off"
+  _isTruthy(state) {
+    if (!this._isUsable(state)) return false;
+    const raw = String(state.state).trim().toLowerCase();
+    if (raw === 'on' || raw === 'true') return true;
+    const n = parseFloat(raw);
+    return Number.isFinite(n) && n > 0;
+  }
+
   // Setpoint of a climate entity: single setpoint `temperature`, or the midpoint of
   // the `target_temp_low` / `target_temp_high` dead-band (heat_cool thermostats)
   _climateTargetValue(attrs = {}) {
@@ -51213,15 +51294,20 @@ class PrismDryerCard extends HTMLElement {
   // HVAC mode used to power an air conditioner on when its target is adjusted while off.
   // Config `hvac_mode`: explicit mode, or "keep" to only change the setpoint.
   // Unset: pick a neutral active mode from the entity's hvac_modes (auto first).
-  _pickHvacMode(attrs = {}) {
+  _pickPowerMode(attrs = {}) {
     const cfgMode = String(this._config?.hvac_mode || '').trim();
-    if (cfgMode === 'keep') return null;
-    if (cfgMode) return cfgMode;
+    if (cfgMode && cfgMode !== 'keep') return cfgMode;
     const modes = Array.isArray(attrs.hvac_modes)
       ? attrs.hvac_modes.filter((m) => m && m !== 'off')
       : [];
     const pref = ['auto', 'heat_cool', 'heat', 'cool', 'dry', 'fan_only'];
     return pref.find((m) => modes.includes(m)) || modes[0] || null;
+  }
+
+  _pickHvacMode(attrs = {}) {
+    const cfgMode = String(this._config?.hvac_mode || '').trim();
+    if (cfgMode === 'keep') return null;
+    return this._pickPowerMode(attrs);
   }
 
   _getTargetInfo() {
@@ -51299,6 +51385,21 @@ class PrismDryerCard extends HTMLElement {
     this._hass.callService('homeassistant', 'toggle', { entity_id: id });
   }
 
+  // Clicking the climate chip powers the PID thermostat on (picked HVAC mode) or off
+  _toggleClimatePower() {
+    const id = this._config?.temperature_control;
+    if (!id || !id.startsWith('climate.') || !this._hass) return;
+    const state = this._state(id);
+    if (!this._isUsable(state)) return;
+    if (state.state === 'off') {
+      const mode = this._pickPowerMode(state.attributes || {});
+      if (!mode) return;
+      this._hass.callService('climate', 'set_hvac_mode', { entity_id: id, hvac_mode: mode });
+    } else {
+      this._hass.callService('climate', 'set_hvac_mode', { entity_id: id, hvac_mode: 'off' });
+    }
+  }
+
   _sanitizeTarget(value, info) {
     const n = Number(value);
     if (!Number.isFinite(n)) return null;
@@ -51364,21 +51465,21 @@ class PrismDryerCard extends HTMLElement {
   }
 
   _previewTarget(rawValue) {
-    if (!this._rendered) return;
+    if (!this._rendered || !this._refs) return;
     const info = this._getTargetInfo();
     const v = this._sanitizeTarget(rawValue, info);
     if (v === null) return;
-    const root = this.shadowRoot;
-    root.querySelector('.target-value').textContent = this._fmtTemp(v);
-
-    const slider = root.querySelector('.temp-slider');
-    const fill = Math.max(0, Math.min(1, (v - info.min) / (info.max - info.min))) * 100;
-    slider.style.setProperty('--fill', `${fill.toFixed(1)}%`);
-
-    const pointer = root.querySelector('.knob-pointer');
-    if (pointer) {
-      const angle = -135 + fill / 100 * 270;
-      pointer.setAttribute('transform', `rotate(${angle.toFixed(1)} 0 0)`);
+    const refs = this._refs;
+    if (refs.targetValue) refs.targetValue.textContent = this._fmtTemp(v);
+    const slider = refs.slider;
+    if (slider) {
+      const fill = Math.max(0, Math.min(1, (v - info.min) / (info.max - info.min))) * 100;
+      slider.style.setProperty('--fill', `${fill.toFixed(1)}%`);
+      const pointer = refs.knobPointer;
+      if (pointer) {
+        const angle = -135 + fill / 100 * 270;
+        pointer.setAttribute('transform', `rotate(${angle.toFixed(1)} 0 0)`);
+      }
     }
   }
 
@@ -51387,10 +51488,17 @@ class PrismDryerCard extends HTMLElement {
   // ---------------------------------------------------------------------------
   _update() {
     if (!this._rendered || !this._config || !this.shadowRoot) return;
-    const root = this.shadowRoot;
-    const q = (sel) => root.querySelector(sel);
-    const card = q('.card');
+    const refs = this._refs;
+    if (!refs) return;
     const cfg = this._config;
+    const card = refs.card;
+    const setText = (el, text) => {
+      if (el && el.textContent !== text) el.textContent = text;
+    };
+
+    // Optional dead-band sensor (the Drying-Box exposes 死区状态 as 0/1)
+    const deadbandState = this._state(cfg.deadband_sensor);
+    const inDeadband = !!cfg.deadband_sensor && this._isTruthy(deadbandState);
 
     // Switches
     const switchState = {};
@@ -51401,36 +51509,38 @@ class PrismDryerCard extends HTMLElement {
       const on = usable && state.state === 'on';
       switchState[key] = { on, usable, configured: !!id, state };
 
-      const tile = root.querySelector(`.switch-tile[data-key="${key}"]`);
-      if (tile) {
-        tile.classList.toggle('on', on);
-        tile.classList.toggle('unavailable', !!id && !usable);
-        tile.disabled = !usable;
-        tile.setAttribute('aria-pressed', on ? 'true' : 'false');
-        tile.querySelector('.tile-state').textContent = !id
-          ? '未配置'
-          : (usable ? (on ? '开' : '关') : (state ? '离线' : '未找到'));
-      }
+      const tile = refs.tiles[key];
+      if (!tile?.root) continue;
+      tile.root.classList.toggle('on', on);
+      tile.root.classList.toggle('unavailable', !!id && !usable);
+      if (tile.root.disabled !== !usable) tile.root.disabled = !usable;
+      const pressed = on ? 'true' : 'false';
+      if (tile.root.getAttribute('aria-pressed') !== pressed) tile.root.setAttribute('aria-pressed', pressed);
+      setText(tile.state, !id
+        ? '未配置'
+        : (usable ? (on ? '开' : '关') : (state ? '离线' : '未找到')));
     }
 
     const heatingOn = switchState.heating.on;
     const fanOn = switchState.fan.on;
+    const holding = heatingOn && inDeadband;
 
     card.classList.toggle('is-heating', heatingOn);
     card.classList.toggle('is-fan', fanOn);
+    card.classList.toggle('is-holding', holding);
 
     let statusText = '待机';
     let statusKey = 'idle';
     if (heatingOn) {
-      statusText = '制热中';
+      statusText = holding ? '恒温中' : '制热中';
       statusKey = 'heating';
     } else if (fanOn) {
       statusText = '风扇运行';
       statusKey = 'fan';
     }
-    card.dataset.status = statusKey;
-    q('.name').textContent = cfg.name || '烘干机';
-    q('.status-text').textContent = statusText;
+    if (card.dataset.status !== statusKey) card.dataset.status = statusKey;
+    setText(refs.name, cfg.name || '烘干机');
+    setText(refs.statusText, statusText);
 
     // Current temperature
     const targetInfo = this._getTargetInfo();
@@ -51440,76 +51550,102 @@ class PrismDryerCard extends HTMLElement {
       current = targetInfo.currentFallback;
     }
     const tempUnit = tempState?.attributes?.unit_of_measurement || '°C';
-    q('.temp-value').textContent = Number.isFinite(current) ? current.toFixed(1) : '--';
-    q('.temp-unit').textContent = tempUnit;
+    setText(refs.tempValue, Number.isFinite(current) ? current.toFixed(1) : '--');
+    setText(refs.tempUnit, tempUnit);
 
     // Humidity chip (optional)
-    const chip = q('.stage-chip');
     const humState = this._state(cfg.humidity_sensor);
     const hum = this._isUsable(humState) ? parseFloat(humState.state) : NaN;
-    if (cfg.humidity_sensor && Number.isFinite(hum)) {
-      const humUnit = humState?.attributes?.unit_of_measurement || '%';
-      chip.hidden = false;
-      q('.humidity-text').textContent = `湿度 ${this._fmtTemp(hum)}${humUnit}`;
-    } else {
-      chip.hidden = true;
+    if (refs.stageChip) {
+      if (cfg.humidity_sensor && Number.isFinite(hum)) {
+        refs.stageChip.hidden = false;
+        const humUnit = humState?.attributes?.unit_of_measurement || '%';
+        setText(refs.humidityText, `湿度 ${this._fmtTemp(hum)}${humUnit}`);
+      } else {
+        refs.stageChip.hidden = true;
+      }
     }
 
     // Target temperature control
-    const control = q('.temp-control');
-    const slider = q('.temp-slider');
     const hasControl = !!targetInfo.id;
     const controlUsable = hasControl && this._isUsable(targetInfo.state);
     const targetVal = hasControl && targetInfo.target !== null ? targetInfo.target : null;
 
-    control.classList.toggle('disabled', !controlUsable);
-    q('.target-value').textContent = targetVal !== null ? this._fmtTemp(targetVal) : '--';
+    refs.tempControl.classList.toggle('disabled', !controlUsable);
+    setText(refs.targetValue, targetVal !== null ? this._fmtTemp(targetVal) : '--');
 
-    // Climate (air conditioner) mode chip next to the "目标温度" title
-    const climateChip = q('.climate-chip');
-    if (climateChip) {
-      if (targetInfo.domain === 'climate' && targetInfo.id && this._isUsable(targetInfo.state)) {
-        const modeLabels = { off: '已关机', heat: '制热', cool: '制冷', heat_cool: '自动', auto: '自动', dry: '除湿', fan_only: '送风' };
+    // Climate (PID thermostat) mode chip – also toggles the controller power when clicked
+    const chip = refs.climateChip;
+    if (chip) {
+      if (targetInfo.domain === 'climate' && targetInfo.id && controlUsable) {
+        const a = targetInfo.state.attributes || {};
         const mode = targetInfo.state.state;
-        climateChip.hidden = false;
-        climateChip.textContent = `空调 · ${modeLabels[mode] || mode}`;
-        climateChip.classList.toggle('off', mode === 'off');
+        const action = a.hvac_action;
+        const modeLabels = { off: '已关机', heat: '制热', cool: '制冷', heat_cool: '自动', auto: '自动', dry: '除湿', fan_only: '送风' };
+        const actionLabels = { heating: '加热中', cooling: '制冷中', drying: '除湿中', fan: '送风中', idle: '恒温', preheating: '预热' };
+        let modeText;
+        if (mode === 'off') modeText = '已关机';
+        else if (holding) modeText = '恒温';
+        else if (actionLabels[action]) modeText = actionLabels[action];
+        else modeText = modeLabels[mode] || action;
+        const label = String(a.friendly_name || '').trim() || '温控';
+        setText(refs.climateChipText, `${label} · ${modeText}`);
+        chip.hidden = false;
+        if (chip.disabled) chip.disabled = false;
+        chip.classList.toggle('off', mode === 'off');
+        const powerMode = this._pickPowerMode(a);
+        const hint = mode === 'off'
+          ? (powerMode ? `点击开启${label}（${modeLabels[powerMode] || powerMode}）` : `点击开启${label}`)
+          : `点击关闭${label}`;
+        if (chip.title !== hint) chip.title = hint;
+        const aria = mode === 'off' ? `开启${label}` : `关闭${label}`;
+        if (chip.getAttribute('aria-label') !== aria) chip.setAttribute('aria-label', aria);
       } else {
-        climateChip.hidden = true;
+        if (!chip.hidden) chip.hidden = true;
+        if (!chip.disabled) chip.disabled = true;
       }
     }
 
-    slider.min = targetInfo.min;
-    slider.max = targetInfo.max;
-    slider.step = targetInfo.step;
-    slider.disabled = !controlUsable;
-    q('.scale-min').textContent = `${this._fmtTemp(targetInfo.min)}°`;
-    q('.scale-max').textContent = `${this._fmtTemp(targetInfo.max)}°`;
-    root.querySelectorAll('.temp-btn').forEach((b) => { b.disabled = !controlUsable; });
+    const slider = refs.slider;
+    const minStr = String(targetInfo.min);
+    const maxStr = String(targetInfo.max);
+    const stepStr = String(targetInfo.step);
+    if (slider.min !== minStr) slider.min = minStr;
+    if (slider.max !== maxStr) slider.max = maxStr;
+    if (slider.step !== stepStr) slider.step = stepStr;
+    if (slider.disabled !== !controlUsable) slider.disabled = !controlUsable;
+    setText(refs.scaleMin, `${this._fmtTemp(targetInfo.min)}°`);
+    setText(refs.scaleMax, `${this._fmtTemp(targetInfo.max)}°`);
+    for (const btn of refs.tempBtns) {
+      if (btn.disabled !== !controlUsable) btn.disabled = !controlUsable;
+    }
 
     if (!this._dragging) {
       if (targetVal !== null) {
-        slider.value = targetVal;
+        const valueStr = String(targetVal);
+        if (slider.value !== valueStr) slider.value = valueStr;
         const fill = Math.max(0, Math.min(1, (targetVal - targetInfo.min) / (targetInfo.max - targetInfo.min))) * 100;
-        slider.style.setProperty('--fill', `${fill.toFixed(1)}%`);
+        const fillStr = `${fill.toFixed(1)}%`;
+        if (slider.style.getPropertyValue('--fill') !== fillStr) slider.style.setProperty('--fill', fillStr);
       } else {
         // No setpoint reported (e.g. AC off without a temperature attribute): keep the
         // thumb and the fill bar consistent at the midpoint.
-        slider.value = targetInfo.min + (targetInfo.max - targetInfo.min) / 2;
-        slider.style.setProperty('--fill', '50%');
+        const mid = String(targetInfo.min + (targetInfo.max - targetInfo.min) / 2);
+        if (slider.value !== mid) slider.value = mid;
+        if (slider.style.getPropertyValue('--fill') !== '50%') slider.style.setProperty('--fill', '50%');
       }
     }
 
     // Knob follows target temperature, falls back to the reading
-    const pointer = q('.knob-pointer');
+    const pointer = refs.knobPointer;
     if (pointer) {
       const knobVal = targetVal !== null ? targetVal : (Number.isFinite(current) ? current : null);
+      let transform = 'rotate(-60 0 0)';
       if (knobVal !== null) {
         const ratio = Math.max(0, Math.min(1, (knobVal - targetInfo.min) / (targetInfo.max - targetInfo.min)));
-        pointer.setAttribute('transform', `rotate(${(-135 + ratio * 270).toFixed(1)} 0 0)`);
-      } else {
-        pointer.setAttribute('transform', 'rotate(-60 0 0)');
+        transform = `rotate(${(-135 + ratio * 270).toFixed(1)} 0 0)`;
       }
+      if (pointer.getAttribute('transform') !== transform) pointer.setAttribute('transform', transform);
     }
   }
 }
