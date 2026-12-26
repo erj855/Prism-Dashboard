@@ -444,8 +444,9 @@ class PrismDryerCard extends HTMLElement {
           position: relative;
           width: 100%;
           min-height: var(--prism-card-min-height, 880px);
-          display: flex;
-          flex-direction: column;
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
           padding: 22px 22px 20px;
           border-radius: 32px;
           overflow: hidden;
@@ -461,11 +462,18 @@ class PrismDryerCard extends HTMLElement {
         .header {
           position: relative;
           z-index: 2;
+          align-self: start;
           display: flex;
           justify-content: space-between;
           align-items: center;
           gap: 12px;
           margin-bottom: 6px;
+        }
+        .bottom {
+          align-self: end;
+          display: flex;
+          flex-direction: column;
+          min-width: 0;
         }
         .identity {
           display: flex;
@@ -563,23 +571,26 @@ class PrismDryerCard extends HTMLElement {
         /* Stage / illustration */
         .stage {
           position: relative;
+          align-self: center;
           display: flex;
-          flex: 1 1 auto;
           align-items: center;
           justify-content: center;
-          padding: 2px 0 8px;
+          padding: 2px 0;
         }
         .dryer-svg {
           width: min(100%, 292px);
           height: auto;
           display: block;
           overflow: visible;
+          /* nudge the artwork up so the drum + base (not the heat waves) sit on the card centre */
+          transform: translateY(-4.2%);
           filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.42));
         }
         .stage-chip {
           position: absolute;
-          top: 12px;
-          left: 2px;
+          top: 85px;
+          left: 25px;
+          z-index: 2;
           display: inline-flex;
           align-items: center;
           gap: 4px;
@@ -647,6 +658,7 @@ class PrismDryerCard extends HTMLElement {
           gap: 9px;
           margin-top: 4px;
         }
+        .bottom > .switches:first-child { margin-top: 0; }
         .switch-tile {
           display: flex;
           flex-direction: column;
@@ -923,9 +935,10 @@ class PrismDryerCard extends HTMLElement {
 
         <div class="stage">
           ${this._dryerSvg()}
-          <div class="stage-chip" hidden><ha-icon icon="mdi:water-percent"></ha-icon><span class="humidity-text"></span></div>
         </div>
+        <div class="stage-chip" hidden><ha-icon icon="mdi:water-percent"></ha-icon><span class="humidity-text"></span></div>
 
+        <div class="bottom">
         <div class="switches">
           ${this._switchTile('heating', '制热', 'mdi:fire')}
           ${this._switchTile('fan', '风扇', 'mdi:fan')}
@@ -942,6 +955,7 @@ class PrismDryerCard extends HTMLElement {
             <button class="temp-btn" data-dir="1" type="button" aria-label="升高目标温度"><ha-icon icon="mdi:plus"></ha-icon></button>
           </div>
           <div class="temp-scale"><span class="scale-min"></span><span class="scale-max"></span></div>
+        </div>
         </div>
       </div>`;
     this._rendered = true;

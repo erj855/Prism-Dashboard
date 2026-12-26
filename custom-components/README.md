@@ -425,7 +425,7 @@ A Bambu Lab 3D printer card with AMS (Automatic Material System) support, glassm
 
 <img width="400" alt="prism-bambu" src="images/prism-bambu.jpg" />
 
-**Card size:** the card has `min-height: 880px` (CSS variable `--prism-card-min-height`) and `width: 100%`, the same size shared with `prism-bambu`, `prism-dryer` and `prism-airpurifier`, so the P3C, A1, dryer and air purifier cards line up side by side. Change the variable in a theme or with card-mod to resize all of them at once.
+**Card size:** the card has `min-height: 880px` (CSS variable `--prism-card-min-height`) and `width: 100%`, the same size shared with `prism-bambu`, `prism-dryer` and `prism-airpurifier`, so the P3C, A1, dryer and air purifier cards line up side by side. The card is a three-row grid (equal flexible header and controls rows around an auto-height subject row), so the device artwork stays vertically centred in the card. Change the variable in a theme or with card-mod to resize all of them at once.
 
 **Usage:**
 
@@ -649,7 +649,7 @@ The card is compatible with the [ha-bambulab Integration](https://github.com/gre
 
 A filament dryer card with a clear 3-tier dryer illustration (three filament spools, transparent lid, white base with knob and rocker panel). It controls the two dryer switches (**制热 / 风扇**) and the target temperature, and shows the current temperature from the dryer's temperature sensor.
 
-**Card size:** the card has `min-height: 880px` (CSS variable `--prism-card-min-height`) and `width: 100%`, the same size shared with `prism-bambu`, `prism-dryer` and `prism-airpurifier`, so the P3C, A1, dryer and air purifier cards line up side by side. Change the variable in a theme or with card-mod to resize all of them at once.
+**Card size:** the card has `min-height: 880px` (CSS variable `--prism-card-min-height`) and `width: 100%`, the same size shared with `prism-bambu`, `prism-dryer` and `prism-airpurifier`, so the P3C, A1, dryer and air purifier cards line up side by side. The card is a three-row grid (equal flexible header and controls rows around an auto-height subject row), so the device artwork stays vertically centred in the card. Change the variable in a theme or with card-mod to resize all of them at once.
 
 **Usage:**
 
@@ -710,7 +710,7 @@ hvac_mode: heat       # climate only: mode to switch on when adjusting target wh
 
 A Xiaomi Mi Air Purifier 2 card with a box-shaped white body illustration (front / side / top faces, square top grille in perspective, perforated intake, LED indicator and rising airflow). It shows the live **PM2.5** reading coloured by China AQI level, controls power and the **自动 / 睡眠 / 最爱** modes, the favorite fan level, and provides quick toggles for the indicator light, buzzer and child lock plus a filter life bar.
 
-**Card size:** the card has `min-height: 880px` (CSS variable `--prism-card-min-height`) and `width: 100%`, the same size shared with `prism-bambu`, `prism-dryer` and `prism-airpurifier`, so the P3C, A1, dryer and air purifier cards line up side by side. Change the variable in a theme or with card-mod to resize all of them at once.
+**Card size:** the card has `min-height: 880px` (CSS variable `--prism-card-min-height`) and `width: 100%`, the same size shared with `prism-bambu`, `prism-dryer` and `prism-airpurifier`, so the P3C, A1, dryer and air purifier cards line up side by side. The card is a three-row grid (equal flexible header and controls rows around an auto-height subject row), so the device artwork stays vertically centred in the card. Change the variable in a theme or with card-mod to resize all of them at once.
 
 **Usage:**
 

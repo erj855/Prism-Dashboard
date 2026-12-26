@@ -4980,8 +4980,9 @@ class PrismBambuCard extends HTMLElement {
             min-height: var(--prism-card-min-height, 880px);
             border-radius: 32px;
             padding: 24px;
-            display: flex;
-            flex-direction: column;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
             overflow: hidden;
             background-color: rgba(30, 32, 36, 0.8);
             backdrop-filter: blur(20px);
@@ -5991,18 +5992,34 @@ class PrismBambuCard extends HTMLElement {
         }
         
         /* Main Visual */
+        .card-top {
+            align-self: start;
+            min-width: 0;
+        }
+        .card-bottom {
+            align-self: end;
+            min-width: 0;
+        }
         .main-visual {
             position: relative;
-            flex: 1;
+            align-self: center;
+            width: 100%;
+            aspect-ratio: 1 / 1;
             border-radius: 24px;
             background-color: rgba(0, 0, 0, 0.2);
             border: 1px solid rgba(255, 255, 255, 0.05);
             overflow: visible;
-            margin-bottom: 24px;
             min-height: 300px;
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+        /* Some bundled artwork (A1) sits below the optical centre of its transparent canvas */
+        .main-visual-inner.art-a1 .printer-img,
+        .main-visual-inner.art-a1 .cover-stage,
+        .main-visual-inner.art-a1 .overlay-left,
+        .main-visual-inner.art-a1 .overlay-right {
+            transform: translateY(-5.3%);
         }
         .main-visual-inner {
             position: relative;
@@ -6655,6 +6672,7 @@ class PrismBambuCard extends HTMLElement {
       
       <div class="card">
         <div class="noise"></div>
+        <div class="card-top">
         
         <div class="header">
             <div class="header-left">
@@ -6765,6 +6783,7 @@ class PrismBambuCard extends HTMLElement {
             </div>
         </div>
         ` : ''}
+        </div>
 
         <div class="main-visual ${!data.isLightOn ? 'light-off' : ''}">
             ${data.powerSwitch ? `
@@ -6774,7 +6793,7 @@ class PrismBambuCard extends HTMLElement {
                 </button>
             </div>
             ` : ''}
-            <div class="main-visual-inner">
+            <div class="main-visual-inner ${/printer-bambu-a1\.png$/i.test(data.printerImg) ? 'art-a1' : ''}">
             ${data.cameraEntity && this.showCamera ? `
                 <div class="camera-container" data-entity="${data.cameraEntity}"></div>
             ` : `
@@ -6905,6 +6924,7 @@ class PrismBambuCard extends HTMLElement {
             </div>
         </div>
 
+        <div class="card-bottom">
         <div class="stats-row">
             <div class="stat-group">
                 <span class="stat-label">Time Left</span>
@@ -6933,6 +6953,7 @@ class PrismBambuCard extends HTMLElement {
                 ${data.isPaused ? 'Resume Print' : data.isPrinting ? 'Pause Print' : 'Control'}
             </button>
         </div>
+        </div>
 
       </div>
     `;
@@ -6955,4 +6976,3 @@ window.customCards.push({
   preview: true,
   description: 'Bambu Lab 3D Printer card with AMS support'
 });
-

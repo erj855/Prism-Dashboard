@@ -38925,8 +38925,9 @@ class PrismBambuCard extends HTMLElement {
             min-height: var(--prism-card-min-height, 880px);
             border-radius: 32px;
             padding: 24px;
-            display: flex;
-            flex-direction: column;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
             overflow: hidden;
             background-color: rgba(30, 32, 36, 0.8);
             backdrop-filter: blur(20px);
@@ -39936,18 +39937,34 @@ class PrismBambuCard extends HTMLElement {
         }
         
         /* Main Visual */
+        .card-top {
+            align-self: start;
+            min-width: 0;
+        }
+        .card-bottom {
+            align-self: end;
+            min-width: 0;
+        }
         .main-visual {
             position: relative;
-            flex: 1;
+            align-self: center;
+            width: 100%;
+            aspect-ratio: 1 / 1;
             border-radius: 24px;
             background-color: rgba(0, 0, 0, 0.2);
             border: 1px solid rgba(255, 255, 255, 0.05);
             overflow: visible;
-            margin-bottom: 24px;
             min-height: 300px;
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+        /* Some bundled artwork (A1) sits below the optical centre of its transparent canvas */
+        .main-visual-inner.art-a1 .printer-img,
+        .main-visual-inner.art-a1 .cover-stage,
+        .main-visual-inner.art-a1 .overlay-left,
+        .main-visual-inner.art-a1 .overlay-right {
+            transform: translateY(-5.3%);
         }
         .main-visual-inner {
             position: relative;
@@ -40600,6 +40617,7 @@ class PrismBambuCard extends HTMLElement {
       
       <div class="card">
         <div class="noise"></div>
+        <div class="card-top">
         
         <div class="header">
             <div class="header-left">
@@ -40710,6 +40728,7 @@ class PrismBambuCard extends HTMLElement {
             </div>
         </div>
         ` : ''}
+        </div>
 
         <div class="main-visual ${!data.isLightOn ? 'light-off' : ''}">
             ${data.powerSwitch ? `
@@ -40719,7 +40738,7 @@ class PrismBambuCard extends HTMLElement {
                 </button>
             </div>
             ` : ''}
-            <div class="main-visual-inner">
+            <div class="main-visual-inner ${/printer-bambu-a1\.png$/i.test(data.printerImg) ? 'art-a1' : ''}">
             ${data.cameraEntity && this.showCamera ? `
                 <div class="camera-container" data-entity="${data.cameraEntity}"></div>
             ` : `
@@ -40850,6 +40869,7 @@ class PrismBambuCard extends HTMLElement {
             </div>
         </div>
 
+        <div class="card-bottom">
         <div class="stats-row">
             <div class="stat-group">
                 <span class="stat-label">Time Left</span>
@@ -40877,6 +40897,7 @@ class PrismBambuCard extends HTMLElement {
                 <ha-icon icon="${data.isPaused ? 'mdi:play' : 'mdi:pause'}"></ha-icon>
                 ${data.isPaused ? 'Resume Print' : data.isPrinting ? 'Pause Print' : 'Control'}
             </button>
+        </div>
         </div>
 
       </div>
@@ -50724,8 +50745,9 @@ class PrismDryerCard extends HTMLElement {
           position: relative;
           width: 100%;
           min-height: var(--prism-card-min-height, 880px);
-          display: flex;
-          flex-direction: column;
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
           padding: 22px 22px 20px;
           border-radius: 32px;
           overflow: hidden;
@@ -50741,11 +50763,18 @@ class PrismDryerCard extends HTMLElement {
         .header {
           position: relative;
           z-index: 2;
+          align-self: start;
           display: flex;
           justify-content: space-between;
           align-items: center;
           gap: 12px;
           margin-bottom: 6px;
+        }
+        .bottom {
+          align-self: end;
+          display: flex;
+          flex-direction: column;
+          min-width: 0;
         }
         .identity {
           display: flex;
@@ -50843,23 +50872,26 @@ class PrismDryerCard extends HTMLElement {
         /* Stage / illustration */
         .stage {
           position: relative;
+          align-self: center;
           display: flex;
-          flex: 1 1 auto;
           align-items: center;
           justify-content: center;
-          padding: 2px 0 8px;
+          padding: 2px 0;
         }
         .dryer-svg {
           width: min(100%, 292px);
           height: auto;
           display: block;
           overflow: visible;
+          /* nudge the artwork up so the drum + base (not the heat waves) sit on the card centre */
+          transform: translateY(-4.2%);
           filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.42));
         }
         .stage-chip {
           position: absolute;
-          top: 12px;
-          left: 2px;
+          top: 85px;
+          left: 25px;
+          z-index: 2;
           display: inline-flex;
           align-items: center;
           gap: 4px;
@@ -50927,6 +50959,7 @@ class PrismDryerCard extends HTMLElement {
           gap: 9px;
           margin-top: 4px;
         }
+        .bottom > .switches:first-child { margin-top: 0; }
         .switch-tile {
           display: flex;
           flex-direction: column;
@@ -51203,9 +51236,10 @@ class PrismDryerCard extends HTMLElement {
 
         <div class="stage">
           ${this._dryerSvg()}
-          <div class="stage-chip" hidden><ha-icon icon="mdi:water-percent"></ha-icon><span class="humidity-text"></span></div>
         </div>
+        <div class="stage-chip" hidden><ha-icon icon="mdi:water-percent"></ha-icon><span class="humidity-text"></span></div>
 
+        <div class="bottom">
         <div class="switches">
           ${this._switchTile('heating', '制热', 'mdi:fire')}
           ${this._switchTile('fan', '风扇', 'mdi:fan')}
@@ -51222,6 +51256,7 @@ class PrismDryerCard extends HTMLElement {
             <button class="temp-btn" data-dir="1" type="button" aria-label="升高目标温度"><ha-icon icon="mdi:plus"></ha-icon></button>
           </div>
           <div class="temp-scale"><span class="scale-min"></span><span class="scale-max"></span></div>
+        </div>
         </div>
       </div>`;
     this._rendered = true;
@@ -52139,8 +52174,9 @@ class PrismAirPurifierCard extends HTMLElement {
           position: relative;
           width: 100%;
           min-height: var(--prism-card-min-height, 880px);
-          display: flex;
-          flex-direction: column;
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
           padding: 22px 22px 20px;
           border-radius: 32px;
           overflow: hidden;
@@ -52161,11 +52197,18 @@ class PrismAirPurifierCard extends HTMLElement {
         .header {
           position: relative;
           z-index: 2;
+          align-self: start;
           display: flex;
           justify-content: space-between;
           align-items: center;
           gap: 12px;
           margin-bottom: 2px;
+        }
+        .bottom {
+          align-self: end;
+          display: flex;
+          flex-direction: column;
+          min-width: 0;
         }
         .identity {
           display: flex;
@@ -52271,11 +52314,11 @@ class PrismAirPurifierCard extends HTMLElement {
         /* Stage / illustration */
         .stage {
           position: relative;
+          align-self: center;
           display: flex;
-          flex: 1 1 auto;
           align-items: center;
           justify-content: center;
-          padding: 2px 0 6px;
+          padding: 2px 0;
         }
         .stage::before {
           content: "";
@@ -52299,12 +52342,15 @@ class PrismAirPurifierCard extends HTMLElement {
           height: auto;
           display: block;
           overflow: visible;
+          /* nudge the artwork up so the tower body (not the airflow above it) sits on the card centre */
+          transform: translateY(-7.7%);
           filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.42));
         }
         .stage-chip {
           position: absolute;
-          top: 12px;
-          left: 2px;
+          top: 82px;
+          left: 25px;
+          z-index: 2;
           display: inline-flex;
           align-items: center;
           gap: 4px;
@@ -52359,6 +52405,7 @@ class PrismAirPurifierCard extends HTMLElement {
           gap: 9px;
           margin-top: 4px;
         }
+        .bottom > .controls:first-child { margin-top: 0; }
         .power-btn {
           width: 50px;
           height: 50px;
@@ -52718,9 +52765,10 @@ class PrismAirPurifierCard extends HTMLElement {
 
         <div class="stage">
           ${this._purifierSvg()}
-          <div class="stage-chip" hidden><ha-icon icon="mdi:thermometer"></ha-icon><span class="env-text"></span></div>
         </div>
+        <div class="stage-chip" hidden><ha-icon icon="mdi:thermometer"></ha-icon><span class="env-text"></span></div>
 
+        <div class="bottom">
         <div class="controls">
           <button class="power-btn" type="button" aria-label="电源"><ha-icon icon="mdi:power"></ha-icon></button>
           <div class="modes" role="group" aria-label="模式" hidden></div>
@@ -52752,6 +52800,7 @@ class PrismAirPurifierCard extends HTMLElement {
             <span class="filter-meta"><span class="filter-used"></span><span class="filter-value">--</span></span>
           </div>
           <div class="filter-bar"><div class="filter-fill"></div></div>
+        </div>
         </div>
       </div>`;
 

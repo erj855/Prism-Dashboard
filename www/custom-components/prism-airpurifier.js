@@ -466,8 +466,9 @@ class PrismAirPurifierCard extends HTMLElement {
           position: relative;
           width: 100%;
           min-height: var(--prism-card-min-height, 880px);
-          display: flex;
-          flex-direction: column;
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
           padding: 22px 22px 20px;
           border-radius: 32px;
           overflow: hidden;
@@ -488,11 +489,18 @@ class PrismAirPurifierCard extends HTMLElement {
         .header {
           position: relative;
           z-index: 2;
+          align-self: start;
           display: flex;
           justify-content: space-between;
           align-items: center;
           gap: 12px;
           margin-bottom: 2px;
+        }
+        .bottom {
+          align-self: end;
+          display: flex;
+          flex-direction: column;
+          min-width: 0;
         }
         .identity {
           display: flex;
@@ -598,11 +606,11 @@ class PrismAirPurifierCard extends HTMLElement {
         /* Stage / illustration */
         .stage {
           position: relative;
+          align-self: center;
           display: flex;
-          flex: 1 1 auto;
           align-items: center;
           justify-content: center;
-          padding: 2px 0 6px;
+          padding: 2px 0;
         }
         .stage::before {
           content: "";
@@ -626,12 +634,15 @@ class PrismAirPurifierCard extends HTMLElement {
           height: auto;
           display: block;
           overflow: visible;
+          /* nudge the artwork up so the tower body (not the airflow above it) sits on the card centre */
+          transform: translateY(-7.7%);
           filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.42));
         }
         .stage-chip {
           position: absolute;
-          top: 12px;
-          left: 2px;
+          top: 82px;
+          left: 25px;
+          z-index: 2;
           display: inline-flex;
           align-items: center;
           gap: 4px;
@@ -686,6 +697,7 @@ class PrismAirPurifierCard extends HTMLElement {
           gap: 9px;
           margin-top: 4px;
         }
+        .bottom > .controls:first-child { margin-top: 0; }
         .power-btn {
           width: 50px;
           height: 50px;
@@ -1045,9 +1057,10 @@ class PrismAirPurifierCard extends HTMLElement {
 
         <div class="stage">
           ${this._purifierSvg()}
-          <div class="stage-chip" hidden><ha-icon icon="mdi:thermometer"></ha-icon><span class="env-text"></span></div>
         </div>
+        <div class="stage-chip" hidden><ha-icon icon="mdi:thermometer"></ha-icon><span class="env-text"></span></div>
 
+        <div class="bottom">
         <div class="controls">
           <button class="power-btn" type="button" aria-label="电源"><ha-icon icon="mdi:power"></ha-icon></button>
           <div class="modes" role="group" aria-label="模式" hidden></div>
@@ -1079,6 +1092,7 @@ class PrismAirPurifierCard extends HTMLElement {
             <span class="filter-meta"><span class="filter-used"></span><span class="filter-value">--</span></span>
           </div>
           <div class="filter-bar"><div class="filter-fill"></div></div>
+        </div>
         </div>
       </div>`;
 
