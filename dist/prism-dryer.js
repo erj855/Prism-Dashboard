@@ -5,7 +5,11 @@
  *
  * Entity options:
  *   temperature_sensor  - current temperature (sensor.*)
- *   temperature_control - target temperature (number.* / input_number.* / climate.*) (optional)
+ *   temperature_control - target temperature (climate.* air conditioner / thermostat,
+ *                         number.* or input_number.*) (optional)
+ *   hvac_mode           - optional climate HVAC mode to engage when the setpoint is
+ *                         adjusted while the climate is off (heat / cool / auto / ... ,
+ *                         "keep" = never switch mode, unset = auto-pick from hvac_modes)
  *   heating_switch      - heating switch (switch.* / input_boolean.*)
  *   fan_switch          - fan switch
  *   drying_switch       - drying switch
@@ -52,7 +56,7 @@ class PrismDryerCard extends HTMLElement {
     return {
       name: '烘干机',
       temperature_sensor: 'sensor.dryer_temperature',
-      temperature_control: 'number.dryer_target_temperature',
+      temperature_control: 'climate.living_room_ac',
       heating_switch: 'switch.dryer_heating',
       fan_switch: 'switch.dryer_fan',
       drying_switch: 'switch.dryer_drying'
@@ -74,8 +78,13 @@ class PrismDryerCard extends HTMLElement {
         },
         {
           name: 'temperature_control',
-          label: '温度控制实体（目标温度：number / input_number / climate）',
-          selector: { entity: { domain: ['number', 'input_number', 'climate'] } }
+          label: '温度控制实体（空调 / 温控器 climate，或 number / input_number）',
+          selector: { entity: { domain: ['climate', 'number', 'input_number'] } }
+        },
+        {
+          name: 'hvac_mode',
+          label: '空调模式（climate 关机时调温自动切入的模式；heat / cool / auto / heat_cool / dry / fan_only；keep = 不切换；留空自动选择）',
+          selector: { select: { options: ['heat', 'cool', 'auto', 'heat_cool', 'dry', 'fan_only', 'keep'], mode: 'dropdown' } }
         },
         {
           name: 'heating_switch',
@@ -718,6 +727,27 @@ class PrismDryerCard extends HTMLElement {
           transition: opacity 0.25s ease;
         }
         .temp-control.disabled { opacity: 0.55; }
+        .climate-chip {
+          display: inline-flex;
+          align-items: center;
+          margin-left: 7px;
+          padding: 1px 7px;
+          border-radius: 999px;
+          font-size: 10px;
+          font-weight: 600;
+          letter-spacing: 0.2px;
+          line-height: 1.5;
+          color: #bfe4ff;
+          background: rgba(96, 165, 250, 0.16);
+          border: 1px solid rgba(96, 165, 250, 0.32);
+          vertical-align: 1px;
+        }
+        .climate-chip[hidden] { display: none; }
+        .climate-chip.off {
+          color: rgba(255, 255, 255, 0.55);
+          background: rgba(255, 255, 255, 0.06);
+          border-color: rgba(255, 255, 255, 0.12);
+        }
         .temp-head {
           display: flex;
           justify-content: space-between;
@@ -880,7 +910,7 @@ class PrismDryerCard extends HTMLElement {
 
         <div class="temp-control">
           <div class="temp-head">
-            <span class="temp-title">目标温度</span>
+            <span class="temp-title">目标温度<span class="climate-chip" hidden></span></span>
             <span class="temp-target"><span class="target-value">--</span><span class="target-unit">°C</span></span>
           </div>
           <div class="temp-row">
@@ -915,11 +945,39 @@ class PrismDryerCard extends HTMLElement {
     return Number.isInteger(v) ? String(v) : String(parseFloat(v.toFixed(1)));
   }
 
+  // Setpoint of a climate entity: single setpoint `temperature`, or the midpoint of
+  // the `target_temp_low` / `target_temp_high` dead-band (heat_cool thermostats)
+  _climateTargetValue(attrs = {}) {
+    const temp = parseFloat(attrs.temperature);
+    if (Number.isFinite(temp)) return temp;
+    const low = parseFloat(attrs.target_temp_low);
+    const high = parseFloat(attrs.target_temp_high);
+    if (Number.isFinite(low) && Number.isFinite(high)) return (low + high) / 2;
+    if (Number.isFinite(low)) return low;
+    if (Number.isFinite(high)) return high;
+    return null;
+  }
+
+  // HVAC mode used to power an air conditioner on when its target is adjusted while off.
+  // Config `hvac_mode`: explicit mode, or "keep" to only change the setpoint.
+  // Unset: pick a neutral active mode from the entity's hvac_modes (auto first).
+  _pickHvacMode(attrs = {}) {
+    const cfgMode = String(this._config?.hvac_mode || '').trim();
+    if (cfgMode === 'keep') return null;
+    if (cfgMode) return cfgMode;
+    const modes = Array.isArray(attrs.hvac_modes)
+      ? attrs.hvac_modes.filter((m) => m && m !== 'off')
+      : [];
+    const pref = ['auto', 'heat_cool', 'heat', 'cool', 'dry', 'fan_only'];
+    return pref.find((m) => modes.includes(m)) || modes[0] || null;
+  }
+
   _getTargetInfo() {
     const cfg = this._config || {};
     const id = cfg.temperature_control;
     const state = this._state(id);
     const domain = id ? id.split('.')[0] : '';
+    const isClimate = domain === 'climate';
     let entityTarget = null;
     let entityMin;
     let entityMax;
@@ -928,8 +986,8 @@ class PrismDryerCard extends HTMLElement {
 
     if (this._isUsable(state)) {
       const a = state.attributes || {};
-      if (domain === 'climate') {
-        entityTarget = parseFloat(a.temperature);
+      if (isClimate) {
+        entityTarget = this._climateTargetValue(a);
         entityMin = parseFloat(a.min_temp);
         entityMax = parseFloat(a.max_temp);
         entityStep = parseFloat(a.target_temp_step) || parseFloat(a.step);
@@ -945,8 +1003,10 @@ class PrismDryerCard extends HTMLElement {
     const cfgMin = parseFloat(cfg.min_temp);
     const cfgMax = parseFloat(cfg.max_temp);
     const cfgStep = parseFloat(cfg.temp_step);
-    const min = Number.isFinite(cfgMin) ? cfgMin : this._num(entityMin, 30);
-    let max = Number.isFinite(cfgMax) ? cfgMax : this._num(entityMax, 80);
+    // Air conditioners typically expose a 16-30 °C range; if the entity does not report
+    // min/max (some AC integrations omit them) fall back to that instead of 30-80 °C
+    const min = Number.isFinite(cfgMin) ? cfgMin : this._num(entityMin, isClimate ? 16 : 30);
+    let max = Number.isFinite(cfgMax) ? cfgMax : this._num(entityMax, isClimate ? 30 : 80);
     const step = Number.isFinite(cfgStep) && cfgStep > 0 ? cfgStep : this._num(entityStep, 1);
     if (max <= min) max = min + step * 10;
 
@@ -1004,9 +1064,31 @@ class PrismDryerCard extends HTMLElement {
     this._pendingTarget = { value: v, ts: Date.now() };
 
     switch (info.domain) {
-      case 'climate':
-        this._hass.callService('climate', 'set_temperature', { entity_id: info.id, temperature: v });
+      case 'climate': {
+        const st = info.state;
+        const a = st?.attributes || {};
+        const payload = { entity_id: info.id };
+        const low = parseFloat(a.target_temp_low);
+        const high = parseFloat(a.target_temp_high);
+        const singleSetpoint = Number.isFinite(parseFloat(a.temperature));
+        // Dead-band thermostats (heat_cool) take target_temp_low / target_temp_high instead
+        // of a single temperature; keep their existing spread around the new target.
+        if (!singleSetpoint && Number.isFinite(low) && Number.isFinite(high)) {
+          const half = Math.max(0.5, (high - low) / 2);
+          payload.target_temp_low = this._sanitizeTarget(v - half, info);
+          payload.target_temp_high = this._sanitizeTarget(v + half, info);
+        } else {
+          payload.temperature = v;
+        }
+        const powerOn = st?.state === 'off' ? this._pickHvacMode(a) : null;
+        // Turn the AC on first when it is off, so integrations that ignore setpoints
+        // while off still apply the new target; then send the setpoint.
+        if (powerOn) {
+          this._hass.callService('climate', 'set_hvac_mode', { entity_id: info.id, hvac_mode: powerOn });
+        }
+        this._hass.callService('climate', 'set_temperature', payload);
         break;
+      }
       case 'number':
         this._hass.callService('number', 'set_value', { entity_id: info.id, value: v });
         break;
@@ -1137,6 +1219,20 @@ class PrismDryerCard extends HTMLElement {
     control.classList.toggle('disabled', !controlUsable);
     q('.target-value').textContent = targetVal !== null ? this._fmtTemp(targetVal) : '--';
 
+    // Climate (air conditioner) mode chip next to the "目标温度" title
+    const climateChip = q('.climate-chip');
+    if (climateChip) {
+      if (targetInfo.domain === 'climate' && targetInfo.id && this._isUsable(targetInfo.state)) {
+        const modeLabels = { off: '已关机', heat: '制热', cool: '制冷', heat_cool: '自动', auto: '自动', dry: '除湿', fan_only: '送风' };
+        const mode = targetInfo.state.state;
+        climateChip.hidden = false;
+        climateChip.textContent = `空调 · ${modeLabels[mode] || mode}`;
+        climateChip.classList.toggle('off', mode === 'off');
+      } else {
+        climateChip.hidden = true;
+      }
+    }
+
     slider.min = targetInfo.min;
     slider.max = targetInfo.max;
     slider.step = targetInfo.step;
@@ -1151,8 +1247,10 @@ class PrismDryerCard extends HTMLElement {
         const fill = Math.max(0, Math.min(1, (targetVal - targetInfo.min) / (targetInfo.max - targetInfo.min))) * 100;
         slider.style.setProperty('--fill', `${fill.toFixed(1)}%`);
       } else {
+        // No setpoint reported (e.g. AC off without a temperature attribute): keep the
+        // thumb and the fill bar consistent at the midpoint.
         slider.value = targetInfo.min + (targetInfo.max - targetInfo.min) / 2;
-        slider.style.setProperty('--fill', '0%');
+        slider.style.setProperty('--fill', '50%');
       }
     }
 

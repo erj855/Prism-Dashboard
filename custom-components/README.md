@@ -653,23 +653,32 @@ A filament dryer card with a clear 3-tier dryer illustration (three filament spo
 type: custom:prism-dryer
 name: 烘干机
 temperature_sensor: sensor.dryer_temperature        # current temperature
-temperature_control: number.dryer_target_temperature # target: number.* / input_number.* / climate.*
+temperature_control: climate.living_room_ac          # target: climate.* (air conditioner / thermostat) / number.* / input_number.*
 heating_switch: switch.dryer_heating                # 制热开关
 fan_switch: switch.dryer_fan                        # 风扇开关
 drying_switch: switch.dryer_drying                  # 干燥开关
 # Optional
 humidity_sensor: sensor.dryer_humidity
-min_temp: 35          # Optional, defaults to the control entity's min / 30
-max_temp: 75          # Optional, defaults to the control entity's max / 80
-temp_step: 5          # Optional, defaults to the control entity's step / 1
+hvac_mode: heat       # climate only: mode to switch on when adjusting target while the AC is off (heat / cool / auto / heat_cool / dry / fan_only, "keep" = never switch, unset = auto-pick from hvac_modes, prefers auto)
+min_temp: 16          # Optional, defaults to the control entity's min / 16 (climate) or 30 (others)
+max_temp: 30          # Optional, defaults to the control entity's max / 30 (climate) or 80 (others)
+temp_step: 0.5        # Optional, defaults to the control entity's step / 1
 ```
+
+**Air conditioner (`climate`) temperature control:**
+
+- The card reads the setpoint from `attributes.temperature` (or the midpoint of `target_temp_low` / `target_temp_high` for heat-cool thermostats), the range from `min_temp` / `max_temp` / `target_temp_step` (falling back to a typical AC 16–30 °C range when the integration does not report them), and `current_temperature` as the temperature readout when no `temperature_sensor` is configured (or the sensor is unavailable).
+- Adjusting the target sends `climate.set_temperature` (`temperature`; for dead-band heat/cool entities `target_temp_low` / `target_temp_high` are shifted together to keep their spread).
+- **Powering on while off:** when the climate entity is `off`, adjusting the target first calls `climate.set_hvac_mode` with `hvac_mode` (or an automatically picked active mode — `auto` is preferred) so integrations that ignore setpoints while off still apply the change. Set `hvac_mode: keep` to only change the setpoint and leave the AC off.
+- A small chip next to **目标温度** shows the current climate mode (空调 · 制热 / 制冷 / 自动 / 除湿 / 送风 / 已关机).
 
 **Entity options:**
 
 | Option | Domain | Description |
 | --- | --- | --- |
 | `temperature_sensor` | `sensor` | Current dryer temperature (displayed in the header and on the knob scale) |
-| `temperature_control` | `number`, `input_number`, `climate` | Target temperature. `number` / `input_number` use `set_value`, `climate` uses `climate.set_temperature` and also provides `current_temperature` as a sensor fallback |
+| `temperature_control` | `climate`, `number`, `input_number` | Target temperature. `climate` (air conditioner / thermostat) uses `climate.set_temperature` and also provides `current_temperature` as a sensor fallback; `number` / `input_number` use `set_value` |
+| `hvac_mode` | — | `climate` only: HVAC mode engaged when the target is adjusted while the entity is `off` (`keep` disables the mode switch) |
 | `heating_switch` | `switch`, `input_boolean` | 制热 switch – toggled via `homeassistant.toggle` |
 | `fan_switch` | `switch`, `input_boolean` | 风扇 switch |
 | `drying_switch` | `switch`, `input_boolean` | 干燥 switch |
@@ -680,8 +689,9 @@ temp_step: 5          # Optional, defaults to the control entity's step / 1
 - ✅ **Three switch tiles**: 制热 / 风扇 / 干燥 with live on/off state, coloured glow when on, disabled/离线 state when an entity is unavailable
 - ✅ **Live status animations**: warm chamber glow and rising heat waves when heating, spinning fan emblem when the fan runs, green indicator when drying; all animations respect `prefers-reduced-motion`
 - ✅ **Temperature control**: `−` / `+` buttons (step configurable), slider with live preview while dragging, and the panel knob rotates to the target temperature ratio
+- ✅ **Air conditioner (`climate`) aware**: setpoint from `climate`, `current_temperature` fallback, AC mode chip, and automatic power-on (`set_hvac_mode`) when adjusting the target while the AC is off
 - ✅ **Temperature readout**: current temperature from the sensor (one decimal, unit from the entity)
-- ✅ **Resilient**: missing/unavailable entities show `--` / `离线` instead of breaking the card; works with `number`, `input_number` and `climate` target entities
+- ✅ **Resilient**: missing/unavailable entities show `--` / `离线` instead of breaking the card; works with `climate`, `number` and `input_number` target entities
 - ✅ **Visual editor**: every entity picker is filtered to the right domains
 
 **Status text logic:** 干燥中 · 制热 → 干燥中 → 制热中 → 风扇运行 → 待机.
