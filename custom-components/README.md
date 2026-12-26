@@ -702,6 +702,73 @@ hvac_mode: heat       # climate only: mode to switch on when adjusting target wh
 
 ---
 
+### prism-airpurifier
+
+A Xiaomi Mi Air Purifier 2 card with a white tower illustration (radial top grille, perforated intake, LED indicator and rising airflow). It shows the live **PM2.5** reading coloured by China AQI level, controls power and the **自动 / 睡眠 / 最爱** modes, the favorite fan level, and provides quick toggles for the indicator light, buzzer and child lock plus a filter life bar.
+
+**Usage:**
+
+```yaml
+# Example for the Xiaomi Home (official) integration, also the card's stub config
+type: custom:prism-airpurifier
+name: 空气净化器2
+fan_entity: fan.zhimi_m1_fb1f_air_purifier                      # fan.* → power + preset_mode (Auto / Sleep / Favorite)
+favorite_level: number.zhimi_m1_fb1f_favorite_fan_level         # 最爱挡风速 (0-10)
+pm25_sensor: sensor.zhimi_m1_fb1f_pm25_density                  # PM2.5 (μg/m³)
+temperature_sensor: sensor.zhimi_m1_fb1f_indoor_temperature     # optional
+humidity_sensor: sensor.zhimi_m1_fb1f_relative_humidity         # optional
+indicator_light: light.zhimi_m1_fb1f_indicator_light            # optional – 指示灯
+alarm_switch: switch.zhimi_m1_fb1f_alarm                        # optional – 提示音
+child_lock_switch: switch.zhimi_m1_fb1f_physical_control_locked # optional – 童锁
+filter_life_sensor: sensor.zhimi_m1_fb1f_filter_life_level      # optional – 滤芯剩余寿命 (%)
+filter_used_sensor: sensor.zhimi_m1_fb1f_filter_used_time       # optional – 滤芯已用时间 (h)
+```
+
+```yaml
+# Variant for Xiaomi Miot Auto: use its select.* mode entity together with the power switch
+type: custom:prism-airpurifier
+name: 空气净化器2
+fan_entity: select.zhimi_cn_13495704_m1_mode_p_2_2              # select.* → mode only (options 自动 / 睡眠 / 最爱)
+power_switch: switch.zhimi_cn_13495704_m1_on_p_2_1              # required to power a select.* mode entity on/off
+favorite_level: number.zhimi_cn_13495704_m1_favorite_fan_level_p_8_1
+pm25_sensor: sensor.zhimi_cn_13495704_m1_pm2_5_density_p_3_2
+temperature_sensor: sensor.zhimi_cn_13495704_m1_temperature_p_3_3
+humidity_sensor: sensor.zhimi_cn_13495704_m1_relative_humidity_p_3_1
+indicator_light: light.zhimi_cn_13495704_m1_s_5_indicator_light
+alarm_switch: switch.zhimi_cn_13495704_m1_alarm_p_6_1
+child_lock_switch: switch.zhimi_cn_13495704_m1_physical_controls_locked_p_7_1
+filter_life_sensor: sensor.zhimi_cn_13495704_m1_filter_life_level_p_4_1
+filter_used_sensor: sensor.zhimi_cn_13495704_m1_filter_used_time_p_4_2
+```
+
+**Entity options:**
+
+| Option | Domain | Description |
+| --- | --- | --- |
+| `fan_entity` | `fan`, `select` | `fan.*`: power (`fan.turn_on` / `fan.turn_off`) plus `preset_modes` (`Auto` / `Sleep` / `Favorite`, also accepts Chinese `自动` / `睡眠` / `最爱`). `select.*`: mode only (`select.select_option`) and needs `power_switch` |
+| `power_switch` | `switch`, `input_boolean` | Optional power switch, used when `fan_entity` is a `select.*` or when no `fan.*` entity is configured |
+| `favorite_level` | `number`, `input_number` | Optional favorite fan level (`number.set_value`), range/step read from the entity (0–10, step 1) |
+| `pm25_sensor` | `sensor` | PM2.5 concentration, coloured by AQI level (优 / 良 / 轻度污染 / 中度污染 / 重度污染 / 严重污染) |
+| `temperature_sensor` | `sensor` | Optional – adds temperature to the chip in the stage corner |
+| `humidity_sensor` | `sensor` | Optional – adds humidity to the chip in the stage corner |
+| `indicator_light` | `light`, `switch`, `input_boolean` | Optional – 指示灯 quick toggle |
+| `alarm_switch` | `switch`, `input_boolean` | Optional – 提示音 / buzzer toggle |
+| `child_lock_switch` | `switch`, `input_boolean` | Optional – 童锁 / physical controls lock toggle |
+| `filter_life_sensor` | `sensor` | Optional – filter life remaining (%), shows the progress bar (green ≥ 50 %, amber ≥ 20 %, red below) |
+| `filter_used_sensor` | `sensor` | Optional – filter used hours shown next to the percentage |
+
+**Behavior:**
+- **Power**: the round power button (or the button on top of the purifier illustration) toggles `fan.turn_on` / `fan.turn_off` (or the `power_switch` when the mode entity is a `select.*`).
+- **Modes**: clicking a mode while the purifier is off powers it on with that preset (`fan.turn_on` + `preset_mode`, or `switch.turn_on` then `select.select_option`). Mode buttons are built from the entity's `preset_modes` / `options` and work with English or Chinese option names.
+- **Favorite level**: the slider / `−` `+` buttons call `number.set_value`. Adjusting it while the purifier is off or not in Favorite mode automatically powers it on and switches to the favorite preset, so the new level takes effect immediately. The row is dimmed (with a hint) when not in Favorite mode.
+- **Airflow animations**: rising airflow streams and the LED ring glow scale with the state — calm in Sleep mode, stronger with a higher favorite level, AQI colour from the PM2.5 sensor; all animations respect `prefers-reduced-motion`.
+- **Resilient**: unavailable entities show 设备离线 / `--` and disable controls; unconfigured optional rows are hidden; lean DOM updates (values only written when changed) keep 1 Hz sensors cheap.
+- **Visual editor**: every entity picker is filtered to the right domains.
+
+**Status text logic:** 设备离线 → 已关机 → 运行中 · 滚动模式名（Favorite mode adds the level, e.g. `运行中 · 最爱 4 挡`） → 未配置.
+
+---
+
 ### prism-creality
 
 A Creality 3D printer card with **CFS (Creality Filament System)** support, glassmorphism design, and full feature parity with prism-bambu. Supports K1, K1C, K1 Max, K1 SE, K2, K2 Plus, Ender 3 V3 series.
