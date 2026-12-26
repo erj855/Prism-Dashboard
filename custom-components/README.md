@@ -645,7 +645,7 @@ The card is compatible with the [ha-bambulab Integration](https://github.com/gre
 
 ### prism-dryer
 
-A filament dryer card with a clear 3-tier dryer illustration (three filament spools, transparent lid, white base with knob and rocker panel). It controls the three dryer switches (**制热 / 风扇 / 干燥**) and the target temperature, and shows the current temperature from the dryer's temperature sensor.
+A filament dryer card with a clear 3-tier dryer illustration (three filament spools, transparent lid, white base with knob and rocker panel). It controls the two dryer switches (**制热 / 风扇**) and the target temperature, and shows the current temperature from the dryer's temperature sensor.
 
 **Usage:**
 
@@ -656,7 +656,6 @@ temperature_sensor: sensor.dryer_temperature        # current temperature
 temperature_control: climate.living_room_ac          # target: climate.* (air conditioner / thermostat) / number.* / input_number.*
 heating_switch: switch.dryer_heating                # 制热开关
 fan_switch: switch.dryer_fan                        # 风扇开关
-drying_switch: switch.dryer_drying                  # 干燥开关
 # Optional
 humidity_sensor: sensor.dryer_humidity
 hvac_mode: heat       # climate only: mode to switch on when adjusting target while the AC is off (heat / cool / auto / heat_cool / dry / fan_only, "keep" = never switch, unset = auto-pick from hvac_modes, prefers auto)
@@ -681,20 +680,19 @@ temp_step: 0.5        # Optional, defaults to the control entity's step / 1
 | `hvac_mode` | — | `climate` only: HVAC mode engaged when the target is adjusted while the entity is `off` (`keep` disables the mode switch) |
 | `heating_switch` | `switch`, `input_boolean` | 制热 switch – toggled via `homeassistant.toggle` |
 | `fan_switch` | `switch`, `input_boolean` | 风扇 switch |
-| `drying_switch` | `switch`, `input_boolean` | 干燥 switch |
 | `humidity_sensor` | `sensor` | Optional – adds a humidity chip in the stage corner |
 
 **Features:**
 - ✅ **3-tier dryer artwork**: transparent chamber, red / gold / green spools on perforated trays, white base with red rocker, LED and temperature knob, drawn as inline SVG (no image upload needed)
-- ✅ **Three switch tiles**: 制热 / 风扇 / 干燥 with live on/off state, coloured glow when on, disabled/离线 state when an entity is unavailable
-- ✅ **Live status animations**: warm chamber glow and rising heat waves when heating, spinning fan emblem when the fan runs, green indicator when drying; all animations respect `prefers-reduced-motion`
+- ✅ **Two switch tiles**: 制热 / 风扇 with live on/off state, coloured glow when on, disabled/离线 state when an entity is unavailable
+- ✅ **Live status animations**: warm chamber glow and rising heat waves when heating, spinning fan emblem when the fan runs; all animations respect `prefers-reduced-motion`
 - ✅ **Temperature control**: `−` / `+` buttons (step configurable), slider with live preview while dragging, and the panel knob rotates to the target temperature ratio
 - ✅ **Air conditioner (`climate`) aware**: setpoint from `climate`, `current_temperature` fallback, AC mode chip, and automatic power-on (`set_hvac_mode`) when adjusting the target while the AC is off
 - ✅ **Temperature readout**: current temperature from the sensor (one decimal, unit from the entity)
 - ✅ **Resilient**: missing/unavailable entities show `--` / `离线` instead of breaking the card; works with `climate`, `number` and `input_number` target entities
 - ✅ **Visual editor**: every entity picker is filtered to the right domains
 
-**Status text logic:** 干燥中 · 制热 → 干燥中 → 制热中 → 风扇运行 → 待机.
+**Status text logic:** 制热中 → 风扇运行 → 待机.
 
 ---
 

@@ -229,7 +229,7 @@ Prism Dashboard includes **30+ custom cards** (including dark and light theme va
 - **prism-creality** – Creality printer with **CFS support** (same design as AMS), cover image, multi-printer view
   - Supports: K1, K1C, K1 Max, K1 SE, K2, K2 Plus, Ender 3 V3 series
   - Integrations: [ha_creality_ws](https://github.com/3dg1luk43/ha_creality_ws) (recommended) or Moonraker
-- **prism-dryer** – Filament dryer card with 3-tier dryer artwork, **制热 / 风扇 / 干燥** switches, target temperature control (air conditioner `climate`, `number` or `input_number`) and temperature sensor
+- **prism-dryer** – Filament dryer card with 3-tier dryer artwork, **制热 / 风扇** switches, target temperature control (air conditioner `climate`, `number` or `input_number`) and temperature sensor
 
 ### Dashboard Layout
 - **prism-sidebar** / **prism-sidebar-light** – Full sidebar with camera, weather, calendar

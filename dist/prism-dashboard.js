@@ -50281,7 +50281,7 @@ window.customCards.push({
 /**
  * Prism Dryer Card
  * Filament dryer (food-dehydrator style) card with the 3-tier chamber artwork,
- * heating / fan / drying switches, target temperature control and a temperature sensor.
+ * heating / fan switches, target temperature control and a temperature sensor.
  *
  * Entity options:
  *   temperature_sensor  - current temperature (sensor.*)
@@ -50292,7 +50292,6 @@ window.customCards.push({
  *                         "keep" = never switch mode, unset = auto-pick from hvac_modes)
  *   heating_switch      - heating switch (switch.* / input_boolean.*)
  *   fan_switch          - fan switch
- *   drying_switch       - drying switch
  *   humidity_sensor     - optional humidity sensor
  */
 
@@ -50338,8 +50337,7 @@ class PrismDryerCard extends HTMLElement {
       temperature_sensor: 'sensor.dryer_temperature',
       temperature_control: 'climate.living_room_ac',
       heating_switch: 'switch.dryer_heating',
-      fan_switch: 'switch.dryer_fan',
-      drying_switch: 'switch.dryer_drying'
+      fan_switch: 'switch.dryer_fan'
     };
   }
 
@@ -50374,11 +50372,6 @@ class PrismDryerCard extends HTMLElement {
         {
           name: 'fan_switch',
           label: '风扇开关',
-          selector: { entity: { domain: ['switch', 'input_boolean'] } }
-        },
-        {
-          name: 'drying_switch',
-          label: '干燥开关',
           selector: { entity: { domain: ['switch', 'input_boolean'] } }
         },
         {
@@ -50796,7 +50789,6 @@ class PrismDryerCard extends HTMLElement {
         }
         .card[data-status="heating"] .status-dot { background: #fb923c; box-shadow: 0 0 8px rgba(251, 146, 60, 0.85); }
         .card[data-status="fan"] .status-dot { background: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.85); }
-        .card[data-status="drying"] .status-dot { background: #4ade80; box-shadow: 0 0 8px rgba(74, 222, 128, 0.85); }
         .status-text {
           font-size: 11.5px;
           color: rgba(255, 255, 255, 0.55);
@@ -50903,15 +50895,8 @@ class PrismDryerCard extends HTMLElement {
         .pwr-led .led-halo { fill: rgba(255, 90, 60, 0); transition: fill 0.3s ease; }
         .is-heating .pwr-led .led-core { fill: #ff5a3c; }
         .is-heating .pwr-led .led-halo { fill: rgba(255, 90, 60, 0.3); animation: pdLedPulse 2s ease-in-out infinite; }
-        .is-drying:not(.is-heating) .pwr-led .led-core { fill: #4ade80; }
-        .is-drying:not(.is-heating) .pwr-led .led-halo { fill: rgba(74, 222, 128, 0.26); }
         @keyframes pdLedPulse {
           0%, 100% { opacity: 0.55; }
-          50% { opacity: 1; }
-        }
-        .is-drying .tray path { animation: pdAirFlow 3.2s ease-in-out infinite; }
-        @keyframes pdAirFlow {
-          0%, 100% { opacity: 0.75; }
           50% { opacity: 1; }
         }
         .is-heating .rocker { filter: drop-shadow(0 0 5px rgba(255, 84, 66, 0.55)); }
@@ -50919,7 +50904,7 @@ class PrismDryerCard extends HTMLElement {
         /* Switches */
         .switches {
           display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
+          grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 9px;
           margin-top: 4px;
         }
@@ -50985,17 +50970,6 @@ class PrismDryerCard extends HTMLElement {
           box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
         }
         .switch-tile[data-key="fan"].on .tile-icon ha-icon { animation: pdFanSpin 2.2s linear infinite; }
-        .switch-tile[data-key="drying"].on {
-          color: #b8f5cf;
-          border-color: rgba(74, 222, 128, 0.5);
-          background: linear-gradient(150deg, rgba(74, 222, 128, 0.24), rgba(74, 222, 128, 0.07));
-          box-shadow: 0 6px 18px -8px rgba(74, 222, 128, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-        }
-        .switch-tile[data-key="drying"].on .tile-icon {
-          color: #86efac;
-          background: rgba(74, 222, 128, 0.18);
-          box-shadow: 0 0 14px rgba(74, 222, 128, 0.32);
-        }
 
         /* Temperature control */
         .temp-control {
@@ -51156,8 +51130,7 @@ class PrismDryerCard extends HTMLElement {
           .is-heating .heat-glow,
           .is-heating .heat-waves path,
           .is-fan .fan-blades,
-          .is-heating .pwr-led .led-halo,
-          .is-drying .tray path {
+          .is-heating .pwr-led .led-halo {
             animation: none;
           }
         }
@@ -51185,7 +51158,6 @@ class PrismDryerCard extends HTMLElement {
         <div class="switches">
           ${this._switchTile('heating', '制热', 'mdi:fire')}
           ${this._switchTile('fan', '风扇', 'mdi:fan')}
-          ${this._switchTile('drying', '干燥', 'mdi:weather-windy')}
         </div>
 
         <div class="temp-control">
@@ -51312,8 +51284,7 @@ class PrismDryerCard extends HTMLElement {
   _switchEntity(key) {
     return {
       heating: this._config?.heating_switch,
-      fan: this._config?.fan_switch,
-      drying: this._config?.drying_switch
+      fan: this._config?.fan_switch
     }[key];
   }
 
@@ -51423,7 +51394,7 @@ class PrismDryerCard extends HTMLElement {
 
     // Switches
     const switchState = {};
-    for (const key of ['heating', 'fan', 'drying']) {
+    for (const key of ['heating', 'fan']) {
       const id = this._switchEntity(key);
       const state = this._state(id);
       const usable = this._isUsable(state);
@@ -51444,18 +51415,13 @@ class PrismDryerCard extends HTMLElement {
 
     const heatingOn = switchState.heating.on;
     const fanOn = switchState.fan.on;
-    const dryingOn = switchState.drying.on;
 
     card.classList.toggle('is-heating', heatingOn);
     card.classList.toggle('is-fan', fanOn);
-    card.classList.toggle('is-drying', dryingOn);
 
     let statusText = '待机';
     let statusKey = 'idle';
-    if (dryingOn) {
-      statusText = heatingOn ? '干燥中 · 制热' : '干燥中';
-      statusKey = 'drying';
-    } else if (heatingOn) {
+    if (heatingOn) {
       statusText = '制热中';
       statusKey = 'heating';
     } else if (fanOn) {
@@ -51555,7 +51521,7 @@ window.customCards.push({
   type: 'prism-dryer',
   name: 'Prism Dryer',
   preview: true,
-  description: 'Filament dryer card with 3-tier chamber artwork, heating / fan / drying switches and temperature control'
+  description: 'Filament dryer card with 3-tier chamber artwork, heating / fan switches and temperature control'
 });
 
 })();
