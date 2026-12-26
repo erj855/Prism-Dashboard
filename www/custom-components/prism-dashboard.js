@@ -51668,8 +51668,8 @@ window.customCards.push({
 (function() {
 /**
  * Prism Air Purifier Card
- * Xiaomi Mi Air Purifier 2 style card: white tower artwork with radial top
- * grille, live PM2.5 reading with AQI colour, power + mode control
+ * Xiaomi Mi Air Purifier 2 style card: box-shaped white body artwork (front,
+ * side and top faces) with a square perspective grille, live PM2.5 reading with AQI colour, power + mode control
  * (自动 / 睡眠 / 最爱), favorite fan level, indicator light / buzzer / child
  * lock quick toggles and a filter life bar.
  *
@@ -51887,40 +51887,71 @@ class PrismAirPurifierCard extends HTMLElement {
   }
 
   // ---------------------------------------------------------------------------
-  // Artwork: white tower with radial top grille, LED indicator and airflow
+  // Artwork: box-shaped white body (front / side / top), square top grille, LED
   // ---------------------------------------------------------------------------
   _purifierSvg() {
-    const C = 200;
-    const TOP = 102;      // top face centre y
-    const RX = 100;       // top face rx / body half width
-    const RY = 35;        // top face ry
-    const BOTTOM = 442;   // body bottom
+    // Box-shaped body: front face on the left, receding right face, top face
+    const X0 = 87;            // front face left
+    const X1 = 265;           // front face right
+    const YT = 126;           // front face top
+    const YB = 438;           // front face bottom
+    const DX = 48;            // depth vector (right + up)
+    const DY = -40;
+    const TY = YT + DY;       // back edge of the top face
+    const K = DX / (YT - TY); // horizontal shift per vertical unit (perspective)
+    const skewM = `matrix(1 0 ${(-K).toFixed(4)} 1 ${(K * YT).toFixed(2)} 0)`;
+    // plan (flat top-down) coordinates -> screen coordinates
+    const P = (x, y) => [x + (YT - y) * K, y];
 
-    // Radial grille slits drawn in the projected top ellipse
-    const gCy = 100;
-    const gRx = 82;
-    const gRy = 27.5;
-    let slits = '';
-    const N = 48;
-    for (let i = 0; i < N; i++) {
-      const a = (i / N) * Math.PI * 2;
-      const s = Math.sin(a);
-      const c = Math.cos(a);
-      const x1 = (C + gRx * 0.36 * s).toFixed(1);
-      const y1 = (gCy - gRy * 0.36 * c).toFixed(1);
-      const x2 = (C + gRx * 0.975 * s).toFixed(1);
-      const y2 = (gCy - gRy * 0.975 * c).toFixed(1);
-      slits += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+    // Polygon path with rounded corners
+    const roundPoly = (pts, r) => {
+      const n = pts.length;
+      const seg = (a, b) => {
+        const dx = b[0] - a[0], dy = b[1] - a[1];
+        const l = Math.hypot(dx, dy) || 1;
+        return [dx / l, dy / l];
+      };
+      let d = '';
+      for (let i = 0; i < n; i++) {
+        const p = pts[i], pv = pts[(i - 1 + n) % n], nx = pts[(i + 1) % n];
+        const v1 = seg(p, pv), v2 = seg(p, nx);
+        const a = [p[0] + v1[0] * r, p[1] + v1[1] * r];
+        const b = [p[0] + v2[0] * r, p[1] + v2[1] * r];
+        d += `${i ? 'L' : 'M'} ${a[0].toFixed(1)} ${a[1].toFixed(1)} Q ${p[0].toFixed(1)} ${p[1].toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)} `;
+      }
+      return d + 'Z';
+    };
+
+    const frontPath = `M ${X0} ${YT + 7} Q ${X0} ${YT} ${X0 + 7} ${YT} L ${X1 - 7} ${YT} Q ${X1} ${YT} ${X1} ${YT + 7} L ${X1} ${YB - 16} Q ${X1} ${YB} ${X1 - 16} ${YB} L ${X0 + 16} ${YB} Q ${X0} ${YB} ${X0} ${YB - 16} Z`;
+    const sidePath = `M ${X1} ${YT} L ${X1 + DX} ${TY} L ${X1 + DX} ${YB - 52} Q ${X1 + DX} ${YB - 42} ${X1 + DX - 8} ${YB - 36} L ${X1} ${YB} Z`;
+    const topPath = roundPoly([[X0, YT], [X1, YT], [X1 + DX, TY], [X0 + DX, TY]], 6);
+
+    // Square grille on the top face, expressed in plan coordinates
+    const GX0 = 92, GX1 = 254, GY0 = 90, GY1 = 117.5;
+    const grillePath = roundPoly([[GX0, GY0], [GX1, GY0], [GX1, GY1], [GX0, GY1]], 8);
+
+    // Mesh lines clipped to the grille
+    let mesh = '';
+    for (let x = GX0 + 6; x <= GX1 - 6; x += 6) {
+      mesh += `<line x1="${x}" y1="${GY0 + 2.6}" x2="${x}" y2="${GY1 - 2.6}"/>`;
+    }
+    for (let y = GY0 + 4.6; y <= GY1 - 4.6; y += 4.6) {
+      mesh += `<line x1="${GX0 + 2.6}" y1="${y.toFixed(1)}" x2="${GX1 - 2.6}" y2="${y.toFixed(1)}"/>`;
     }
 
-    // Rising airflow streams (visible while running)
+    // Hub + power button centred on the optical axis
+    const [HCX, HCY] = P((GX0 + GX1) / 2, (GY0 + GY1) / 2);
+    const PWX = 200;
+    const PWY = 122;
+
+    // Rising airflow streams above the outlet
     const airPath = (x, y0, segs) => {
       let d = `M ${x} ${y0}`;
       for (let i = 0; i < segs; i++) d += ' c -7 -8 7 -14 0 -22';
       return d;
     };
 
-    const bodyPath = `M 100 ${TOP} A ${RX} ${RY} 0 0 0 300 ${TOP} L 300 424 Q 300 ${BOTTOM} 282 ${BOTTOM} L 118 ${BOTTOM} Q 100 ${BOTTOM} 100 424 Z`;
+    const perfX = X0, perfW = X1 - X0, perfY = 284, perfH = YB - perfY;
 
     return `
     <svg class="purifier-svg" viewBox="0 0 400 456" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="空气净化器">
@@ -51931,24 +51962,28 @@ class PrismAirPurifierCard extends HTMLElement {
           <stop offset="100%" stop-color="#000" stop-opacity="0"/>
         </radialGradient>
         <linearGradient id="pa-body" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#a9b3bf"/>
-          <stop offset="7%" stop-color="#dde3ea"/>
-          <stop offset="22%" stop-color="#fbfcfd"/>
-          <stop offset="46%" stop-color="#ffffff"/>
-          <stop offset="72%" stop-color="#f0f3f7"/>
-          <stop offset="90%" stop-color="#d3dae3"/>
-          <stop offset="100%" stop-color="#a2acb8"/>
+          <stop offset="0%" stop-color="#e4e9ef"/>
+          <stop offset="8%" stop-color="#f5f7fa"/>
+          <stop offset="28%" stop-color="#ffffff"/>
+          <stop offset="62%" stop-color="#ffffff"/>
+          <stop offset="88%" stop-color="#eef1f6"/>
+          <stop offset="100%" stop-color="#d6dde6"/>
         </linearGradient>
-        <linearGradient id="pa-top" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="pa-side-grad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#dbe2ea"/>
+          <stop offset="45%" stop-color="#bfc9d5"/>
+          <stop offset="100%" stop-color="#9daab8"/>
+        </linearGradient>
+        <linearGradient id="pa-top" x1="0" y1="1" x2="0" y2="0">
           <stop offset="0%" stop-color="#ffffff"/>
           <stop offset="55%" stop-color="#f3f6f9"/>
-          <stop offset="100%" stop-color="#d9e0e8"/>
+          <stop offset="100%" stop-color="#d7dfe8"/>
         </linearGradient>
-        <radialGradient id="pa-grille" cx="50%" cy="42%" r="62%">
-          <stop offset="0%" stop-color="#b4bec9"/>
-          <stop offset="52%" stop-color="#cbd3dc"/>
-          <stop offset="100%" stop-color="#e4e9ef"/>
-        </radialGradient>
+        <linearGradient id="pa-grille" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#b5c0cb"/>
+          <stop offset="55%" stop-color="#ccd4dd"/>
+          <stop offset="100%" stop-color="#e0e6ed"/>
+        </linearGradient>
         <radialGradient id="pa-hub" cx="38%" cy="30%" r="78%">
           <stop offset="0%" stop-color="#ffffff"/>
           <stop offset="55%" stop-color="#e9edf2"/>
@@ -51959,24 +51994,31 @@ class PrismAirPurifierCard extends HTMLElement {
           <stop offset="70%" stop-color="#ffffff" stop-opacity="0.25"/>
           <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
         </linearGradient>
-        <linearGradient id="pa-side" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#7d8896" stop-opacity="0.28"/>
-          <stop offset="100%" stop-color="#7d8896" stop-opacity="0"/>
+        <linearGradient id="pa-lshade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#6c7a8c" stop-opacity="0.26"/>
+          <stop offset="100%" stop-color="#6c7a8c" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="pa-rshade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#6c7a8c" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#6c7a8c" stop-opacity="0.32"/>
         </linearGradient>
         <pattern id="pa-perf" width="8" height="8" patternUnits="userSpaceOnUse">
           <circle cx="4" cy="4" r="1.3" fill="rgba(140, 152, 168, 0.72)"/>
         </pattern>
         <linearGradient id="pa-perf-fade" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#000"/>
-          <stop offset="34%" stop-color="#000" stop-opacity="0.55"/>
-          <stop offset="62%" stop-color="#fff"/>
+          <stop offset="14%" stop-color="#000" stop-opacity="0.5"/>
+          <stop offset="42%" stop-color="#fff"/>
           <stop offset="100%" stop-color="#fff"/>
         </linearGradient>
         <mask id="pa-perf-mask">
-          <rect x="100" y="312" width="200" height="130" fill="url(#pa-perf-fade)"/>
+          <rect x="${perfX}" y="${perfY}" width="${perfW}" height="${perfH}" fill="url(#pa-perf-fade)"/>
         </mask>
         <clipPath id="pa-front-clip">
-          <path d="${bodyPath}"/>
+          <path d="${frontPath}"/>
+        </clipPath>
+        <clipPath id="pa-grille-clip" clipPathUnits="userSpaceOnUse">
+          <path d="${grillePath}"/>
         </clipPath>
         <radialGradient id="pa-hub-shade" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#000" stop-opacity="0.10"/>
@@ -51986,64 +52028,73 @@ class PrismAirPurifierCard extends HTMLElement {
 
       <!-- airflow above the outlet -->
       <g class="airflow" fill="none" stroke="var(--air-color, #7dd3fc)" stroke-width="3" stroke-linecap="round">
-        <path d="${airPath(148, 76, 2)}"/>
-        <path d="${airPath(172, 70, 3)}" opacity="0.92"/>
-        <path d="${airPath(200, 67, 3)}" opacity="0.92"/>
-        <path d="${airPath(228, 70, 3)}" opacity="0.92"/>
-        <path d="${airPath(252, 76, 2)}"/>
+        <path d="${airPath(146, 86, 2)}"/>
+        <path d="${airPath(173, 80, 3)}" opacity="0.92"/>
+        <path d="${airPath(200, 76, 3)}" opacity="0.92"/>
+        <path d="${airPath(227, 80, 3)}" opacity="0.92"/>
+        <path d="${airPath(254, 86, 2)}"/>
       </g>
 
       <!-- floor shadow -->
-      <ellipse cx="200" cy="449" rx="114" ry="11" fill="url(#pa-floor)"/>
+      <ellipse cx="200" cy="444" rx="128" ry="14" fill="url(#pa-floor)"/>
 
-      <!-- front face -->
-      <path d="${bodyPath}" fill="url(#pa-body)"/>
-
-      <!-- front details clipped to the body silhouette -->
-      <g clip-path="url(#pa-front-clip)">
-        <rect x="100" y="312" width="200" height="130" fill="url(#pa-perf)" mask="url(#pa-perf-mask)"/>
-        <path d="${bodyPath}" fill="none" stroke="rgba(90,104,122,0.22)" stroke-width="1.4"/>
-        <rect x="101" y="140" width="15" height="296" fill="url(#pa-side)"/>
-        <rect x="284" y="140" width="15" height="296" fill="url(#pa-side)"/>
-        <path d="M 120 166 C 117 230 117 322 119 398" fill="none" stroke="url(#pa-streak)" stroke-width="8" stroke-linecap="round" opacity="0.85"/>
-        <path d="M 131 158 C 130 240 130 332 131 414" fill="none" stroke="url(#pa-streak)" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
-        <!-- side seams -->
-        <path d="M 113 134 L 113 432" fill="none" stroke="rgba(96,110,128,0.32)" stroke-width="1.2"/>
-        <path d="M 287 134 L 287 432" fill="none" stroke="rgba(96,110,128,0.32)" stroke-width="1.2"/>
-        <path d="M 115 134 L 115 432" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1"/>
-        <!-- base trim -->
-        <path d="M 100 ${BOTTOM - 8} Q 200 ${BOTTOM + 3} 300 ${BOTTOM - 8}" fill="none" stroke="rgba(96,110,128,0.30)" stroke-width="1.6"/>
-      </g>
+      <!-- right side face -->
+      <path d="${sidePath}" fill="url(#pa-side-grad)"/>
+      <path d="M ${X1} ${YT} L ${X1 + DX} ${TY}" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.4"/>
+      <path d="${sidePath}" fill="none" stroke="rgba(84,98,116,0.34)" stroke-width="1.2" stroke-linejoin="round"/>
 
       <!-- top face -->
-      <ellipse cx="${C}" cy="${TOP}" rx="${RX}" ry="${RY}" fill="url(#pa-top)" stroke="rgba(255,255,255,0.85)" stroke-width="1.6"/>
-      <ellipse cx="${C}" cy="${TOP + 1.5}" rx="${RX - 4}" ry="${RY - 2}" fill="none" stroke="rgba(120,134,152,0.22)" stroke-width="1"/>
+      <path d="${topPath}" fill="url(#pa-top)" stroke="rgba(255,255,255,0.9)" stroke-width="1.6"/>
 
-      <!-- top grille -->
-      <ellipse cx="${C}" cy="${gCy}" rx="${gRx}" ry="${gRy}" fill="url(#pa-grille)" stroke="rgba(110,124,142,0.45)" stroke-width="1.4"/>
-      <ellipse cx="${C}" cy="${gCy}" rx="${gRx - 4.5}" ry="${gRy - 2}" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
-      <g class="grille-slits" stroke="rgba(84, 98, 116, 0.62)" stroke-width="1.4" stroke-linecap="round">
-        ${slits}
+      <!-- square grille in perspective -->
+      <g transform="${skewM}">
+        <g clip-path="url(#pa-grille-clip)">
+          <path d="${grillePath}" fill="url(#pa-grille)"/>
+          <g class="grille-slits" stroke="rgba(86, 100, 118, 0.55)" stroke-width="0.9" stroke-linecap="round">
+            ${mesh}
+          </g>
+        </g>
+        <path d="${grillePath}" fill="none" stroke="rgba(110,124,142,0.5)" stroke-width="1.4"/>
       </g>
-      <ellipse cx="${C}" cy="${gCy}" rx="32" ry="11.2" fill="url(#pa-hub-shade)"/>
-      <ellipse cx="${C}" cy="${gCy}" rx="30" ry="10.4" fill="url(#pa-hub)" stroke="rgba(255,255,255,0.8)" stroke-width="1.2"/>
-      <ellipse cx="${C}" cy="${gCy}" rx="30" ry="10.4" fill="none" stroke="rgba(110,124,142,0.35)" stroke-width="1"/>
-      <text x="${C}" y="${gCy + 3}" text-anchor="middle" font-size="7.6" font-weight="800" letter-spacing="0.6" fill="#8a96a5" font-family="system-ui, -apple-system, sans-serif">MI</text>
+
+      <!-- centre hub with MI mark -->
+      <ellipse cx="${HCX.toFixed(1)}" cy="${HCY.toFixed(1)}" rx="30" ry="14.5" fill="url(#pa-hub-shade)"/>
+      <ellipse cx="${HCX.toFixed(1)}" cy="${HCY.toFixed(1)}" rx="27" ry="13" fill="url(#pa-hub)" stroke="rgba(255,255,255,0.8)" stroke-width="1.2"/>
+      <ellipse cx="${HCX.toFixed(1)}" cy="${HCY.toFixed(1)}" rx="27" ry="13" fill="none" stroke="rgba(110,124,142,0.38)" stroke-width="1"/>
+      <text x="${HCX.toFixed(1)}" y="${(HCY + 3.4).toFixed(1)}" text-anchor="middle" font-size="7.6" font-weight="800" letter-spacing="0.6" fill="#8a96a5" font-family="system-ui, -apple-system, sans-serif">MI</text>
 
       <!-- top power button (clickable) -->
       <g class="svg-power">
-        <ellipse cx="200" cy="127" rx="22" ry="9" fill="transparent"/>
-        <ellipse cx="200" cy="127" rx="10.5" ry="3.8" fill="url(#pa-hub)" stroke="rgba(110,124,142,0.5)" stroke-width="1"/>
-        <ellipse cx="200" cy="126.8" rx="6" ry="2.1" fill="none" stroke="rgba(110,124,142,0.45)" stroke-width="0.9"/>
+        <ellipse cx="${PWX}" cy="${PWY}" rx="24" ry="6" fill="transparent"/>
+        <ellipse cx="${PWX}" cy="${PWY}" rx="11" ry="3.2" fill="url(#pa-hub)" stroke="rgba(110,124,142,0.55)" stroke-width="1"/>
+        <ellipse cx="${PWX}" cy="${PWY - 0.1}" rx="5.8" ry="1.7" fill="none" stroke="rgba(110,124,142,0.45)" stroke-width="0.9"/>
       </g>
 
+      <!-- front face -->
+      <path d="${frontPath}" fill="url(#pa-body)"/>
+
+      <!-- front details clipped to the body silhouette -->
+      <g clip-path="url(#pa-front-clip)">
+        <rect x="${perfX}" y="${perfY}" width="${perfW}" height="${perfH}" fill="url(#pa-perf)" mask="url(#pa-perf-mask)"/>
+        <rect x="${X0}" y="${YT}" width="15" height="${YB - YT}" fill="url(#pa-lshade)"/>
+        <rect x="${X1 - 32}" y="${YT}" width="32" height="${YB - YT}" fill="url(#pa-rshade)"/>
+        <rect x="98" y="${YT + 6}" width="12" height="298" rx="6" fill="url(#pa-streak)" opacity="0.88"/>
+        <rect x="114" y="${YT + 6}" width="4" height="304" rx="2" fill="url(#pa-streak)" opacity="0.7"/>
+        <!-- chamfer lines -->
+        <path d="M ${X0 + 12} ${YT + 8} L ${X0 + 12} ${YB - 8}" fill="none" stroke="rgba(140,154,172,0.42)" stroke-width="1"/>
+        <path d="M ${X1 - 12} ${YT + 8} L ${X1 - 12} ${YB - 8}" fill="none" stroke="rgba(140,154,172,0.45)" stroke-width="1"/>
+        <!-- base trim -->
+        <path d="M ${X0} ${YB - 14} Q 176 ${YB - 7} ${X1} ${YB - 14}" fill="none" stroke="rgba(96,110,128,0.28)" stroke-width="1.6"/>
+      </g>
+      <path d="${frontPath}" fill="none" stroke="rgba(90,104,122,0.24)" stroke-width="1.4"/>
+
       <!-- front indicator LED (AQI colour) -->
-      <g class="led" transform="translate(200 166)">
+      <g class="led" transform="translate(176 156)">
         <circle class="led-halo" r="11"/>
         <circle class="led-ring" r="7" fill="none" stroke-width="1.2"/>
         <circle class="led-core" r="2.8"/>
       </g>
-      <text class="led-label" x="200" y="182.5" text-anchor="middle" font-size="6.2" font-weight="600" letter-spacing="1.4" fill="rgba(120,134,152,0.75)" font-family="system-ui, -apple-system, sans-serif">PM2.5</text>
+      <text class="led-label" x="176" y="173" text-anchor="middle" font-size="6.2" font-weight="600" letter-spacing="1.4" fill="rgba(120,134,152,0.75)" font-family="system-ui, -apple-system, sans-serif">PM2.5</text>
     </svg>`;
   }
 
@@ -53225,7 +53276,7 @@ window.customCards.push({
   type: 'prism-airpurifier',
   name: 'Prism Air Purifier',
   preview: true,
-  description: 'Xiaomi Mi Air Purifier 2 style card with tower artwork, PM2.5 AQI colour, power / mode control, favorite fan level, quick toggles and filter life'
+  description: 'Xiaomi Mi Air Purifier 2 style card with box-shaped artwork, PM2.5 AQI colour, power / mode control, favorite fan level, quick toggles and filter life'
 });
 
 })();

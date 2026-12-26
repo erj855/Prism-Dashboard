@@ -704,7 +704,7 @@ hvac_mode: heat       # climate only: mode to switch on when adjusting target wh
 
 ### prism-airpurifier
 
-A Xiaomi Mi Air Purifier 2 card with a white tower illustration (radial top grille, perforated intake, LED indicator and rising airflow). It shows the live **PM2.5** reading coloured by China AQI level, controls power and the **自动 / 睡眠 / 最爱** modes, the favorite fan level, and provides quick toggles for the indicator light, buzzer and child lock plus a filter life bar.
+A Xiaomi Mi Air Purifier 2 card with a box-shaped white body illustration (front / side / top faces, square top grille in perspective, perforated intake, LED indicator and rising airflow). It shows the live **PM2.5** reading coloured by China AQI level, controls power and the **自动 / 睡眠 / 最爱** modes, the favorite fan level, and provides quick toggles for the indicator light, buzzer and child lock plus a filter life bar.
 
 **Usage:**
 

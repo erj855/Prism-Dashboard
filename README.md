@@ -204,7 +204,7 @@ Prism Dashboard includes **30+ custom cards** (including dark and light theme va
 - **prism-heat-small** / **prism-heat-small-light** – Compact heating card
 
 ### Air Quality
-- **prism-airpurifier** – Xiaomi Mi Air Purifier 2 card: white tower artwork with radial top grille, PM2.5 reading with AQI colour, power + mode control (自动 / 睡眠 / 最爱), favorite fan level, indicator light / buzzer / child lock toggles and filter life bar
+- **prism-airpurifier** – Xiaomi Mi Air Purifier 2 card: box-shaped white body artwork with square top grille, PM2.5 reading with AQI colour, power + mode control (自动 / 睡眠 / 最爱), favorite fan level, indicator light / buzzer / child lock toggles and filter life bar
 
 ### Lights
 - **prism-button** / **prism-button-light** – Entity button with brightness slider
