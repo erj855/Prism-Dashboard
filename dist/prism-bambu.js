@@ -4977,7 +4977,7 @@ class PrismBambuCard extends HTMLElement {
         .card {
             position: relative;
             width: 100%;
-            min-height: 600px;
+            min-height: var(--prism-card-min-height, 880px);
             border-radius: 32px;
             padding: 24px;
             display: flex;
@@ -6955,4 +6955,3 @@ window.customCards.push({
   preview: true,
   description: 'Bambu Lab 3D Printer card with AMS support'
 });
-

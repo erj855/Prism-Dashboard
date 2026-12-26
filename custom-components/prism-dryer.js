@@ -443,6 +443,9 @@ class PrismDryerCard extends HTMLElement {
         .card {
           position: relative;
           width: 100%;
+          min-height: var(--prism-card-min-height, 880px);
+          display: flex;
+          flex-direction: column;
           padding: 22px 22px 20px;
           border-radius: 32px;
           overflow: hidden;
@@ -561,6 +564,8 @@ class PrismDryerCard extends HTMLElement {
         .stage {
           position: relative;
           display: flex;
+          flex: 1 1 auto;
+          align-items: center;
           justify-content: center;
           padding: 2px 0 8px;
         }
