@@ -223,6 +223,7 @@ Prism Dashboard includes **30+ custom cards** (including dark and light theme va
 ### Cleaning
 - **prism-vacuum** / **prism-vacuum-light** – Vacuum robot card
 - **prism-vacuum-switchbot** – Specialized card for SwitchBot vacuums
+- **prism-xiaomi-vacuum** – Xiaomi / Mijia robot vacuum card (rockrobo.vacuum.v1): white round robot artwork with LDS laser turret and LED-ring power / home buttons, start / pause / dock / locate, suction levels, battery ring, cleaning statistics and consumable life
 
 ### Energy
 - **prism-energy** – Energy flow visualization with animations

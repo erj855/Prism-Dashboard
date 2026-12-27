@@ -1086,6 +1086,77 @@ Outlet labels are read from the entities' `friendly_name` automatically (临时�
 
 ---
 
+### prism-xiaomi-vacuum
+
+A card for the **Xiaomi / Mijia robot vacuum** (米家扫地机器人, `rockrobo.vacuum.v1`). The illustration shows the real robot from above: a white round body with its thickness, a raised **LDS laser turret** (dark glass with a cyan scan beam), the two physical buttons (power / home) inside a pill-shaped key cluster surrounded by the **LED ring**, the 米家 wordmark, the dust-bin lid seam and the front bumper band with the ultrasonic sensor window. The artwork reacts to the live vacuum state:
+
+| Vacuum state | LED ring / beam | Status line |
+| --- | --- | --- |
+| `cleaning` | cyan ring breathing + rotating LDS scan beam | 正在清扫 · 标准 |
+| `paused` | amber steady | 已暂停 · 强劲 |
+| `returning` | violet breathing | 回充中 |
+| `docked`, battery < 99% | amber breathing (battery ring pulses too) | 充电中 · 42% |
+| `docked`, battery ≥ 99% | green steady | 已回充 · 100% |
+| `idle` | white steady | 待机 · 88% |
+| `error` | red blinking | 发生故障 |
+| `unavailable` / missing | dimmed / grey | 设备离线 / 实体不存在 |
+
+The header shows the robot name, the status line, an optional **map button** (opens the map camera's more-info) and a circular **battery ring** (green ≥ 50 %, amber 20–49 %, red < 20 %, pulses while charging). Below the artwork:
+
+- **Action row**: primary button (开始清扫 / 暂停 / 继续清扫 / 重试清扫 depending on state), 回充 (`vacuum.return_to_base`, disabled while docked / returning) and 定位 (`vacuum.locate`, makes the robot announce its location).
+- **Suction control**: segmented buttons built from `fan_speed_list` (Silent 静音 / Standard 标准 / Medium 中 / Turbo 强劲 by default) → `vacuum.set_fan_speed`.
+- **Stats tiles**: 上次面积 (m²), 上次时长 (minutes / hours), 清扫次数.
+- **耗材寿命**: 2×2 grid with remaining percentage bars for 主刷 / 边刷 / 滤网 / 传感 (green ≥ 50 %, amber 20–49 %, red < 20 %).
+- **Totals**: 累计面积 and 累计时长 chips.
+
+All values are read from the entities' own units; sensor states are only formatted (area keeps one decimal, durations are converted to minutes / hours). The card calls `vacuum.start`, `pause`, `return_to_base`, `locate` and `set_fan_speed`, which are provided by the `xiaomi_miio` vacuum integration behind `vacuum.sao_di_ji_qi_ren`.
+
+**Usage:**
+
+```yaml
+type: custom:prism-xiaomi-vacuum
+# name: 扫地机器人                                       # optional; defaults to the vacuum friendly name
+entity: vacuum.sao_di_ji_qi_ren
+battery_entity: sensor.ban_gong_shi_sao_di_ji_qi_ren_battery
+last_area_entity: sensor.sao_di_ji_qi_ren_last_clean_area
+last_duration_entity: sensor.sao_di_ji_qi_ren_last_clean_duration
+total_count_entity: sensor.sao_di_ji_qi_ren_total_clean_count
+total_area_entity: sensor.sao_di_ji_qi_ren_total_clean_area
+total_duration_entity: sensor.sao_di_ji_qi_ren_total_duration
+main_brush_entity: sensor.template_vacuum_mainbrush
+side_brush_entity: sensor.template_vacuum_sidebrush
+filter_entity: sensor.template_vacuum_filter
+sensor_dirty_entity: sensor.template_vacuum_sensors
+map_camera: camera.xiaomi_cloud_map_extractor   # optional
+```
+
+Every entity except `entity` is optional: unconfigured sensors hide their tile / chip / part, and a card with only `entity` still shows the header, artwork, actions and suction levels.
+
+**Options:**
+
+| Option | Domain | Description |
+| --- | --- | --- |
+| `name` | text | Card title; defaults to the vacuum's `friendly_name` (fallback 米家扫地机器人) |
+| `entity` | `vacuum` | Robot vacuum entity |
+| `battery_entity` | `sensor` | Battery level (%) → battery ring |
+| `last_area_entity` | `sensor` | Last cleaning area (m²) → 上次面积 tile |
+| `last_duration_entity` | `sensor` | Last cleaning duration (s) → 上次时长 tile (shown in 分 / 小时) |
+| `total_count_entity` | `sensor` | Total cleaning count → 清扫次数 tile |
+| `main_brush_entity` | `sensor` | Main brush remaining life (%) |
+| `side_brush_entity` | `sensor` | Side brush remaining life (%) |
+| `filter_entity` | `sensor` | Filter remaining life (%) |
+| `sensor_dirty_entity` | `sensor` | Sensor remaining life (%) |
+| `total_area_entity` | `sensor` | Total cleaned area (m²) → 累计面积 chip |
+| `total_duration_entity` | `sensor` | Total cleaning time (s) → 累计时长 chip |
+| `map_camera` | `camera` / `image` | Optional map camera → header map button opens its more-info |
+
+**Behavior:**
+- **Interactions**: buttons call `vacuum.start` / `pause` / `return_to_base` / `locate` / `set_fan_speed` with a 6 s optimistic state (cleared as soon as the real state changes); the artwork's power button toggles clean / pause and the home button docks; clicking the robot body, the battery ring, the map button, stats tiles, consumable parts, totals chips or the fan options targets the matching more-info / service.
+- **Availability**: when the vacuum is `unavailable` / `unknown` (or missing) the card is dimmed and all controls are disabled; a configured but missing sensor shows `--`.
+- **Visual editor**: entity pickers are filtered to the right domains; the battery / stats / consumables are grouped in collapsible sections.
+
+---
+
 ### prism-energy
 
 An energy flow card with glassmorphism design for visualizing solar generation, grid import/export, battery storage, home consumption, and EV charging. Optimized for the [OpenEMS/Fenecon Integration](https://github.com/Lamarqe/ha_openems).
