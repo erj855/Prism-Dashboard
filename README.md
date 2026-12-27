@@ -234,6 +234,9 @@ Prism 仪表盘包含 **30+ 张自定义卡片**（含深色与浅色主题变�
 - **prism-nas** – 群晖 NAS 卡片（DS1819+ 四分之三视角 + 侧板 Logo）：顶部控制条（Synology / STATUS / ALERT / 电源 / LAN1–LAN4）、金属盘位框与 8 个高剖热插拔托盘及每盘 LED、底部型号标签与 USB 口、存储卷容量条、CPU / 内存 / 温度 / 网络瓦片、硬盘温度徽标以及风扇档位（静音 / 冷却 / 全速）
 - **prism-ds918** – 群晖 DS918+ 4 盘位 NAS 卡片：四分之三视角机身与侧面散热孔 + Synology Logo，4 个宽热插拔托盘（编号、散热栅格、释放拉手、状态 LED）与右侧控制列（Synology 字标、电源键、STATUS / ALERT / LAN1 / LAN2 指示灯、型号与前置 USB 3.0），存储卷容量条、CPU / 内存 / 温度 / 网络瓦片、四盘温度徽标及风扇模式（静音 / 冷却 / 全速）
 
+### 服务器与虚拟化
+- **prism-pve** – Proxmox VE 节点卡片：深灰蓝迷你主机 / 软路由四分之三视角插画（顶部散热鳍片与随真实风扇转速旋转的 7 叶风扇、侧面 PVE 压印与散热槽、正面 4 个 2.5G 网口 ETH3–ETH0 / DC-12V / COM / 状态 LED），CPU / 内存 / 存储 / 温度四联瓦片（带进度条与阈值变色）、自动发现的虚拟机与容器列表（VM / CT 徽标、运行状态、CPU / 内存、启动 / 关机按钮），底部独立 PWM 风扇控制区（开关 + 转速滑块 + RPM），全中文界面
+
 ### 3D 打印
 - **prism-3dprinter** – 面向 **Moonraker/Klipper** 的通用 3D 打印机卡片（Voron、Prusa、RatRig 等）
 - **prism-bambu** – 拓竹（Bambu Lab）打印机卡片，支持 **AMS**、封面图、多打印机视图（中文界面：状态 / 标签 / 配置表单 / 弹窗均已汉化）
@@ -247,7 +250,7 @@ Prism 仪表盘包含 **30+ 张自定义卡片**（含深色与浅色主题变�
 
 ### 近期新增卡片详情
 
-> 以下五张为本仓库近期新增的中文定制卡片，可直接复制 YAML 使用；完整选项与行为说明见 [Custom Components README](custom-components/README.md)。
+> 以下六张为本仓库近期新增的中文定制卡片，可直接复制 YAML 使用；完整选项与行为说明见 [Custom Components README](custom-components/README.md)。
 
 #### 1. prism-dc1 — 斐讯 zDC1 智能排插
 
@@ -353,6 +356,39 @@ outlet_6_entity: switch.ztc1_6_d0bae464105e    # 空闲6
 power_entity: sensor.ztc1_power_d0bae464105e   # 瞬时功率（W）
 energy_entity: sensor.ztc1_spent               # 累计用电（kWh）
 runtime_entity: sensor.ztc1_time_d0bae464105e  # 运行时间
+```
+
+#### 6. prism-pve — Proxmox VE 节点卡片
+
+- 参考迷你主机 / 软路由产品图绘制：深灰蓝金属机身，顶部散热鳍片 + 凹陷式 7 叶 PWM 风扇（随 `fan_entity` 的真实开关与转速旋转 / 调速 / 停转），左侧散热槽与压印 `PVE` 字标，正面 4 个 2.5G 网口（ETH3–ETH0，链路灯与活动灯闪烁）、DC-12V 电源口、COM 串口与 ALERT / ACT / PWR 状态灯；在线时绿灯点亮，离线时红灯报警并置灰
+- 顶部状态行（`节点在线 · PVE 9.3.1` / `节点离线`）、运行中客户机数量徽标与运行时间角标（来自 `uptime_entity` 时间戳，自动换算为天 / 小时）
+- 四联资源瓦片：CPU（副标题为 1 分钟负载）、内存（已用 / 总容量 GB）、存储（已用 / 总容量 GB）、CPU 温度（副标题为 NVMe / 硬盘温度），带进度条与阈值变色（CPU ≥ 75% / 90%，内存 ≥ 80% / 92%，存储 ≥ 80% / 90%，温度 ≥ 62°C / 75°C）
+- **客户机列表自动发现**：无需逐个配置，扫描 HA 中所有 `binary_sensor.<qemu|lxc>_*_<id>_status`，生成 `VM` / `CT` 徽标行（名称、编号、运行 LED、CPU% / 内存%），运行中的排在前面、已停止的置灰靠后；存在 `button.<base>_start` / `button.<base>_shutdown` 时出现「启动 / 电源」按钮（关机前会弹窗确认），点按整行打开该客户机的 more-info
+- **底部独立风扇区**（`fan_entity` / `fan_rpm_entity`）：圆形电源开关 + 无级转速滑块（0–100%，拖动时实时预览百分比与风扇转速动画，松手后调用 `fan.set_percentage` / `fan.turn_off`，1.8 s 乐观状态）+ 实时 RPM 胶囊（点击查看转速历史）；与节点在线状态相互独立，节点离线时仍可控制风扇
+- 所有实体均可在可视化编辑器中选择或留空（留空即隐藏 / 置灰对应区域），全部中文界面
+
+```yaml
+type: custom:prism-pve
+name: PVE 服务器                                  # 可选，默认「PVE 服务器」
+node_entity: binary_sensor.node_pve_status
+status_entity: sensor.wang_luo_node_pve_status
+version_entity: sensor.wang_luo_node_pve_version
+uptime_entity: sensor.node_pve_last_boot
+cpu_entity: sensor.node_pve_cpu_used
+memory_entity: sensor.node_pve_memory_used_percentage
+memory_used_entity: sensor.node_pve_memory_used
+memory_free_entity: sensor.node_pve_memory_free
+disk_entity: sensor.node_pve_disk_used_percentage
+disk_used_entity: sensor.node_pve_disk_used
+disk_free_entity: sensor.node_pve_disk_free
+cpu_temp_entity: sensor.pve_cpu_temp
+nvme_temp_entity: sensor.pve_nvme_temp
+disk_temp_entity: sensor.disk_pve_lexar_ssd_nm710_1tb_dev_nvme0n1_temperature
+load_entity: sensor.wang_luo_node_pve_load_average_1_min
+vm_count_entity: sensor.node_pve_virtual_machines_running
+ct_count_entity: sensor.node_pve_containers_running
+fan_entity: fan.esphome_fan_pwm_fan               # 底部风扇开关 + 转速滑块
+fan_rpm_entity: sensor.esphome_fan_pwm_fan_rpm    # 底部 RPM 胶囊
 ```
 
 > 📚 所有卡片的**完整文档**见 [Custom Components README](custom-components/README.md)

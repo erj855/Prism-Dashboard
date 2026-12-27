@@ -880,6 +880,54 @@ drive_count: 4                                             # 0–4 (DS918+ has f
 
 ---
 
+### prism-pve
+
+A card for a **Proxmox VE node** (in this instance the `proxmoxve_custom` node `pve`, version 9.3.1 on an i7-1265U). The artwork is drawn after the reference mini-PC / soft-router photos: a dark slate aluminium chassis in three-quarter view with a finned heatsink top and a recessed **7-blade PWM fan** that spins with the real fan state and speed (0.55 s per turn at 100%, slowing down linearly to 2.45 s, paused when off), a vent slot and embossed `PVE` wordmark on the left side panel, and a front I/O panel with four **2.5G RJ45 ports** (`ETH3`–`ETH0`, green link LEDs + blinking amber activity LEDs), `DC-12V` barrel jack, `COM` port, `ALERT / ACT / PWR` status LEDs and the `PVE` brand. Online lights the green / amber LEDs and the teal stage glow; offline switches the alert LED red, desaturates the artwork and dims the stats / guests.
+
+The header carries the node status line (`节点在线 · PVE 9.3.1` / `节点离线` / `未配置实体`), a running-guest count pill and (over the artwork) an uptime chip derived from the last-boot timestamp. Four stat tiles show **CPU** (sub: 1-minute load), **内存** (sub: used / total GB), **存储** (sub: used / total GB) and **CPU 温度** (sub: NVMe temperature, falling back to the NVMe disk temperature), each with a progress bar and warning thresholds (CPU 75 / 90 %, memory 80 / 92 %, storage 80 / 90 %, temperature 62 / 75 °C). Below them the **客户机** section lists every guest discovered from the state machine — `binary_sensor.<qemu|lxc>_*_<id>_status` entities become `VM` / `CT` rows with name, `#id`, run LED and CPU % / memory % (running first by id, then stopped / unknown ones dimmed). If `button.<base>_start` or `button.<base>_shutdown` exists, a 启动 pill or power button appears on that row; shutting down asks for confirmation first. Tap a row for the guest's more-info dialog.
+
+The bottom **散热风扇** panel is independent from the node state: a round power button, a 0–100 % speed slider (live preview while dragging, calls `fan.set_percentage` / `fan.turn_off` on release with a 1.8 s optimistic state) and a `RPM` pill (tap for the RPM sensor). When the fan is `off` the slider sits at 0 and the artwork fan stops.
+
+**Usage:**
+
+```yaml
+# Defaults match the proxmoxve_custom entities of node "pve" in the home HA instance
+type: custom:prism-pve
+name: PVE 服务器                                      # optional, default PVE 服务器
+node_entity: binary_sensor.node_pve_status            # node running (binary_sensor)
+status_entity: sensor.wang_luo_node_pve_status        # optional: online / offline sensor
+version_entity: sensor.wang_luo_node_pve_version      # → 状态行 “节点在线 · PVE 9.3.1”
+uptime_entity: sensor.node_pve_last_boot              # timestamp → “已运行 61 天”
+cpu_entity: sensor.node_pve_cpu_used                  # % → CPU tile
+memory_entity: sensor.node_pve_memory_used_percentage # % → 内存 tile
+memory_used_entity: sensor.node_pve_memory_used       # GB
+memory_free_entity: sensor.node_pve_memory_free       # GB (used + free = total)
+disk_entity: sensor.node_pve_disk_used_percentage     # % → 存储 tile
+disk_used_entity: sensor.node_pve_disk_used           # GB
+disk_free_entity: sensor.node_pve_disk_free           # GB
+cpu_temp_entity: sensor.pve_cpu_temp                  # °C → CPU 温度 tile
+nvme_temp_entity: sensor.pve_nvme_temp                # °C → tile subtitle
+disk_temp_entity: sensor.disk_pve_lexar_ssd_nm710_1tb_dev_nvme0n1_temperature  # fallback subtitle
+load_entity: sensor.wang_luo_node_pve_load_average_1_min                      # → CPU subtitle
+vm_count_entity: sensor.node_pve_virtual_machines_running                    # fallback counts
+ct_count_entity: sensor.node_pve_containers_running                          # fallback counts
+fan_entity: fan.esphome_fan_pwm_fan                   # bottom fan toggle + slider
+fan_rpm_entity: sensor.esphome_fan_pwm_fan_rpm        # bottom RPM pill
+```
+
+**Guest auto-discovery:** no configuration is needed. For every `binary_sensor.<qemu|lxc>_<slug>_<id>_status` the card reads `sensor.<base>_cpu_used`, `sensor.<base>_memory_used_percentage`, `sensor.wang_luo_<base>_ip_address` (tooltip) and the optional `button.<base>_start` / `button.<base>_shutdown`; the display name is parsed from the binary sensor's friendly name (`QEMU HA (111) 状态` → `HA #111`). Guests are sorted running-first by numeric id.
+
+**Options:** every entity above can be cleared in the visual editor; empty fields hide or grey out their area (`fan_entity` empty hides the whole fan panel, `name` empty falls back to `PVE 服务器`). The form groups options into 节点状态 / 资源监控 / 散热风扇 expandable sections.
+
+**Behavior:**
+- **Fan control**: dragging previews the percentage, fill, spin speed and `拖动中 · 60%`; releasing calls `fan.set_percentage` (1–100) or `fan.turn_off` (0); the round button calls `fan.turn_on` / `fan.turn_off`. Optimistic state lasts 1.8 s, then re-syncs with the real entity. `fan_rpm_entity` defaults to `sensor.<fan object>_rpm` when the configured one is missing.
+- **Guest actions**: 启动 calls `button.<base>_start`; the power button calls `button.<base>_shutdown` after a confirm dialog. Pending rows show `启动中…` / `关闭中…` for up to 6 s or until the guest state flips. In this HA instance only the stopped `Win10 (103)` guest exposes these button entities.
+- **Threshold colours**: stat tiles turn amber / red at the CPU / memory / storage / temperature limits listed above; offline or unavailable readings show `--` and dim the tile.
+- **Animations**: fan blades (paused when the fan is off), LAN activity LEDs and the ACT status LED animate while the node is online; all animations are disabled under `prefers-reduced-motion`.
+- **Container queries**: ≤ 430 px the guest grid folds to one column; ≤ 380 px the stat tiles become 2×2; ≤ 300 px the CPU% is dropped from guest rows to keep names readable.
+
+---
+
 ### prism-creality
 
 A Creality 3D printer card with **CFS (Creality Filament System)** support, glassmorphism design, and full feature parity with prism-bambu. Supports K1, K1C, K1 Max, K1 SE, K2, K2 Plus, Ender 3 V3 series.
