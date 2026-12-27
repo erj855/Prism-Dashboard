@@ -13855,7 +13855,7 @@ class PrismLedCard extends HTMLElement {
     }
   
     getCardSize() {
-      return 3;
+      return 2;
     }
 
     // Translation helper - English default, German if HA is set to German
@@ -14143,13 +14143,13 @@ class PrismLedCard extends HTMLElement {
             // Keep Neumorphism pressed style + add color glow
             headerIcon.style.background = 'linear-gradient(145deg, rgba(25, 27, 30, 1), rgba(30, 32, 38, 1))';
             headerIcon.style.color = color;
-            headerIcon.style.boxShadow = `inset 3px 3px 8px rgba(0, 0, 0, 0.7), inset -2px -2px 4px rgba(255, 255, 255, 0.03), 0 0 12px ${color}50`;
-            if(headerIconHaIcon) headerIconHaIcon.style.filter = `drop-shadow(0 0 6px ${color})`;
+            headerIcon.style.boxShadow = `inset 2px 2px 5px rgba(0, 0, 0, 0.7), inset -1px -1px 3px rgba(255, 255, 255, 0.03), 0 0 8px ${color}50`;
+            if(headerIconHaIcon) headerIconHaIcon.style.filter = `drop-shadow(0 0 4px ${color})`;
         } else if(headerIcon) {
             // Reset to raised state when off
             headerIcon.style.background = 'linear-gradient(145deg, rgba(35, 38, 45, 1), rgba(28, 30, 35, 1))';
             headerIcon.style.color = 'rgba(255,255,255,0.4)';
-            headerIcon.style.boxShadow = '4px 4px 10px rgba(0, 0, 0, 0.5), -2px -2px 6px rgba(255, 255, 255, 0.03), inset 0 1px 2px rgba(255, 255, 255, 0.05)';
+            headerIcon.style.boxShadow = '3px 3px 7px rgba(0, 0, 0, 0.5), -1px -1px 4px rgba(255, 255, 255, 0.03), inset 0 1px 2px rgba(255, 255, 255, 0.05)';
             if(headerIconHaIcon) headerIconHaIcon.style.filter = 'none';
         }
     }
@@ -14180,81 +14180,82 @@ class PrismLedCard extends HTMLElement {
             display: block;
             font-family: system-ui, -apple-system, sans-serif;
           }
+          /* 整体尺寸为原版的 2/3（卡片 290x425 -> 约 193x283） */
           .card {
             background: rgba(30, 32, 36, 0.6);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border-radius: 24px;
+            border-radius: 16px;
             border: 1px solid rgba(255,255,255,0.05);
             border-top: 1px solid rgba(255, 255, 255, 0.15);
             border-bottom: 1px solid rgba(0, 0, 0, 0.4);
-            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0,0,0,0.3);
-            padding: 20px;
+            box-shadow: 0 7px 14px -4px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0,0,0,0.3);
+            padding: 13px;
             color: white;
             user-select: none;
             box-sizing: border-box;
-            display: flex; flex-direction: column; gap: 20px;
+            display: flex; flex-direction: column; gap: 13px;
           }
           
           /* Header */
           .header {
               display: flex; justify-content: space-between; align-items: center;
           }
-          .header-left { display: flex; align-items: center; gap: 16px; }
+          .header-left { display: flex; align-items: center; gap: 11px; flex: 1 1 auto; min-width: 0; }
           
           .icon-box {
-              width: 40px; height: 40px; min-width: 40px; min-height: 40px; border-radius: 50%;
+              width: 27px; height: 27px; min-width: 27px; min-height: 27px; border-radius: 50%;
               background: linear-gradient(145deg, rgba(35, 38, 45, 1), rgba(28, 30, 35, 1)); 
               color: rgba(255,255,255,0.4);
               display: flex; align-items: center; justify-content: center;
               transition: all 0.5s ease;
               box-shadow: 
-                  4px 4px 10px rgba(0, 0, 0, 0.5),
-                  -2px -2px 6px rgba(255, 255, 255, 0.03),
+                  3px 3px 7px rgba(0, 0, 0, 0.5),
+                  -1px -1px 4px rgba(255, 255, 255, 0.03),
                   inset 0 1px 2px rgba(255, 255, 255, 0.05);
               border: 1px solid rgba(255, 255, 255, 0.05);
           }
           .icon-box ha-icon {
-              width: 22px; height: 22px; --mdc-icon-size: 22px;
+              width: 15px; height: 15px; --mdc-icon-size: 15px;
           }
           .icon-box.active {
               background: linear-gradient(145deg, rgba(25, 27, 30, 1), rgba(30, 32, 38, 1));
-              box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.7), inset -2px -2px 4px rgba(255, 255, 255, 0.03);
+              box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.7), inset -1px -1px 3px rgba(255, 255, 255, 0.03);
           }
           .icon-box.active ha-icon {
-              filter: drop-shadow(0 0 6px currentColor);
+              filter: drop-shadow(0 0 4px currentColor);
           }
           
-          .info { display: flex; flex-direction: column; justify-content: center; height: 40px; }
-          .title { font-size: 1.125rem; font-weight: 700; color: rgba(255, 255, 255, 0.9); line-height: 1; }
-          .subtitle { font-size: 0.75rem; font-weight: 500; color: rgba(255, 255, 255, 0.6); margin-top: 4px; }
+          .info { display: flex; flex-direction: column; justify-content: center; height: 27px; min-width: 0; }
+          .title { font-size: 12px; font-weight: 700; color: rgba(255, 255, 255, 0.9); line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+          .subtitle { font-size: 9px; font-weight: 500; color: rgba(255, 255, 255, 0.6); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
           
           .power-btn {
-              width: 48px; height: 48px; border-radius: 16px;
+              width: 32px; height: 32px; border-radius: 11px;
               display: flex; align-items: center; justify-content: center;
               transition: all 0.2s; cursor: pointer;
               background: linear-gradient(145deg, rgba(35, 38, 45, 1), rgba(28, 30, 35, 1));
               color: rgba(255,255,255,0.4);
               border: 1px solid rgba(255,255,255,0.05);
               box-shadow: 
-                  4px 4px 10px rgba(0, 0, 0, 0.5),
-                  -2px -2px 6px rgba(255, 255, 255, 0.03),
+                  3px 3px 7px rgba(0, 0, 0, 0.5),
+                  -1px -1px 4px rgba(255, 255, 255, 0.03),
                   inset 0 1px 2px rgba(255, 255, 255, 0.05);
           }
           .power-btn ha-icon {
-              width: 22px;
-              height: 22px;
-              --mdc-icon-size: 22px;
+              width: 15px;
+              height: 15px;
+              --mdc-icon-size: 15px;
               display: flex;
               align-items: center;
               justify-content: center;
           }
           .power-btn.active {
               background: linear-gradient(145deg, rgba(25, 27, 30, 1), rgba(30, 32, 38, 1));
-              box-shadow: inset 3px 3px 8px rgba(0,0,0,0.7), inset -2px -2px 4px rgba(255,255,255,0.03);
+              box-shadow: inset 2px 2px 5px rgba(0,0,0,0.7), inset -1px -1px 3px rgba(255,255,255,0.03);
           }
           .power-btn.active ha-icon {
-              filter: drop-shadow(0 0 6px currentColor);
+              filter: drop-shadow(0 0 4px currentColor);
           }
           .power-btn:hover:not(.active) { 
               background: linear-gradient(145deg, rgba(40, 43, 50, 1), rgba(32, 34, 40, 1));
@@ -14262,15 +14263,15 @@ class PrismLedCard extends HTMLElement {
           
           /* Mode Switcher */
           .mode-switch {
-              display: flex; padding: 4px; 
+              display: flex; padding: 3px; 
               background: linear-gradient(145deg, rgba(25, 27, 30, 1), rgba(30, 32, 38, 1));
-              box-shadow: inset 3px 3px 8px rgba(0,0,0,0.7), inset -2px -2px 4px rgba(255,255,255,0.03);
-              border-radius: 12px; border: 1px solid rgba(255,255,255,0.05);
+              box-shadow: inset 2px 2px 5px rgba(0,0,0,0.7), inset -1px -1px 3px rgba(255,255,255,0.03);
+              border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);
               position: relative;
           }
           .mode-btn {
-              flex: 1; padding: 6px; border-radius: 8px; text-align: center;
-              font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+              flex: 1; padding: 4px 3px; border-radius: 5px; text-align: center;
+              font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px;
               cursor: pointer; transition: all 0.2s; color: rgba(255,255,255,0.4);
               background: transparent;
           }
@@ -14280,15 +14281,15 @@ class PrismLedCard extends HTMLElement {
           .mode-btn.active {
               background: linear-gradient(145deg, rgba(35, 38, 45, 1), rgba(28, 30, 35, 1));
               box-shadow: 
-                  2px 2px 6px rgba(0, 0, 0, 0.4),
-                  -1px -1px 3px rgba(255, 255, 255, 0.02);
+                  1px 1px 4px rgba(0, 0, 0, 0.4),
+                  -1px -1px 2px rgba(255, 255, 255, 0.02);
               color: white;
           }
           
           /* Wheel - Neumorphism Recessed Design */
           .wheel-container {
-              width: 200px;
-              height: 200px;
+              width: 133px;
+              height: 133px;
               margin: 0 auto;
               position: relative;
               display: flex;
@@ -14300,16 +14301,16 @@ class PrismLedCard extends HTMLElement {
               background: linear-gradient(145deg, rgba(18, 20, 24, 1), rgba(26, 28, 32, 1));
               border-radius: 50%;
               box-shadow: 
-                  inset 8px 8px 20px rgba(0, 0, 0, 0.9),
-                  inset -6px -6px 16px rgba(255, 255, 255, 0.03),
-                  0 4px 8px rgba(0, 0, 0, 0.4);
+                  inset 5px 5px 13px rgba(0, 0, 0, 0.9),
+                  inset -4px -4px 11px rgba(255, 255, 255, 0.03),
+                  0 3px 5px rgba(0, 0, 0, 0.4);
               border: 1px solid rgba(0, 0, 0, 0.3);
           }
           
           /* Color Ring - Thin outer ring */
           .wheel-ring {
               position: absolute;
-              inset: 10px;
+              inset: 7px;
               border-radius: 50%;
               transition: all 0.5s;
               background: ${wheelGradient};
@@ -14322,7 +14323,7 @@ class PrismLedCard extends HTMLElement {
           /* Subtle shine overlay */
           .wheel-shine {
               position: absolute;
-              inset: 10px;
+              inset: 7px;
               border-radius: 50%;
               background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 50%);
               pointer-events: none;
@@ -14333,13 +14334,13 @@ class PrismLedCard extends HTMLElement {
           /* Center - Large color preview with Neumorphism */
           .wheel-center {
               position: absolute;
-              width: 120px;
-              height: 120px;
+              width: 80px;
+              height: 80px;
               border-radius: 50%;
               background: linear-gradient(145deg, rgba(28, 30, 36, 1), rgba(22, 24, 28, 1));
               box-shadow: 
-                  6px 6px 14px rgba(0, 0, 0, 0.6),
-                  -4px -4px 10px rgba(255, 255, 255, 0.025),
+                  4px 4px 9px rgba(0, 0, 0, 0.6),
+                  -3px -3px 7px rgba(255, 255, 255, 0.025),
                   inset 0 1px 1px rgba(255, 255, 255, 0.05);
               border: 1px solid rgba(255, 255, 255, 0.04);
               z-index: 10;
@@ -14347,18 +14348,18 @@ class PrismLedCard extends HTMLElement {
               flex-direction: column;
               align-items: center;
               justify-content: center;
-              gap: 6px;
+              gap: 4px;
               overflow: hidden;
           }
           
           /* Color preview background glow */
           .wheel-center-bg {
               position: absolute;
-              inset: -20px;
+              inset: -13px;
               border-radius: 50%;
               transition: all 0.4s ease;
               opacity: 0;
-              filter: blur(25px);
+              filter: blur(17px);
               ${isOn ? 'opacity: 0.35;' : ''}
               background-color: ${color};
           }
@@ -14367,41 +14368,41 @@ class PrismLedCard extends HTMLElement {
           .wheel-center::after {
               content: '';
               position: absolute;
-              inset: 6px;
+              inset: 4px;
               border-radius: 50%;
-              border: 2px solid ${isOn ? color : 'rgba(255,255,255,0.1)'};
+              border: 1.5px solid ${isOn ? color : 'rgba(255,255,255,0.1)'};
               opacity: ${isOn ? '0.6' : '0.2'};
               transition: all 0.4s ease;
-              ${isOn ? `box-shadow: 0 0 15px ${color}40, inset 0 0 10px ${color}20;` : ''}
+              ${isOn ? `box-shadow: 0 0 10px ${color}40, inset 0 0 7px ${color}20;` : ''}
           }
           
           .wheel-icon {
               color: ${isOn ? color : 'rgba(255,255,255,0.4)'};
-              width: 28px;
-              height: 28px;
+              width: 19px;
+              height: 19px;
               z-index: 2;
               transition: all 0.3s ease;
-              ${isOn ? `filter: drop-shadow(0 0 8px ${color}80);` : ''}
+              ${isOn ? `filter: drop-shadow(0 0 5px ${color}80);` : ''}
           }
           
           .wheel-text {
-              font-size: 11px;
+              font-size: 8.5px;
               font-family: 'SF Mono', 'Roboto Mono', monospace;
               color: ${isOn ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.3)'};
               text-transform: uppercase;
-              letter-spacing: 1px;
+              letter-spacing: 0.5px;
               z-index: 2;
               transition: all 0.3s ease;
           }
           
           /* Brightness */
           .brightness-container {
-              display: flex; align-items: center; gap: 12px;
+              display: flex; align-items: center; gap: 8px;
           }
           .slider {
-              flex: 1; height: 32px; border-radius: 12px;
+              flex: 1; height: 21px; border-radius: 8px;
               background: rgba(20, 20, 20, 0.8);
-              box-shadow: inset 2px 2px 5px rgba(0,0,0,0.8), inset -1px -1px 2px rgba(255,255,255,0.05);
+              box-shadow: inset 1.5px 1.5px 3px rgba(0,0,0,0.8), inset -1px -1px 1.5px rgba(255,255,255,0.05);
               border-top: 1px solid rgba(0,0,0,0.2);
               position: relative; overflow: hidden; cursor: pointer;
           }
@@ -14410,9 +14411,9 @@ class PrismLedCard extends HTMLElement {
               background: rgba(255,255,255,0.1); width: ${this.localBrightness}%;
           }
           .slider-tip {
-              position: absolute; top: 0; bottom: 0; width: 2px;
+              position: absolute; top: 0; bottom: 0; width: 1.5px;
               background: rgba(255,255,255,0.5); 
-              box-shadow: 0 0 10px rgba(255,255,255,0.5);
+              box-shadow: 0 0 7px rgba(255,255,255,0.5);
               left: ${this.localBrightness}%;
           }
           .range-input {
@@ -14457,7 +14458,7 @@ class PrismLedCard extends HTMLElement {
           </div>
           
           <div class="brightness-container">
-              <ha-icon icon="mdi:weather-sunny" style="width: 16px; height: 16px; color: rgba(255,255,255,0.4);"></ha-icon>
+              <ha-icon icon="mdi:weather-sunny" style="width: 11px; height: 11px; --mdc-icon-size: 11px; color: rgba(255,255,255,0.4);"></ha-icon>
               <div class="slider">
                   <div class="slider-fill" id="brightness-fill"></div>
                   <div class="slider-tip" id="brightness-tip"></div>
