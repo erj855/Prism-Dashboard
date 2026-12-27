@@ -227,7 +227,7 @@ Prism Dashboard includes **30+ custom cards** (including dark and light theme va
 - **prism-energy-horizontal** – Horizontal energy flow layout
 
 ### NAS & Storage
-- **prism-nas** – Synology NAS card (DS1825+ style horizontal 8-bay chassis): top control strip (STATUS / ALERT / power / LAN1 / LAN2), eight vertical hot-swap trays with per-drive LEDs, storage volume bar, CPU / memory / temperature / network tiles, drive temperature chips and fan speed modes (静音 / 冷却 / 全速)
+- **prism-nas** – Synology NAS card (DS1819+ three-quarter view with side-panel logo): top control strip (Synology / STATUS / ALERT / power / LAN1–LAN4), metallic bay frame with eight tall hot-swap trays and per-drive LEDs, model label + USB on the bottom lip, storage volume bar, CPU / memory / temperature / network tiles, drive temperature chips and fan speed modes (静音 / 冷却 / 全速)
 
 ### 3D Printing
 - **prism-3dprinter** – Generic 3D printer card for **Moonraker/Klipper** (Voron, Prusa, RatRig, etc.)
