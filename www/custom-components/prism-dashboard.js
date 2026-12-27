@@ -53349,7 +53349,8 @@ window.customCards.push({
  * Synology DS1825+ style 8-bay horizontal NAS card: wide dark desktop
  * chassis (front, side and top faces) with a top control strip (Synology
  * wordmark, STATUS / ALERT / power button / LAN1 / LAN2), eight vertical
- * hot-swap drive trays in a row with per-drive status LEDs, storage volume
+ * hot-swap drive trays in a row with per-drive status LEDs, a gloss-floor
+ * reflection, storage volume
  * usage bar, CPU / memory / temperature / network stat tiles, per-drive
  * temperature chips and a fan speed mode selector.
  *
@@ -53530,16 +53531,18 @@ class PrismNasCard extends HTMLElement {
   // ---------------------------------------------------------------------------
   // Artwork: Synology DS1825+ style horizontal 8-bay chassis
   // (front / side / top faces, top control strip with STATUS / ALERT / power /
-  // LAN1 / LAN2, eight vertical hot-swap trays, USB port on the bottom right)
+  // LAN1 / LAN2, eight vertical hot-swap trays, USB port on the bottom right,
+  // plus a soft mirror reflection on the gloss floor)
   // ---------------------------------------------------------------------------
   _nasSvg(modelLabel) {
-    const X0 = 14;            // front face left
-    const X1 = 354;           // front face right
-    const YT = 78;            // front face top
-    const YB = 242;           // front face bottom
+    const X0 = 8;             // front face left
+    const X1 = 362;           // front face right
+    const YT = 108;           // front face top
+    const YB = 282;           // front face bottom
     const DX = 22;            // depth vector (right + up)
-    const DY = -15;
+    const DY = -66;           // deeper top face → taller, more heroic view
     const TY = YT + DY;       // back edge of the top face
+    const REFL_AXIS = YB + 10; // mirror line of the floor reflection
 
     // Polygon path with rounded corners
     const roundPoly = (pts, r) => {
@@ -53565,8 +53568,12 @@ class PrismNasCard extends HTMLElement {
     const topPath = roundPoly([[X0, YT], [X1, YT], [X1 + DX, TY], [X0 + DX, TY]], 6);
 
     // Eight vertical hot-swap trays in a single horizontal row
-    const bayX0 = 34.6, bayW = 34.8, bayGap = 3.0, bayY = 114, bayH = 114;
+    const bayX0 = 29, bayW = 36.2, bayGap = 3.2, bayY = YT + 35, bayH = 126;
+    const ledY = bayY + 12;
+    const divY = bayY + 86;
+    const lockY = bayY + 97;
     let bays = '';
+    let bayLeds = '';
     for (let i = 0; i < 8; i++) {
       const x = bayX0 + i * (bayW + bayGap);
       const cx = x + bayW / 2;
@@ -53576,26 +53583,26 @@ class PrismNasCard extends HTMLElement {
           <rect x="${d(x)}" y="${bayY}" width="${bayW}" height="${bayH}" rx="4" fill="url(#pn-tray)" stroke="rgba(255,255,255,0.075)" stroke-width="0.8"/>
           <rect x="${d(x + 2)}" y="${bayY + 2}" width="1.2" height="${bayH - 4}" rx="0.6" fill="rgba(255,255,255,0.05)"/>
           <rect x="${d(x + bayW - 3.2)}" y="${bayY + 2}" width="1.2" height="${bayH - 4}" rx="0.6" fill="rgba(0,0,0,0.35)"/>
-          <line x1="${d(x + 3)}" y1="${bayY + 78}" x2="${d(x + bayW - 3)}" y2="${bayY + 78}" stroke="rgba(0,0,0,0.28)" stroke-width="0.9"/>
-          <circle class="bay-led" data-bay="${i + 1}" cx="${d(cx)}" cy="${bayY + 11}" r="1.9" fill="#64748b"/>
-          <circle cx="${d(cx)}" cy="${bayY + 88}" r="5.2" fill="#15181c" stroke="rgba(186,198,212,0.3)" stroke-width="1"/>
-          <circle cx="${d(cx)}" cy="${bayY + 88}" r="3.2" fill="url(#pn-lock)" stroke="rgba(0,0,0,0.55)" stroke-width="0.6"/>
-          <circle cx="${d(cx)}" cy="${d(bayY + 87.2)}" r="1.05" fill="#04060a"/>
-          <rect x="${d(cx - 0.55)}" y="${d(bayY + 87.4)}" width="1.1" height="3.3" rx="0.55" fill="#04060a"/>
-          <rect x="${d(cx - 3.1)}" y="${bayY + bayH - 6.2}" width="6.2" height="6" rx="1.4" fill="url(#pn-latch)" stroke="rgba(0,0,0,0.4)" stroke-width="0.5"/>
-          <rect x="${d(cx - 1.8)}" y="${d(bayY + bayH - 4.4)}" width="3.6" height="1.1" rx="0.55" fill="rgba(255,255,255,0.14)"/>
+          <line x1="${d(x + 3)}" y1="${divY}" x2="${d(x + bayW - 3)}" y2="${divY}" stroke="rgba(0,0,0,0.28)" stroke-width="0.9"/>
+          <circle cx="${d(cx)}" cy="${lockY}" r="5.6" fill="#15181c" stroke="rgba(186,198,212,0.3)" stroke-width="1"/>
+          <circle cx="${d(cx)}" cy="${lockY}" r="3.4" fill="url(#pn-lock)" stroke="rgba(0,0,0,0.55)" stroke-width="0.6"/>
+          <circle cx="${d(cx)}" cy="${d(lockY - 0.9)}" r="1.1" fill="#04060a"/>
+          <rect x="${d(cx - 0.55)}" y="${d(lockY - 0.7)}" width="1.1" height="3.5" rx="0.55" fill="#04060a"/>
+          <rect x="${d(cx - 3.3)}" y="${d(bayY + bayH - 6.8)}" width="6.6" height="6.6" rx="1.4" fill="url(#pn-latch)" stroke="rgba(0,0,0,0.4)" stroke-width="0.5"/>
+          <rect x="${d(cx - 1.9)}" y="${d(bayY + bayH - 4.9)}" width="3.8" height="1.1" rx="0.55" fill="rgba(255,255,255,0.14)"/>
         </g>`;
+      bayLeds += `<circle class="bay-led" data-bay="${i + 1}" cx="${d(cx)}" cy="${ledY}" r="2" fill="#64748b"/>`;
     }
 
     // Top control strip: brand wordmark + STATUS / ALERT / power / LAN1 / LAN2
-    const SY = 94.4;          // LED centre line
-    const PCX = 184;          // power button centre x
-    const PCY = 93;           // power button centre y
+    const SY = YT + 16.4;     // LED centre line
+    const PCX = 185;          // power button centre x
+    const PCY = YT + 15;      // power button centre y
     const stripLabel = (x, text) => `<text x="${x}" y="${(SY + 1.5).toFixed(1)}" font-size="4.3" font-weight="600" letter-spacing="0.3" fill="rgba(176,188,202,0.62)" font-family="system-ui, -apple-system, sans-serif">${text}</text>`;
     const model = String(modelLabel || 'DS1825+').replace(/[&<>"']/g, '');
 
     return `
-    <svg class="nas-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="群晖 NAS">
+    <svg class="nas-svg" viewBox="0 24 400 406" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="群晖 NAS">
       <defs>
         <radialGradient id="pn-floor" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#000" stop-opacity="0.62"/>
@@ -53664,45 +53671,77 @@ class PrismNasCard extends HTMLElement {
           <stop offset="0%" stop-color="#000000" stop-opacity="0.38"/>
           <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
         </linearGradient>
+        <linearGradient id="pn-refl-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.4"/>
+          <stop offset="38%" stop-color="#ffffff" stop-opacity="0.14"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        </linearGradient>
+        <mask id="pn-refl-mask" maskUnits="userSpaceOnUse" x="0" y="${REFL_AXIS}" width="400" height="138">
+          <rect x="0" y="${REFL_AXIS}" width="400" height="138" fill="url(#pn-refl-fade)"/>
+        </mask>
         <clipPath id="pn-front-clip">
           <path d="${frontPath}"/>
         </clipPath>
       </defs>
 
       <!-- floor shadow -->
-      <ellipse cx="194" cy="260" rx="172" ry="11" fill="url(#pn-floor)"/>
+      <ellipse cx="196" cy="${YB + 13}" rx="188" ry="12" fill="url(#pn-floor)"/>
 
-      <!-- rubber feet + base lip (peek out below the chassis) -->
-      <rect x="${X0 + 46}" y="${YB + 1}" width="34" height="6" rx="3" fill="#07080a"/>
-      <rect x="${X1 - 80}" y="${YB + 1}" width="34" height="6" rx="3" fill="#07080a"/>
-      <rect x="${X0 + 6}" y="${YB - 2}" width="${X1 - X0 - 12}" height="6" rx="3" fill="#0e1013"/>
+      <!-- chassis body (referenced again for the floor reflection) -->
+      <g id="pn-chassis">
+        <!-- rubber feet + base lip (peek out below the chassis) -->
+        <rect x="${X0 + 48}" y="${YB + 1}" width="36" height="6.5" rx="3" fill="#07080a"/>
+        <rect x="${X1 - 84}" y="${YB + 1}" width="36" height="6.5" rx="3" fill="#07080a"/>
+        <rect x="${X0 + 6}" y="${YB - 2}" width="${X1 - X0 - 12}" height="6" rx="3" fill="#0e1013"/>
 
-      <!-- right side face -->
-      <path d="${sidePath}" fill="url(#pn-side)"/>
-      <path d="M ${X1} ${YT} L ${X1 + DX} ${TY}" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
-      <path d="${sidePath}" fill="none" stroke="rgba(0,0,0,0.5)" stroke-width="1.1" stroke-linejoin="round"/>
-      <line x1="${X1 + DX - 10}" y1="${TY + 14}" x2="${X1 + DX - 10}" y2="${YB + DY - 8}" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+        <!-- right side face -->
+        <path d="${sidePath}" fill="url(#pn-side)"/>
+        <path d="M ${X1} ${YT} L ${X1 + DX} ${TY}" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
+        <path d="${sidePath}" fill="none" stroke="rgba(0,0,0,0.5)" stroke-width="1.1" stroke-linejoin="round"/>
+        <line x1="${X1 + DX - 10}" y1="${TY + 14}" x2="${X1 + DX - 10}" y2="${YB + DY - 8}" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
 
-      <!-- top face -->
-      <path d="${topPath}" fill="url(#pn-top)" stroke="rgba(255,255,255,0.17)" stroke-width="1.2"/>
-      <path d="M ${X0 + DX + 12} ${TY + 3.2} L ${X1 + DX - 18} ${TY + 3.2}" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1" stroke-linecap="round"/>
+        <!-- top face -->
+        <path d="${topPath}" fill="url(#pn-top)" stroke="rgba(255,255,255,0.17)" stroke-width="1.2"/>
+        <path d="M ${X0 + 16} ${YT - 7} L ${X1 - 10} ${YT - 7} L ${X1 + DX - 12} ${TY + 13} L ${X0 + DX + 16} ${TY + 13} Z" fill="none" stroke="rgba(255,255,255,0.055)" stroke-width="1.1"/>
+        <path d="M ${X0 + 52} ${YT - 4} L ${X0 + DX + 52} ${TY + 10}" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="20" stroke-linecap="round"/>
+        <path d="M ${X0 + 108} ${YT - 4} L ${X0 + DX + 108} ${TY + 10}" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="8" stroke-linecap="round"/>
+        <path d="M ${X0 + DX + 12} ${TY + 3.2} L ${X1 + DX - 18} ${TY + 3.2}" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1" stroke-linecap="round"/>
 
-      <!-- front face -->
-      <path d="${frontPath}" fill="url(#pn-front)"/>
-      <g clip-path="url(#pn-front-clip)">
-        <rect x="${X0}" y="${YT}" width="16" height="${YB - YT}" fill="url(#pn-lshade)"/>
-        <rect x="${X1 - 26}" y="${YT}" width="26" height="${YB - YT}" fill="url(#pn-rshade)"/>
-        <rect x="${X0 + 3}" y="${YT + 5}" width="4.5" height="${YB - YT - 10}" rx="2.2" fill="url(#pn-streak)" opacity="0.35"/>
-        <rect x="${X0}" y="${YT}" width="${X1 - X0}" height="8" fill="url(#pn-topshade)" opacity="0.5"/>
+        <!-- front face -->
+        <path d="${frontPath}" fill="url(#pn-front)"/>
+        <g clip-path="url(#pn-front-clip)">
+          <rect x="${X0}" y="${YT}" width="16" height="${YB - YT}" fill="url(#pn-lshade)"/>
+          <rect x="${X1 - 26}" y="${YT}" width="26" height="${YB - YT}" fill="url(#pn-rshade)"/>
+          <rect x="${X0 + 3}" y="${YT + 5}" width="4.5" height="${YB - YT - 10}" rx="2.2" fill="url(#pn-streak)" opacity="0.35"/>
+          <rect x="${X0}" y="${YT}" width="${X1 - X0}" height="8" fill="url(#pn-topshade)" opacity="0.5"/>
+        </g>
+        <path d="${frontPath}" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.1"/>
+        <line x1="${X0 + 16}" y1="${YT + 1.2}" x2="${X1 - 16}" y2="${YT + 1.2}" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-linecap="round"/>
+
+        <!-- recessed bay cavity -->
+        <rect x="${X0 + 15}" y="${YT + 30}" width="324" height="136" rx="10" fill="url(#pn-cavity)"/>
+        <rect x="${X0 + 15}" y="${YT + 30}" width="324" height="136" rx="10" fill="none" stroke="rgba(255,255,255,0.055)" stroke-width="1"/>
+        <rect x="${X0 + 17.5}" y="${YT + 32.5}" width="319" height="131" rx="8" fill="#0b0d10"/>
+
+        <!-- drive trays -->
+        ${bays}
+
+        <!-- USB 3.2 Gen 1 port (bottom right) -->
+        <rect x="${X1 - 32}" y="${YB - 1}" width="22" height="9.5" rx="1.8" fill="#121418" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
+        <rect x="${X1 - 29}" y="${YB + 1.2}" width="16" height="4.8" rx="1" fill="url(#pn-usb)"/>
+        <rect x="${X1 - 25}" y="${YB + 2.6}" width="8" height="2" rx="0.6" fill="rgba(255,255,255,0.24)"/>
       </g>
-      <path d="${frontPath}" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.1"/>
-      <line x1="${X0 + 16}" y1="${YT + 1.2}" x2="${X1 - 16}" y2="${YT + 1.2}" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-linecap="round"/>
+
+      <!-- gloss floor reflection -->
+      <g mask="url(#pn-refl-mask)" opacity="0.9" aria-hidden="true">
+        <use href="#pn-chassis" transform="matrix(1 0 0 -1 0 ${REFL_AXIS * 2})"/>
+      </g>
 
       <!-- top control strip -->
       <text x="${X0 + 13}" y="${(SY + 2.4).toFixed(1)}" font-size="8.8" font-weight="700" letter-spacing="1.4" fill="rgba(212,220,230,0.84)" font-family="system-ui, -apple-system, sans-serif">Synology<tspan dx="0.8" dy="-3" font-size="3.8" letter-spacing="0.2">®</tspan></text>
 
-      <circle class="sys-led" cx="113" cy="${SY}" r="2.2" fill="#64748b"/>
-      ${stripLabel(116.5, 'STATUS')}
+      <circle class="sys-led" cx="111" cy="${SY}" r="2.2" fill="#64748b"/>
+      ${stripLabel(114.5, 'STATUS')}
       <circle class="alert-led" cx="150" cy="${SY}" r="2.2" fill="#3a3f46"/>
       ${stripLabel(153.5, 'ALERT')}
 
@@ -53712,24 +53751,16 @@ class PrismNasCard extends HTMLElement {
       <path d="M ${PCX + 1.9} ${PCY - 3.5} A 4 4 0 1 1 ${PCX - 1.9} ${PCY - 3.5}" fill="none" stroke="rgba(216,228,242,0.82)" stroke-width="1.35" stroke-linecap="round"/>
       <line x1="${PCX}" y1="${PCY - 5.2}" x2="${PCX}" y2="${PCY - 0.4}" stroke="rgba(216,228,242,0.82)" stroke-width="1.35" stroke-linecap="round"/>
 
-      <circle class="lan-led" cx="222" cy="${SY}" r="2.2" fill="#64748b"/>
-      ${stripLabel(225.5, 'LAN1')}
-      <circle class="lan-led lan2" cx="250" cy="${SY}" r="2.2" fill="#64748b"/>
-      ${stripLabel(253.5, 'LAN2')}
+      <circle class="lan-led" cx="225" cy="${SY}" r="2.2" fill="#64748b"/>
+      ${stripLabel(228.5, 'LAN1')}
+      <circle class="lan-led lan2" cx="254" cy="${SY}" r="2.2" fill="#64748b"/>
+      ${stripLabel(257.5, 'LAN2')}
 
-      <!-- recessed bay cavity -->
-      <rect x="28" y="108" width="312" height="126" rx="10" fill="url(#pn-cavity)"/>
-      <rect x="28" y="108" width="312" height="126" rx="10" fill="none" stroke="rgba(255,255,255,0.055)" stroke-width="1"/>
-      <rect x="30.5" y="110.5" width="307" height="121" rx="8" fill="#0b0d10"/>
+      <!-- drive bay status LEDs -->
+      ${bayLeds}
 
-      <!-- drive trays -->
-      ${bays}
-
-      <!-- model label + USB 3.2 Gen 1 port (bottom right) -->
+      <!-- model label -->
       <text x="${X1 - 12}" y="${YB - 6}" text-anchor="end" font-size="5.2" font-weight="600" letter-spacing="0.7" fill="rgba(175,186,200,0.78)" font-family="system-ui, -apple-system, sans-serif">${model}</text>
-      <rect x="322" y="${YB - 1}" width="22" height="9.5" rx="1.8" fill="#121418" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
-      <rect x="325" y="${YB + 1.2}" width="16" height="4.8" rx="1" fill="url(#pn-usb)"/>
-      <rect x="329" y="${YB + 2.6}" width="8" height="2" rx="0.6" fill="rgba(255,255,255,0.24)"/>
     </svg>`;
   }
 
@@ -53776,7 +53807,7 @@ class PrismNasCard extends HTMLElement {
           min-height: var(--prism-card-min-height, 880px);
           display: grid;
           grid-template-columns: minmax(0, 1fr);
-          grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+          grid-template-rows: auto minmax(0, 1fr) auto;
           padding: 22px 22px 20px;
           border-radius: 32px;
           overflow: hidden;
@@ -53928,10 +53959,10 @@ class PrismNasCard extends HTMLElement {
           content: "";
           position: absolute;
           left: 50%;
-          top: 52%;
-          width: 78%;
-          aspect-ratio: 1 / 1;
-          max-width: 300px;
+          top: 42%;
+          width: 100%;
+          aspect-ratio: 1 / 0.9;
+          max-width: 360px;
           transform: translate(-50%, -50%);
           border-radius: 50%;
           background: radial-gradient(closest-side, rgba(45, 212, 191, 0.16), transparent 72%);
@@ -53948,7 +53979,7 @@ class PrismNasCard extends HTMLElement {
           display: block;
           overflow: visible;
           /* nudge the artwork up so the chassis (not the floor shadow) sits on the card centre */
-          transform: translateY(-1.5%);
+          transform: translateY(-2%);
           filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.42));
         }
         .stage-chip {
