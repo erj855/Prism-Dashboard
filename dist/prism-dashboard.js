@@ -53349,10 +53349,10 @@ window.customCards.push({
  * Synology DS1825+ style 8-bay horizontal NAS card: wide dark desktop
  * chassis (front, side and top faces) with a top control strip (Synology
  * wordmark, STATUS / ALERT / power button / LAN1 / LAN2), eight vertical
- * hot-swap drive trays in a row with per-drive status LEDs, a gloss-floor
- * reflection, storage volume
+ * hot-swap drive trays in a row with per-drive status LEDs, storage volume
  * usage bar, CPU / memory / temperature / network stat tiles, per-drive
- * temperature chips and a fan speed mode selector.
+ * temperature chips and a fan speed mode selector. The card sizes itself to
+ * its content instead of matching the tall printer cards.
  *
  * Entity options (defaults match the HA synology_dsm entities of device "xjtd"):
  *   name                      - card title (default 群晖 NAS)
@@ -53525,14 +53525,13 @@ class PrismNasCard extends HTMLElement {
   }
 
   getCardSize() {
-    return 11;
+    return 9;
   }
 
   // ---------------------------------------------------------------------------
   // Artwork: Synology DS1825+ style horizontal 8-bay chassis
   // (front / side / top faces, top control strip with STATUS / ALERT / power /
-  // LAN1 / LAN2, eight vertical hot-swap trays, USB port on the bottom right,
-  // plus a soft mirror reflection on the gloss floor)
+  // LAN1 / LAN2, eight vertical hot-swap trays, USB port on the bottom right)
   // ---------------------------------------------------------------------------
   _nasSvg(modelLabel) {
     const X0 = 8;             // front face left
@@ -53542,7 +53541,6 @@ class PrismNasCard extends HTMLElement {
     const DX = 22;            // depth vector (right + up)
     const DY = -66;           // deeper top face → taller, more heroic view
     const TY = YT + DY;       // back edge of the top face
-    const REFL_AXIS = YB + 10; // mirror line of the floor reflection
 
     // Polygon path with rounded corners
     const roundPoly = (pts, r) => {
@@ -53602,7 +53600,7 @@ class PrismNasCard extends HTMLElement {
     const model = String(modelLabel || 'DS1825+').replace(/[&<>"']/g, '');
 
     return `
-    <svg class="nas-svg" viewBox="0 24 400 406" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="群晖 NAS">
+    <svg class="nas-svg" viewBox="0 30 400 288" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="群晖 NAS">
       <defs>
         <radialGradient id="pn-floor" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#000" stop-opacity="0.62"/>
@@ -53671,14 +53669,6 @@ class PrismNasCard extends HTMLElement {
           <stop offset="0%" stop-color="#000000" stop-opacity="0.38"/>
           <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
         </linearGradient>
-        <linearGradient id="pn-refl-fade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.4"/>
-          <stop offset="38%" stop-color="#ffffff" stop-opacity="0.14"/>
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-        </linearGradient>
-        <mask id="pn-refl-mask" maskUnits="userSpaceOnUse" x="0" y="${REFL_AXIS}" width="400" height="138">
-          <rect x="0" y="${REFL_AXIS}" width="400" height="138" fill="url(#pn-refl-fade)"/>
-        </mask>
         <clipPath id="pn-front-clip">
           <path d="${frontPath}"/>
         </clipPath>
@@ -53687,7 +53677,7 @@ class PrismNasCard extends HTMLElement {
       <!-- floor shadow -->
       <ellipse cx="196" cy="${YB + 13}" rx="188" ry="12" fill="url(#pn-floor)"/>
 
-      <!-- chassis body (referenced again for the floor reflection) -->
+      <!-- chassis body -->
       <g id="pn-chassis">
         <!-- rubber feet + base lip (peek out below the chassis) -->
         <rect x="${X0 + 48}" y="${YB + 1}" width="36" height="6.5" rx="3" fill="#07080a"/>
@@ -53730,11 +53720,6 @@ class PrismNasCard extends HTMLElement {
         <rect x="${X1 - 32}" y="${YB - 1}" width="22" height="9.5" rx="1.8" fill="#121418" stroke="rgba(255,255,255,0.16)" stroke-width="0.8"/>
         <rect x="${X1 - 29}" y="${YB + 1.2}" width="16" height="4.8" rx="1" fill="url(#pn-usb)"/>
         <rect x="${X1 - 25}" y="${YB + 2.6}" width="8" height="2" rx="0.6" fill="rgba(255,255,255,0.24)"/>
-      </g>
-
-      <!-- gloss floor reflection -->
-      <g mask="url(#pn-refl-mask)" opacity="0.9" aria-hidden="true">
-        <use href="#pn-chassis" transform="matrix(1 0 0 -1 0 ${REFL_AXIS * 2})"/>
       </g>
 
       <!-- top control strip -->
@@ -53804,10 +53789,9 @@ class PrismNasCard extends HTMLElement {
         .card {
           position: relative;
           width: 100%;
-          min-height: var(--prism-card-min-height, 880px);
-          display: grid;
-          grid-template-columns: minmax(0, 1fr);
-          grid-template-rows: auto minmax(0, 1fr) auto;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
           padding: 22px 22px 20px;
           border-radius: 32px;
           overflow: hidden;
@@ -53831,10 +53815,9 @@ class PrismNasCard extends HTMLElement {
           justify-content: space-between;
           align-items: center;
           gap: 12px;
-          margin-bottom: 2px;
         }
         .bottom {
-          align-self: end;
+          align-self: stretch;
           display: flex;
           flex-direction: column;
           min-width: 0;
@@ -53949,19 +53932,19 @@ class PrismNasCard extends HTMLElement {
         /* Stage / illustration */
         .stage {
           position: relative;
-          align-self: center;
+          align-self: stretch;
           display: flex;
           align-items: center;
           justify-content: center;
-          padding: 2px 0;
+          padding: 34px 0 2px;
         }
         .stage::before {
           content: "";
           position: absolute;
           left: 50%;
-          top: 42%;
+          top: 52%;
           width: 100%;
-          aspect-ratio: 1 / 0.9;
+          aspect-ratio: 1 / 0.8;
           max-width: 360px;
           transform: translate(-50%, -50%);
           border-radius: 50%;
@@ -53978,14 +53961,12 @@ class PrismNasCard extends HTMLElement {
           height: auto;
           display: block;
           overflow: visible;
-          /* nudge the artwork up so the chassis (not the floor shadow) sits on the card centre */
-          transform: translateY(-2%);
           filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.42));
         }
         .stage-chip {
           position: absolute;
-          top: 82px;
-          left: 25px;
+          top: 2px;
+          left: 2px;
           z-index: 2;
           display: inline-flex;
           align-items: center;
