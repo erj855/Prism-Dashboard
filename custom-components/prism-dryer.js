@@ -391,7 +391,7 @@ class PrismDryerCard extends HTMLElement {
       <!-- control panel -->
       <rect x="124" y="392" width="154" height="66" rx="11" fill="url(#pd-panel)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
       <rect x="126" y="394" width="150" height="62" rx="9" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
-      <text x="135" y="406" font-size="8" font-weight="700" letter-spacing="1.1" fill="#9aa3ad" font-family="system-ui, -apple-system, sans-serif">FILAMENT DRYER</text>
+      <text x="136" y="406" font-size="8.5" font-weight="700" letter-spacing="2.4" fill="#9aa3ad" font-family="system-ui, -apple-system, sans-serif">耗材烘干机</text>
 
       <!-- power LED -->
       <g class="pwr-led">

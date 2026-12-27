@@ -231,7 +231,7 @@ Prism Dashboard includes **30+ custom cards** (including dark and light theme va
 
 ### 3D Printing
 - **prism-3dprinter** – Generic 3D printer card for **Moonraker/Klipper** (Voron, Prusa, RatRig, etc.)
-- **prism-bambu** – Bambu Lab printer with **AMS support**, cover image, multi-printer view
+- **prism-bambu** – Bambu Lab printer with **AMS support**, cover image, multi-printer view (Chinese UI: 状态/标签/配置表单/弹窗均已汉化)
 - **prism-creality** – Creality printer with **CFS support** (same design as AMS), cover image, multi-printer view
   - Supports: K1, K1C, K1 Max, K1 SE, K2, K2 Plus, Ender 3 V3 series
   - Integrations: [ha_creality_ws](https://github.com/3dg1luk43/ha_creality_ws) (recommended) or Moonraker

@@ -421,6 +421,8 @@ With Moonraker's native Spoolman integration, the active spool can sync automati
 
 ### prism-bambu
 
+> **中文界面**：卡片可见文案（状态、统计标签、按钮、弹窗、提示与可视化编辑器表单）已本地化为简体中文，仅设备型号（如 AMS 3P / P3C）、耗材类型（PLA、PETG 等）与品牌名保留原文；实体状态值通过 `_statusLabel()` 映射为中文（空闲 / 打印中 / 已暂停 / 已完成 / 离线等）。
+
 A Bambu Lab 3D printer card with AMS (Automatic Material System) support, glassmorphism design, and full display of print progress, temperatures, fans, layer info, and all 4 AMS slots.
 
 <img width="400" alt="prism-bambu" src="images/prism-bambu.jpg" />

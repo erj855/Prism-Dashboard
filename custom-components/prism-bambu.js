@@ -79,7 +79,7 @@ class PrismBambuCard extends HTMLElement {
   static getStubConfig() {
     return {
       printer: '',
-      name: 'Bambu Lab Printer',
+      name: '拓竹打印机',
       camera_entity: ''
     };
   }
@@ -184,95 +184,95 @@ class PrismBambuCard extends HTMLElement {
       schema: [
         {
           name: 'printer',
-          label: 'Bambu Lab Printer (select your printer device)',
+          label: '拓竹打印机（选择打印机设备）',
           required: true,
           selector: { device: { filter: printerFilterCombinations } }
         },
         {
           name: 'name',
-          label: 'Printer name (optional)',
+          label: '打印机名称（可选）',
           selector: { text: {} }
         },
         // AMS (Automatic Material System) section - important, right after printer selection
         {
           type: 'expandable',
           name: '',
-          title: 'AMS (Automatic Material System)',
+          title: 'AMS 自动供料系统',
           schema: [
             {
               name: 'ams_device',
-              label: 'AMS Unit 1 (select your AMS)',
+              label: 'AMS 1 号（选择 AMS 设备）',
               selector: { device: { filter: amsFilterCombinations } }
             },
             {
               name: 'ams_device_name',
-              label: 'AMS Unit 1 custom name (optional, overrides device name)',
+              label: 'AMS 1 号自定义名称（可选，覆盖设备名）',
               selector: { text: {} }
             },
             {
               name: 'ams_device_2',
-              label: 'AMS Unit 2 (optional)',
+              label: 'AMS 2 号（可选）',
               selector: { device: { filter: amsFilterCombinations } }
             },
             {
               name: 'ams_device_2_name',
-              label: 'AMS Unit 2 custom name (optional)',
+              label: 'AMS 2 号自定义名称（可选）',
               selector: { text: {} }
             },
             {
               name: 'ams_device_3',
-              label: 'AMS Unit 3 (optional)',
+              label: 'AMS 3 号（可选）',
               selector: { device: { filter: amsFilterCombinations } }
             },
             {
               name: 'ams_device_3_name',
-              label: 'AMS Unit 3 custom name (optional)',
+              label: 'AMS 3 号自定义名称（可选）',
               selector: { text: {} }
             },
             {
               name: 'ams_device_4',
-              label: 'AMS Unit 4 (optional)',
+              label: 'AMS 4 号（可选）',
               selector: { device: { filter: amsFilterCombinations } }
             },
             {
               name: 'ams_device_4_name',
-              label: 'AMS Unit 4 custom name (optional)',
+              label: 'AMS 4 号自定义名称（可选）',
               selector: { text: {} }
             },
             {
               name: 'hotend_rack_device',
-              label: 'Hotend Rack (H3C / P3C / H2C, optional - auto-detected)',
+              label: '热端架（H3C / P3C / H2C，可选，自动识别）',
               selector: { device: { filter: [{ manufacturer: BAMBU_MANUFACTURER, model: HOTEND_RACK_MODEL }] } }
             },
             {
               name: 'spool_view',
-              label: 'Spool Display Style (Side = circular, Front = AMS-style vertical)',
+              label: '料盘显示样式（侧面＝圆形，正面＝AMS 竖条）',
               default: 'side',
               selector: { 
                 select: { 
                   options: [
-                    { value: 'side', label: 'Side (Circular - Default)' },
-                    { value: 'front', label: 'Front (AMS-Style)' }
+                    { value: 'side', label: '侧面（圆形，默认）' },
+                    { value: 'front', label: '正面（AMS 竖条）' }
                   ]
                 } 
               }
             },
             {
               name: 'ams_view',
-              label: 'Multi-AMS Display (only applies when 2+ AMS units configured)',
+              label: '多 AMS 显示方式（仅在配置 2 个以上 AMS 时生效）',
               default: 'tabs',
               selector: {
                 select: {
                   options: [
-                    { value: 'tabs', label: 'Tabs (compact, switch between units)' },
-                    { value: 'stacked', label: 'Stacked (show all units at once)' }
+                    { value: 'tabs', label: '标签页（紧凑，切换显示）' },
+                    { value: 'stacked', label: '堆叠（同时显示全部）' }
                   ]
                 }
               }
             },
             {
               name: 'ams_auto_switch',
-              label: 'Auto-switch to AMS unit with active filament (tabs mode only)',
+              label: '自动切换到正在出料的 AMS（仅标签页模式）',
               default: true,
               selector: { boolean: {} }
             }
@@ -280,91 +280,91 @@ class PrismBambuCard extends HTMLElement {
         },
         {
           name: 'camera_entity',
-          label: 'Camera entity (optional - auto-detected if not set)',
+          label: '摄像头实体（可选，留空自动识别）',
           selector: { entity: { domain: 'camera' } }
         },
         {
           name: 'camera_live_stream',
-          label: 'Use live stream (off = snapshot every 2 sec)',
+          label: '使用实时画面（关闭＝每 2 秒抓拍）',
           selector: { boolean: {} }
         },
         {
           name: 'image',
-          label: 'Printer image path (optional, supports .png and .jpg)',
+          label: '打印机图片路径（可选，支持 .png / .jpg）',
           selector: { text: {} }
         },
         {
           name: 'cover_preview_mode',
-          label: 'Model preview on the printer image',
+          label: '打印机图片上的模型预览',
           selector: {
             select: {
               options: [
-                { value: 'auto', label: 'Auto - while printing or paused (default)' },
-                { value: 'always', label: 'Always - also show dimmed when idle' },
-                { value: 'never', label: 'Never' }
+                { value: 'auto', label: '自动（打印或暂停时显示，默认）' },
+                { value: 'always', label: '始终显示（空闲时半透明）' },
+                { value: 'never', label: '不显示' }
               ]
             }
           }
         },
         {
           name: 'cover_image_entity',
-          label: 'Cover image entity (optional - auto-detected if not set)',
+          label: '封面图实体（可选，留空自动识别）',
           selector: { entity: { domain: 'image' } }
         },
         // Custom entities section
         {
           type: 'expandable',
           name: '',
-          title: 'Custom Entities',
+          title: '自定义实体',
           schema: [
             {
               name: 'power_switch',
-              label: 'Power switch entity',
+              label: '电源开关实体',
               selector: { entity: { domain: 'switch' } }
             },
             {
               name: 'power_switch_icon',
-              label: 'Power switch icon (default: mdi:power)',
+              label: '电源按钮图标（默认 mdi:power）',
               selector: { icon: {} }
             },
             {
               name: 'custom_light',
-              label: 'Custom light entity (overrides auto-detected)',
+              label: '自定义灯光实体（覆盖自动识别）',
               selector: { entity: { domain: 'light' } }
             },
             {
               name: 'custom_light_name',
-              label: 'Custom light label (default: "Light")',
+              label: '自定义灯光标签（默认“灯光”）',
               selector: { text: {} }
             },
             {
               name: 'custom_humidity',
-              label: 'Custom humidity sensor',
+              label: '自定义湿度传感器',
               selector: { entity: { domain: 'sensor', device_class: 'humidity' } }
             },
             {
               name: 'custom_humidity_name',
-              label: 'Custom humidity label (default: "Humid")',
+              label: '自定义湿度标签（默认“湿度”）',
               selector: { text: {} }
             },
             {
               name: 'custom_temperature',
-              label: 'Custom temperature sensor',
+              label: '自定义温度传感器',
               selector: { entity: { domain: 'sensor', device_class: 'temperature' } }
             },
             {
               name: 'custom_temperature_name',
-              label: 'Custom temperature label (default: "Custom")',
+              label: '自定义温度标签（默认“自定义”）',
               selector: { text: {} }
             },
             {
               name: 'custom_fan',
-              label: 'Custom fan sensor',
+              label: '自定义风扇传感器',
               selector: { entity: { domain: 'sensor' } }
             },
             {
               name: 'custom_fan_name',
-              label: 'Custom fan label (default: "Custom")',
+              label: '自定义风扇标签（默认“自定义”）',
               selector: { text: {} }
             }
           ]
@@ -373,77 +373,77 @@ class PrismBambuCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Display Options',
+          title: '显示选项',
           schema: [
             {
               name: 'show_part_fan',
-              label: 'Show Part Fan',
+              label: '显示模型风扇',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_aux_fan',
-              label: 'Show Aux Fan',
+              label: '显示辅助风扇',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_chamber_fan',
-              label: 'Show Chamber Fan (if available)',
+              label: '显示腔体风扇（如有）',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_heatbreak_fan',
-              label: 'Show Heatbreak Fan (if available)',
+              label: '显示喉管风扇（如有）',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_nozzle_temp',
-              label: 'Show Nozzle Temperature',
+              label: '显示喷嘴温度',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_bed_temp',
-              label: 'Show Bed Temperature',
+              label: '显示热床温度',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_chamber_temp',
-              label: 'Show Chamber Temperature',
+              label: '显示腔体温度',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_humidity',
-              label: 'Show Humidity (if configured)',
+              label: '显示湿度（已配置时）',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_custom_temp',
-              label: 'Show Custom Temperature (if configured)',
+              label: '显示自定义温度（已配置时）',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_custom_fan',
-              label: 'Show Custom Fan (if configured)',
+              label: '显示自定义风扇（已配置时）',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_ams_info',
-              label: 'Show AMS Temperature & Humidity (if available)',
+              label: '显示 AMS 温度与湿度（如有）',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_active_tool',
-              label: 'Show active PrintTool (H3C / P3C / H2C hotend rack, if available)',
+              label: '显示当前打印头（H3C / P3C / H2C 热端架，如有）',
               default: true,
               selector: { boolean: {} }
             }
@@ -453,56 +453,56 @@ class PrismBambuCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Multi-Printer Camera View',
+          title: '多机位摄像头视图',
           schema: [
             {
               name: 'multi_printer_enabled',
-              label: 'Enable Multi-Printer View (show multiple printers in camera popup)',
+              label: '启用多机位视图（在摄像头弹窗中显示多台打印机）',
               selector: { boolean: {} }
             },
             {
               name: 'multi_printer_2',
-              label: 'Printer 2 (optional)',
+              label: '打印机 2（可选）',
               selector: { device: { filter: printerFilterCombinations } }
             },
             {
               name: 'multi_camera_2',
-              label: 'Printer 2 Camera (auto-detected if not set)',
+              label: '打印机 2 摄像头（留空自动识别）',
               selector: { entity: { domain: 'camera' } }
             },
             {
               name: 'multi_name_2',
-              label: 'Printer 2 Name (optional)',
+              label: '打印机 2 名称（可选）',
               selector: { text: {} }
             },
             {
               name: 'multi_printer_3',
-              label: 'Printer 3 (optional)',
+              label: '打印机 3（可选）',
               selector: { device: { filter: printerFilterCombinations } }
             },
             {
               name: 'multi_camera_3',
-              label: 'Printer 3 Camera (auto-detected if not set)',
+              label: '打印机 3 摄像头（留空自动识别）',
               selector: { entity: { domain: 'camera' } }
             },
             {
               name: 'multi_name_3',
-              label: 'Printer 3 Name (optional)',
+              label: '打印机 3 名称（可选）',
               selector: { text: {} }
             },
             {
               name: 'multi_printer_4',
-              label: 'Printer 4 (optional)',
+              label: '打印机 4（可选）',
               selector: { device: { filter: printerFilterCombinations } }
             },
             {
               name: 'multi_camera_4',
-              label: 'Printer 4 Camera (auto-detected if not set)',
+              label: '打印机 4 摄像头（留空自动识别）',
               selector: { entity: { domain: 'camera' } }
             },
             {
               name: 'multi_name_4',
-              label: 'Printer 4 Name (optional)',
+              label: '打印机 4 名称（可选）',
               selector: { text: {} }
             }
           ]
@@ -511,16 +511,16 @@ class PrismBambuCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Notifications',
+          title: '通知',
           schema: [
             {
               name: 'enable_notifications',
-              label: 'Enable status change notifications',
+              label: '启用状态变化通知',
               selector: { boolean: {} }
             },
             {
               name: 'notification_target',
-              label: 'Notification target (select devices)',
+              label: '通知目标（选择设备）',
               selector: { 
                 target: {
                   device: {
@@ -531,27 +531,27 @@ class PrismBambuCard extends HTMLElement {
             },
             {
               name: 'notify_on_complete',
-              label: 'Notify when print completes',
+              label: '打印完成时通知',
               selector: { boolean: {} }
             },
             {
               name: 'notify_on_pause',
-              label: 'Notify when print pauses',
+              label: '打印暂停时通知',
               selector: { boolean: {} }
             },
             {
               name: 'notify_on_failed',
-              label: 'Notify when print fails',
+              label: '打印失败时通知',
               selector: { boolean: {} }
             },
             {
               name: 'notify_on_filament_change',
-              label: 'Notify on filament change',
+              label: '换料时通知',
               selector: { boolean: {} }
             },
             {
               name: 'notification_url',
-              label: 'Dashboard URL (opens on tap, e.g. /lovelace/printers)',
+              label: '仪表盘链接（点击通知打开，如 /lovelace/printers）',
               selector: { text: {} }
             }
           ]
@@ -654,7 +654,7 @@ class PrismBambuCard extends HTMLElement {
   getPrinterDataForDevice(deviceId, customCameraEntity, customName) {
     if (!this._hass || !deviceId) {
       return {
-        name: customName || 'Unknown Printer',
+        name: customName || '未知打印机',
         progress: 0,
         stateStr: 'unavailable',
         isPrinting: false,
@@ -675,7 +675,7 @@ class PrismBambuCard extends HTMLElement {
     const deviceEntities = this.getDeviceEntitiesForPrinter(deviceId);
     if (Object.keys(deviceEntities).length === 0) {
       return {
-        name: customName || 'Unknown Printer',
+        name: customName || '未知打印机',
         progress: 0,
         stateStr: 'unavailable',
         isPrinting: false,
@@ -760,7 +760,7 @@ class PrismBambuCard extends HTMLElement {
         if (minutes > 0) {
           const hours = Math.floor(minutes / 60);
           const mins = Math.round(minutes % 60);
-          printTimeLeft = hours > 0 ? `${hours}h ${mins}m` : `${mins}m`;
+          printTimeLeft = hours > 0 ? `${hours} 小时 ${mins} 分` : `${mins} 分钟`;
         }
       }
     }
@@ -804,7 +804,7 @@ class PrismBambuCard extends HTMLElement {
 
     // Device name
     const device = this._hass.devices?.[deviceId];
-    const name = customName || device?.name || 'Bambu Lab Printer';
+    const name = customName || device?.name || 'Bambu Lab 打印机';
 
     return {
       deviceId,
@@ -975,7 +975,7 @@ class PrismBambuCard extends HTMLElement {
     updateText('.title', data.name);
     
     // Update status
-    updateText('.status-text', data.stateStr);
+    updateText('.status-text', this._statusLabel(data.stateStr));
     
     // Update time left
     const statVals = this.shadowRoot.querySelectorAll('.stats-row .stat-val');
@@ -1121,11 +1121,11 @@ class PrismBambuCard extends HTMLElement {
         if (data.isPowerOn) {
           powerBtn.classList.remove('off');
           powerBtn.classList.add('on');
-          powerBtn.title = 'Power Off';
+          powerBtn.title = '关闭电源';
         } else {
           powerBtn.classList.remove('on');
           powerBtn.classList.add('off');
-          powerBtn.title = 'Power On';
+          powerBtn.title = '打开电源';
         }
       }
     }
@@ -1347,7 +1347,7 @@ class PrismBambuCard extends HTMLElement {
           const snapshotImg = document.createElement('img');
           snapshotImg.className = 'camera-feed camera-snapshot';
           snapshotImg.style.cursor = 'pointer';
-          snapshotImg.alt = 'Camera Snapshot';
+          snapshotImg.alt = '摄像头画面';
           
           // Function to update snapshot
           const updateSnapshot = () => {
@@ -1448,7 +1448,7 @@ class PrismBambuCard extends HTMLElement {
     // Get data from slot element
     const slotId = slotElement.dataset.slotId;
     const fullName = slotElement.dataset.fullName || '';
-    const type = slotElement.dataset.type || 'Unknown';
+    const type = slotElement.dataset.type || '未知';
     const color = slotElement.dataset.color || '#666666';
     const remaining = slotElement.dataset.remaining;
     const brand = slotElement.dataset.brand || '';
@@ -1474,11 +1474,11 @@ class PrismBambuCard extends HTMLElement {
     };
     
     const amsName = slotElement.dataset.amsName || '';
-    setValue('slot', amsName ? `${amsName} - Slot ${slotId}` : `Slot ${slotId}`);
+    setValue('slot', amsName ? `${amsName} · 槽位 ${slotId}` : `槽位 ${slotId}`);
     setValue('name', fullName || type);
     setValue('type', type);
     setValue('brand', brand || '-');
-    setValue('remaining', remaining < 0 ? 'Unknown' : `${remaining}%`);
+    setValue('remaining', remaining < 0 ? '未知' : `${remaining}%`);
     
     // Handle temperature range
     const tempRow = overlay.querySelector('[data-field-row="temp"]');
@@ -1670,7 +1670,7 @@ class PrismBambuCard extends HTMLElement {
     
     const notificationData = {
       message: message,
-      title: title || 'Bambu Lab Printer',
+      title: title || 'Bambu Lab 打印机',
       data: {
         ...data,
         tag: `bambu_${this.config.printer}`,
@@ -1714,14 +1714,14 @@ class PrismBambuCard extends HTMLElement {
     
     const oldStatus = this._lastPrintStatus.toLowerCase();
     const newStatus = currentStatus.toLowerCase();
-    const name = printerName || 'Printer';
+    const name = printerName || '打印机';
     
     // Notify on completion
     if (this.config.notify_on_complete && 
         (newStatus === 'finish' || newStatus === 'finished' || newStatus === 'complete')) {
       this.sendNotification(
-        `${name} has finished printing! 🎉`,
-        'Print Complete',
+        `${name} 打印完成！🎉`,
+        '打印完成',
         { priority: 'high', notification_icon: 'mdi:printer-3d-nozzle-check' }
       );
     }
@@ -1730,8 +1730,8 @@ class PrismBambuCard extends HTMLElement {
     else if (this.config.notify_on_pause && 
              (newStatus === 'pause' || newStatus === 'paused' || newStatus === 'paused_user')) {
       this.sendNotification(
-        `${name} has paused printing. ⏸️`,
-        'Print Paused',
+        `${name} 已暂停打印。⏸️`,
+        '打印已暂停',
         { priority: 'default', notification_icon: 'mdi:pause-circle' }
       );
     }
@@ -1739,8 +1739,8 @@ class PrismBambuCard extends HTMLElement {
     // Notify on failed
     else if (this.config.notify_on_failed && newStatus === 'failed') {
       this.sendNotification(
-        `${name} print failed! ❌`,
-        'Print Failed',
+        `${name} 打印失败！❌`,
+        '打印失败',
         { priority: 'high', notification_icon: 'mdi:alert-circle' }
       );
     }
@@ -1750,8 +1750,8 @@ class PrismBambuCard extends HTMLElement {
              (newStatus === 'changing_filament' || newStatus === 'filament_loading' || 
               newStatus === 'filament_unloading' || newStatus === 'paused_filament_runout')) {
       this.sendNotification(
-        `${name} requires filament change. 🔄`,
-        'Filament Change',
+        `${name} 需要更换耗材。🔄`,
+        '需要换料',
         { priority: 'high', notification_icon: 'mdi:swap-vertical' }
       );
     }
@@ -1793,11 +1793,11 @@ class PrismBambuCard extends HTMLElement {
       if (newState === 'on') {
         powerBtn.classList.remove('off');
         powerBtn.classList.add('on');
-        powerBtn.title = 'Power Off';
+        powerBtn.title = '关闭电源';
       } else {
         powerBtn.classList.remove('on');
         powerBtn.classList.add('off');
-        powerBtn.title = 'Power On';
+        powerBtn.title = '打开电源';
       }
     }
   }
@@ -1993,7 +1993,7 @@ class PrismBambuCard extends HTMLElement {
     // Get printer name for title
     const deviceId = this.config.printer;
     const device = this._hass.devices?.[deviceId];
-    const printerName = this.config.name || device?.name || 'Bambu Lab Printer';
+    const printerName = this.config.name || device?.name || 'Bambu Lab 打印机';
     
     // Get printer data for info panel
     const data = this.getPrinterData();
@@ -2569,12 +2569,12 @@ class PrismBambuCard extends HTMLElement {
               <div class="prism-info-header-icon">
                 <ha-icon icon="mdi:printer-3d-nozzle" style="width:12px;height:12px;"></ha-icon>
               </div>
-              <span class="prism-info-header-text">Print Info</span>
+              <span class="prism-info-header-text">打印信息</span>
             </div>
             <div class="prism-info-content">
               <div class="prism-info-progress">
                 <div class="prism-info-progress-header">
-                  <span class="prism-info-progress-label">Progress</span>
+                  <span class="prism-info-progress-label">进度</span>
                   <span class="prism-info-progress-value" data-field="progress">${Math.round(data.progress)}%</span>
                 </div>
                 <div class="prism-info-progress-bar">
@@ -2587,7 +2587,7 @@ class PrismBambuCard extends HTMLElement {
                   <ha-icon icon="mdi:clock-outline" style="width:14px;height:14px;"></ha-icon>
                 </div>
                 <div class="prism-info-stat-data">
-                  <div class="prism-info-stat-label">Time Left</div>
+                  <div class="prism-info-stat-label">剩余时间</div>
                   <div class="prism-info-stat-value" data-field="time">${data.printTimeLeft}</div>
                 </div>
               </div>
@@ -2597,7 +2597,7 @@ class PrismBambuCard extends HTMLElement {
                   <ha-icon icon="mdi:layers-triple" style="width:14px;height:14px;"></ha-icon>
                 </div>
                 <div class="prism-info-stat-data">
-                  <div class="prism-info-stat-label">Layer</div>
+                  <div class="prism-info-stat-label">层数</div>
                   <div class="prism-info-stat-value" data-field="layer">${data.currentLayer} <span class="target">/ ${data.totalLayers}</span></div>
                 </div>
               </div>
@@ -2607,7 +2607,7 @@ class PrismBambuCard extends HTMLElement {
                   <ha-icon icon="mdi:printer-3d-nozzle-heat" style="width:14px;height:14px;"></ha-icon>
                 </div>
                 <div class="prism-info-stat-data">
-                  <div class="prism-info-stat-label">Nozzle</div>
+                  <div class="prism-info-stat-label">喷嘴</div>
                   <div class="prism-info-stat-value" data-field="nozzle">${Math.round(data.nozzleTemp)}° <span class="target">/ ${Math.round(data.targetNozzleTemp)}°</span></div>
                 </div>
               </div>
@@ -2617,7 +2617,7 @@ class PrismBambuCard extends HTMLElement {
                   <ha-icon icon="mdi:radiator" style="width:14px;height:14px;"></ha-icon>
                 </div>
                 <div class="prism-info-stat-data">
-                  <div class="prism-info-stat-label">Bed</div>
+                  <div class="prism-info-stat-label">热床</div>
                   <div class="prism-info-stat-value" data-field="bed">${Math.round(data.bedTemp)}° <span class="target">/ ${Math.round(data.targetBedTemp)}°</span></div>
                 </div>
               </div>
@@ -2628,7 +2628,7 @@ class PrismBambuCard extends HTMLElement {
                   <ha-icon icon="mdi:thermometer" style="width:14px;height:14px;"></ha-icon>
                 </div>
                 <div class="prism-info-stat-data">
-                  <div class="prism-info-stat-label">Chamber</div>
+                  <div class="prism-info-stat-label">腔体</div>
                   <div class="prism-info-stat-value" data-field="chamber">${Math.round(data.chamberTemp)}°</div>
                 </div>
               </div>
@@ -2636,12 +2636,12 @@ class PrismBambuCard extends HTMLElement {
               
               <div class="prism-info-status">
                 <div class="prism-info-status-dot"></div>
-                <span class="prism-info-status-text" data-field="status">${data.stateStr}</span>
+                <span class="prism-info-status-text" data-field="status">${this._statusLabel(data.stateStr)}</span>
               </div>
               
-              <button class="prism-info-stop-btn" title="Stop Print">
+              <button class="prism-info-stop-btn" title="停止打印">
                 <ha-icon icon="mdi:stop-circle" style="width:16px;height:16px;"></ha-icon>
-                <span>Stop Print</span>
+                <span>停止打印</span>
               </button>
             </div>
           </div>
@@ -2651,15 +2651,15 @@ class PrismBambuCard extends HTMLElement {
             <div class="prism-camera-entity">${entityId}</div>
             <button class="prism-camera-toggle-light">
               <ha-icon icon="mdi:lightbulb-outline"></ha-icon>
-              <span>Light</span>
+              <span>灯光</span>
             </button>
             <button class="prism-camera-toggle-info active">
               <ha-icon icon="mdi:information"></ha-icon>
-              <span>Info</span>
+              <span>信息</span>
             </button>
           </div>
           <div class="prism-camera-resize-hint">
-            <span>Resize</span>
+            <span>缩放</span>
           </div>
         </div>
         <div class="prism-camera-resize-handle"></div>
@@ -2691,7 +2691,7 @@ class PrismBambuCard extends HTMLElement {
       // SNAPSHOT MODE - use img element
       const snapshotImg = document.createElement('img');
       snapshotImg.className = 'prism-camera-snapshot';
-      snapshotImg.alt = 'Camera';
+      snapshotImg.alt = '摄像头';
       
       if (stateObj.attributes?.entity_picture) {
         const baseUrl = stateObj.attributes.entity_picture;
@@ -2766,7 +2766,7 @@ class PrismBambuCard extends HTMLElement {
       
       if (stopEntity) {
         // Confirm before stopping
-        if (confirm('Are you sure you want to stop the print?')) {
+        if (confirm('确定要停止当前打印吗？')) {
           try {
             await this._hass.callService('button', 'press', {
               entity_id: stopEntity
@@ -2777,7 +2777,7 @@ class PrismBambuCard extends HTMLElement {
         }
       } else {
         // Alternative: try to find any stop-related entity or use event
-        alert('Stop entity not found. Please check your Bambu Lab integration.');
+        alert('未找到停止打印实体，请检查 Bambu Lab 集成。');
       }
     };
     
@@ -2926,7 +2926,7 @@ class PrismBambuCard extends HTMLElement {
       
       // Update status
       const statusText = overlay.querySelector('[data-field="status"]');
-      if (statusText) statusText.textContent = newData.stateStr;
+      if (statusText) statusText.textContent = this._statusLabel(newData.stateStr);
     }, 2000);
     
     PrismBambuCard.log('Camera popup opened:', entityId);
@@ -3558,8 +3558,8 @@ class PrismBambuCard extends HTMLElement {
             <div class="prism-multi-title-icon">
               <ha-icon icon="mdi:view-grid"></ha-icon>
             </div>
-            <span>Multi-Printer View</span>
-            <span class="prism-multi-badge">${printerCount} Printers</span>
+            <span>多机位视图</span>
+            <span class="prism-multi-badge">${printerCount} 台打印机</span>
           </div>
           <button class="prism-multi-close">
             <ha-icon icon="mdi:close"></ha-icon>
@@ -3576,12 +3576,12 @@ class PrismBambuCard extends HTMLElement {
                   <span>${printer.name}</span>
                 </div>
                 <div class="prism-multi-cell-actions">
-                  <button class="prism-multi-light-btn" data-light-idx="${idx}" data-device-id="${printer.deviceId}" title="Toggle Light">
+                  <button class="prism-multi-light-btn" data-light-idx="${idx}" data-device-id="${printer.deviceId}" title="开关灯光">
                     <ha-icon icon="mdi:lightbulb-outline"></ha-icon>
                   </button>
                   <div class="prism-multi-cell-status ${printer.isPrinting ? 'printing' : printer.isPaused ? 'paused' : 'idle'}">
                     <div class="prism-multi-status-dot"></div>
-                    <span data-field="status-${idx}">${printer.stateStr}</span>
+                    <span data-field="status-${idx}">${this._statusLabel(printer.stateStr)}</span>
                   </div>
                 </div>
               </div>
@@ -3589,7 +3589,7 @@ class PrismBambuCard extends HTMLElement {
               <div class="prism-multi-info-panel">
                 <div class="prism-multi-progress-section">
                   <div class="prism-multi-progress-header">
-                    <span class="prism-multi-progress-label">Progress</span>
+                    <span class="prism-multi-progress-label">进度</span>
                     <span class="prism-multi-progress-value" data-field="progress-${idx}">${Math.round(printer.progress)}%</span>
                   </div>
                   <div class="prism-multi-progress-bar">
@@ -3598,19 +3598,19 @@ class PrismBambuCard extends HTMLElement {
                 </div>
                 <div class="prism-multi-stats">
                   <div class="prism-multi-stat">
-                    <span class="prism-multi-stat-label">Time Left</span>
+                    <span class="prism-multi-stat-label">剩余时间</span>
                     <span class="prism-multi-stat-value" data-field="time-${idx}">${printer.printTimeLeft}</span>
                   </div>
                   <div class="prism-multi-stat">
-                    <span class="prism-multi-stat-label">Layer</span>
+                    <span class="prism-multi-stat-label">层数</span>
                     <span class="prism-multi-stat-value" data-field="layer-${idx}">${printer.currentLayer} <span class="target">/ ${printer.totalLayers}</span></span>
                   </div>
                   <div class="prism-multi-stat">
-                    <span class="prism-multi-stat-label">Nozzle</span>
+                    <span class="prism-multi-stat-label">喷嘴</span>
                     <span class="prism-multi-stat-value" data-field="nozzle-${idx}">${Math.round(printer.nozzleTemp)}° <span class="target">/ ${Math.round(printer.targetNozzleTemp)}°</span></span>
                   </div>
                   <div class="prism-multi-stat">
-                    <span class="prism-multi-stat-label">Bed</span>
+                    <span class="prism-multi-stat-label">热床</span>
                     <span class="prism-multi-stat-value" data-field="bed-${idx}">${Math.round(printer.bedTemp)}° <span class="target">/ ${Math.round(printer.targetBedTemp)}°</span></span>
                   </div>
                 </div>
@@ -3622,11 +3622,11 @@ class PrismBambuCard extends HTMLElement {
           <div class="prism-multi-footer-left">
             <button class="prism-multi-toggle-info active">
               <ha-icon icon="mdi:information"></ha-icon>
-              <span>Info</span>
+              <span>信息</span>
             </button>
           </div>
           <div class="prism-multi-resize-hint">
-            <span>Drag corner to resize</span>
+            <span>拖动右下角调整大小</span>
           </div>
         </div>
         <div class="prism-multi-resize-handle"></div>
@@ -3884,7 +3884,7 @@ class PrismBambuCard extends HTMLElement {
         
         // Update status
         const statusText = overlay.querySelector(`[data-field="status-${idx}"]`);
-        if (statusText) statusText.textContent = newData.stateStr;
+        if (statusText) statusText.textContent = this._statusLabel(newData.stateStr);
         
         // Update status badge class
         const cell = overlay.querySelector(`[data-printer-idx="${idx}"]`);
@@ -3917,10 +3917,10 @@ class PrismBambuCard extends HTMLElement {
 
     const amsModel = amsDevice.model || '';
     const amsName = amsDevice.name || '';
-    const displayName = amsName || `AMS ${unitIndex + 1}`;
 
     const isExternalSpool = amsModel.toLowerCase().includes('external spool') ||
                             amsName.toLowerCase().includes('externalspool');
+    const displayName = amsName || (isExternalSpool ? '外部料盘' : `AMS ${unitIndex + 1}`);
     // Rack AMS units (H3C's AMS 3H with 9 slots, P3C's AMS 3P with 7 slots)
     const amsModelKey = amsModel.toUpperCase().replace(/[\s_]/g, '');
     const rackSlots = RACK_AMS_SLOT_COUNTS[amsModelKey] || 0;
@@ -4214,7 +4214,7 @@ class PrismBambuCard extends HTMLElement {
                     </div>
                     ` : ''}
                     <div class="ams-info">
-                        <div class="ams-type">${slot.empty ? 'Empty' : slot.type}</div>
+                        <div class="ams-type">${slot.empty ? '空' : slot.type}</div>
                     </div>
                     ` : `
                     <div class="spool-visual">
@@ -4225,7 +4225,7 @@ class PrismBambuCard extends HTMLElement {
                         <div class="spool-center"></div>
                     </div>
                     <div class="ams-info">
-                        <div class="ams-type">${slot.empty ? 'Empty' : slot.type}</div>
+                        <div class="ams-type">${slot.empty ? '空' : slot.type}</div>
                     </div>
                     `}
                 </div>
@@ -4263,13 +4263,13 @@ class PrismBambuCard extends HTMLElement {
     return `
             <div class="ams-dry-box ${drying ? 'drying' : ''}" data-dry-box
                  style="grid-column: ${Math.min(...slots)} / ${Math.max(...slots) + 2}; grid-row: ${Math.min(...rows)} / ${Math.max(...rows) + 1};"
-                 title="Dry box: Slot ${slots.join(', ')}">
+                 title="干燥盒：槽位 ${slots.join('、')}">
                 ${showAmsInfo ? `
                 <div class="ams-dry-label">
                     <ha-icon icon="mdi:heat-wave"></ha-icon>
                     <span data-dry="temp" style="${dryZone.temperature !== null ? '' : 'display: none;'}">${Math.round(dryZone.temperature ?? 0)}°C</span>
                     <span data-dry="humidity" style="${dryZone.humidity !== null ? '' : 'display: none;'}">${Math.round(dryZone.humidity ?? 0)}%</span>
-                    <span data-dry="time" style="${drying ? '' : 'display: none;'}">${Math.round(dryZone.dryTime || 0)} min</span>
+                    <span data-dry="time" style="${drying ? '' : 'display: none;'}">${Math.round(dryZone.dryTime || 0)} 分钟</span>
                 </div>
                 ` : ''}
             </div>`;
@@ -4286,7 +4286,7 @@ class PrismBambuCard extends HTMLElement {
     };
     set('temp', `${Math.round(dryZone.temperature)}°C`, dryZone.temperature !== null);
     set('humidity', `${Math.round(dryZone.humidity)}%`, dryZone.humidity !== null);
-    set('time', `${Math.round(dryZone.dryTime)} min`, dryZone.dryTime > 0);
+    set('time', `${Math.round(dryZone.dryTime)} 分钟`, dryZone.dryTime > 0);
   }
 
   _renderAmsInfoBarHtml(temperature, humidity, showAmsInfo, unitIdx) {
@@ -4299,7 +4299,7 @@ class PrismBambuCard extends HTMLElement {
                 <div class="ams-pill-icon"><ha-icon icon="mdi:thermometer"></ha-icon></div>
                 <div class="ams-pill-content">
                     <span class="ams-pill-value">${Math.round(temperature)}°C</span>
-                    <span class="ams-pill-label">AMS</span>
+                    <span class="ams-pill-label">温度</span>
                 </div>
             </div>
             ` : ''}
@@ -4308,7 +4308,7 @@ class PrismBambuCard extends HTMLElement {
                 <div class="ams-pill-icon"><ha-icon icon="mdi:water-percent"></ha-icon></div>
                 <div class="ams-pill-content">
                     <span class="ams-pill-value">${typeof humidity === 'number' ? Math.round(humidity) + '%' : humidity}</span>
-                    <span class="ams-pill-label">AMS</span>
+                    <span class="ams-pill-label">湿度</span>
                 </div>
             </div>
             ` : ''}
@@ -4400,6 +4400,61 @@ class PrismBambuCard extends HTMLElement {
 
   _getActivePrintTool(tools = this._getHotendRackTools()) {
     return tools.find(t => t.state === 'mounted') || null;
+  }
+
+  // Map ha-bambulab print_status / stage values to Chinese display labels
+  _statusLabel(raw) {
+    if (raw === null || raw === undefined || raw === '') return '--';
+    const key = String(raw).trim().toLowerCase().replace(/[\s-]+/g, '_');
+    const map = {
+      idle: '空闲',
+      printing: '打印中',
+      prepare: '准备中',
+      preparing: '准备中',
+      preparing_print: '准备中',
+      heating: '加热中',
+      heatbed_preheating: '热床预热中',
+      calibrating: '校准中',
+      calibration: '校准中',
+      auto_bed_leveling: '自动调平中',
+      bed_leveling: '调平中',
+      leveling: '调平中',
+      homing: '回零中',
+      scanning_bed: '扫描热床中',
+      paused: '已暂停',
+      pause: '已暂停',
+      user_pause: '已暂停',
+      paused_user: '已暂停',
+      paused_user_gcode: '已暂停',
+      layer_pause: '单层暂停',
+      paused_filament_runout: '缺料暂停',
+      paused_nozzle_clog: '堵头暂停',
+      paused_front_cover_falling: '前盖脱落暂停',
+      filament_change: '换料中',
+      changing_filament: '换料中',
+      filament_loading: '进料中',
+      filament_unloading: '退料中',
+      finish: '已完成',
+      finished: '已完成',
+      complete: '已完成',
+      completed: '已完成',
+      failed: '打印失败',
+      error: '打印失败',
+      offline: '离线',
+      unavailable: '不可用',
+      unknown: '未知',
+      init: '初始化中',
+      initialization: '初始化中',
+      slicing: '切片中',
+      cooling: '冷却中',
+      busy: '忙碌中',
+      cleaning: '清洁中',
+      waiting: '等待中',
+      on_hold: '已挂起',
+      skip_step: '已跳过步骤'
+    };
+    if (map[key]) return map[key];
+    return String(raw).replace(/[_-]+/g, ' ');
   }
 
   // No temperature here: the nozzle pill below already shows the mounted tool's temperature
@@ -4512,24 +4567,24 @@ class PrismBambuCard extends HTMLElement {
     const colorEl = overlay.querySelector('.filament-popup-color');
     if (colorEl) colorEl.style.backgroundColor = tool.color || '#3f3f46';
     const title = overlay.querySelector('.filament-popup-title');
-    if (title) title.textContent = `PrintTool ${tool.number}`;
+    if (title) title.textContent = `热端 ${tool.number}`;
 
-    const states = { mounted: 'Mounted', docked: 'Docked', empty: 'Empty' };
+    const states = { mounted: '已安装', docked: '已归位', empty: '空槽' };
     const temp = tool.temperature !== null
       ? `${Math.round(tool.temperature)}°${tool.targetTemperature ? ` / ${Math.round(tool.targetTemperature)}°` : ''}`
       : null;
     const filament = [tool.filamentName || tool.filamentType, tool.remaining !== null ? `${tool.remaining}%` : '']
       .filter(Boolean).join(' · ');
     const rows = [
-      ['State', states[tool.state] || tool.state],
-      ['Nozzle', [tool.nozzleType, tool.nozzleDiameter ? `Ø ${tool.nozzleDiameter} mm` : ''].filter(Boolean).join(' · ')],
-      ['Temperature', temp],
-      ['Max Temp', tool.maxTemp ? `${tool.maxTemp}°` : null],
-      ['Wear', tool.wear !== null ? `${tool.wear}%` : null],
-      ['Print Time', tool.usedTime !== null ? `${tool.usedTime.toFixed(1)} h` : null],
-      ['Filament', filament],
-      ['AMS Slot', tool.amsSlot ? `Slot ${tool.amsSlot}` : null],
-      ['Serial', tool.serial]
+      ['状态', states[tool.state] || tool.state],
+      ['喷嘴', [tool.nozzleType, tool.nozzleDiameter ? `Ø ${tool.nozzleDiameter} mm` : ''].filter(Boolean).join(' · ')],
+      ['温度', temp],
+      ['最高温度', tool.maxTemp ? `${tool.maxTemp}°` : null],
+      ['磨损', tool.wear !== null ? `${tool.wear}%` : null],
+      ['打印时长', tool.usedTime !== null ? `${tool.usedTime.toFixed(1)} 小时` : null],
+      ['耗材', filament],
+      ['AMS 槽位', tool.amsSlot ? `槽位 ${tool.amsSlot}` : null],
+      ['序列号', tool.serial]
     ].filter(([, value]) => value !== null && value !== undefined && value !== '');
 
     const content = overlay.querySelector('.filament-popup-content');
@@ -4666,7 +4721,7 @@ class PrismBambuCard extends HTMLElement {
           const hours = Math.floor(minutes / 60);
           const mins = Math.round(minutes % 60);
           if (hours > 0) {
-            printTimeLeft = `${hours}h ${mins}m`;
+            printTimeLeft = `${hours} 小时 ${mins} 分`;
           } else {
             printTimeLeft = `${mins}m`;
           }
@@ -4713,12 +4768,12 @@ class PrismBambuCard extends HTMLElement {
     const customHumidity = this.config.custom_humidity;
     const customHumidityState = customHumidity ? this._hass.states[customHumidity] : null;
     const humidity = customHumidityState ? parseFloat(customHumidityState.state) || 0 : null;
-    const humidityName = this.config.custom_humidity_name || 'Humid';
+    const humidityName = this.config.custom_humidity_name || '湿度';
     
     const customTemperature = this.config.custom_temperature;
     const customTemperatureState = customTemperature ? this._hass.states[customTemperature] : null;
     const customTemp = customTemperatureState ? parseFloat(customTemperatureState.state) || 0 : null;
-    const customTempName = this.config.custom_temperature_name || 'Custom';
+    const customTempName = this.config.custom_temperature_name || '自定义';
     
     const powerSwitch = this.config.power_switch;
     const powerSwitchState = powerSwitch ? this._hass.states[powerSwitch] : null;
@@ -4729,10 +4784,10 @@ class PrismBambuCard extends HTMLElement {
     const customFan = this.config.custom_fan;
     const customFanState = customFan ? this._hass.states[customFan] : null;
     const customFanSpeed = customFanState ? parseFloat(customFanState.state) || 0 : null;
-    const customFanName = this.config.custom_fan_name || 'Custom';
+    const customFanName = this.config.custom_fan_name || '自定义';
     
     // Custom light name
-    const customLightName = this.config.custom_light_name || 'Light';
+    const customLightName = this.config.custom_light_name || '灯光';
     
     // Debug: Log light entity
     PrismBambuCard.log('Chamber light entity:', chamberLightEntityId, 'State:', chamberLightState);
@@ -4740,7 +4795,7 @@ class PrismBambuCard extends HTMLElement {
     // Get printer name from device
     const deviceId = this.config.printer;
     const device = this._hass.devices?.[deviceId];
-    const name = this.config.name || device?.name || 'Bambu Lab Printer';
+    const name = this.config.name || device?.name || 'Bambu Lab 打印机';
     
     // Camera - auto-detect from device entities or use config
     // IMPORTANT: Only use entities from the 'camera' domain, not switches!
@@ -4886,7 +4941,7 @@ class PrismBambuCard extends HTMLElement {
     return {
       stateStr: 'printing',
       progress: 45,
-      printTimeLeft: '2h 15m',
+      printTimeLeft: '2 小时 15 分',
       printEndTime: '14:30',
       nozzleTemp: 220,
       targetNozzleTemp: 220,
@@ -4899,7 +4954,7 @@ class PrismBambuCard extends HTMLElement {
       heatbreakFanSpeed: 80,
       currentLayer: 12,
       totalLayers: 28,
-      name: this.config?.name || 'Bambu Lab Printer',
+      name: this.config?.name || 'Bambu Lab 打印机',
       cameraEntity: null,
       cameraImage: null,
       printerImg: this._getPrinterImage(),
@@ -4936,12 +4991,12 @@ class PrismBambuCard extends HTMLElement {
       chamberLightEntity: null,
       // Custom sensors
       humidity: null,
-      humidityName: 'Humid',
+      humidityName: '湿度',
       customTemp: null,
-      customTempName: 'Custom',
+      customTempName: '自定义',
       customFanSpeed: null,
-      customFanName: 'Custom',
-      customLightName: 'Light',
+      customFanName: '自定义',
+      customLightName: '灯光',
       powerSwitch: null,
       isPowerOn: true,
       powerSwitchIcon: 'mdi:power',
@@ -6683,23 +6738,23 @@ class PrismBambuCard extends HTMLElement {
                     <h2 class="title">${data.name}</h2>
                     <div class="status-row">
                         <div class="status-dot"></div>
-                        <span class="status-text">${data.stateStr}</span>
+                        <span class="status-text">${this._statusLabel(data.stateStr)}</span>
                     </div>
                 </div>
             </div>
             <div class="header-right">
                 ${data.chamberLightEntity ? `
-                <button class="header-icon-btn btn-light ${data.isLightOn ? 'active' : ''}" title="Chamber Light">
+                <button class="header-icon-btn btn-light ${data.isLightOn ? 'active' : ''}" title="腔体灯">
                     <ha-icon icon="mdi:lightbulb${data.isLightOn ? '' : '-outline'}"></ha-icon>
                 </button>
                 ` : ''}
                 ${data.rackTools.length ? `
-                <button class="header-icon-btn btn-tools ${this._showToolRack ? 'active' : ''}" title="${this._showToolRack ? 'Show AMS' : 'Show Hotend Rack'}">
+                <button class="header-icon-btn btn-tools ${this._showToolRack ? 'active' : ''}" title="${this._showToolRack ? '显示 AMS' : '显示热端架'}">
                     <ha-icon icon="mdi:printer-3d-nozzle${this._showToolRack ? '' : '-outline'}"></ha-icon>
                 </button>
                 ` : ''}
                 ${data.cameraEntity ? `
-                <button class="header-icon-btn btn-camera ${this.showCamera ? 'active' : ''}" title="Toggle Camera">
+                <button class="header-icon-btn btn-camera ${this.showCamera ? 'active' : ''}" title="切换摄像头">
                     <ha-icon icon="mdi:camera${this.showCamera ? '' : '-outline'}"></ha-icon>
                 </button>
                 ` : ''}
@@ -6714,7 +6769,7 @@ class PrismBambuCard extends HTMLElement {
             <div class="filament-popup">
                 <div class="filament-popup-header">
                     <div class="filament-popup-color"></div>
-                    <div class="filament-popup-title">PrintTool</div>
+                    <div class="filament-popup-title">热端</div>
                     <button class="filament-popup-close"><ha-icon icon="mdi:close"></ha-icon></button>
                 </div>
                 <div class="filament-popup-content"></div>
@@ -6751,32 +6806,32 @@ class PrismBambuCard extends HTMLElement {
             <div class="filament-popup">
                 <div class="filament-popup-header">
                     <div class="filament-popup-color"></div>
-                    <div class="filament-popup-title">Filament Details</div>
+                    <div class="filament-popup-title">耗材详情</div>
                     <button class="filament-popup-close"><ha-icon icon="mdi:close"></ha-icon></button>
                 </div>
                 <div class="filament-popup-content">
                     <div class="filament-popup-row">
-                        <span class="filament-popup-label">Slot</span>
+                        <span class="filament-popup-label">槽位</span>
                         <span class="filament-popup-value" data-field="slot"></span>
                     </div>
                     <div class="filament-popup-row">
-                        <span class="filament-popup-label">Name</span>
+                        <span class="filament-popup-label">名称</span>
                         <span class="filament-popup-value" data-field="name"></span>
                     </div>
                     <div class="filament-popup-row">
-                        <span class="filament-popup-label">Type</span>
+                        <span class="filament-popup-label">类型</span>
                         <span class="filament-popup-value" data-field="type"></span>
                     </div>
                     <div class="filament-popup-row" data-field-row="brand">
-                        <span class="filament-popup-label">Brand</span>
+                        <span class="filament-popup-label">品牌</span>
                         <span class="filament-popup-value" data-field="brand"></span>
                     </div>
                     <div class="filament-popup-row">
-                        <span class="filament-popup-label">Remaining</span>
+                        <span class="filament-popup-label">剩余</span>
                         <span class="filament-popup-value" data-field="remaining"></span>
                     </div>
                     <div class="filament-popup-row" data-field-row="temp">
-                        <span class="filament-popup-label">Nozzle Temp</span>
+                        <span class="filament-popup-label">喷嘴温度</span>
                         <span class="filament-popup-value" data-field="temp"></span>
                     </div>
                 </div>
@@ -6788,7 +6843,7 @@ class PrismBambuCard extends HTMLElement {
         <div class="main-visual ${!data.isLightOn ? 'light-off' : ''}">
             ${data.powerSwitch ? `
             <div class="power-btn-container">
-                <button class="power-corner-btn btn-power ${data.isPowerOn ? 'on' : 'off'}" title="Power ${data.isPowerOn ? 'Off' : 'On'}">
+                <button class="power-corner-btn btn-power ${data.isPowerOn ? 'on' : 'off'}" title="${data.isPowerOn ? '关闭电源' : '打开电源'}">
                     <span class="power-icon"><ha-icon icon="${data.powerSwitchIcon}"></ha-icon></span>
                 </button>
             </div>
@@ -6822,7 +6877,7 @@ class PrismBambuCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:fan"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value">${data.partFanSpeed}%</span>
-                            <span class="pill-label">Part</span>
+                            <span class="pill-label">模型</span>
                         </div>
                     </div>
                     ` : ''}
@@ -6831,7 +6886,7 @@ class PrismBambuCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:weather-windy"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value">${data.auxFanSpeed}%</span>
-                            <span class="pill-label">Aux</span>
+                            <span class="pill-label">辅助</span>
                         </div>
                     </div>
                     ` : ''}
@@ -6840,7 +6895,7 @@ class PrismBambuCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:fan-chevron-up" style="color: #22d3ee;"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value">${data.chamberFanSpeed}%</span>
-                            <span class="pill-label">Chamber</span>
+                            <span class="pill-label">腔体</span>
                         </div>
                     </div>
                     ` : ''}
@@ -6849,7 +6904,7 @@ class PrismBambuCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:fan-alert" style="color: #f472b6;"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value">${data.heatbreakFanSpeed}%</span>
-                            <span class="pill-label">Heatbrk</span>
+                            <span class="pill-label">喉管</span>
                         </div>
                     </div>
                     ` : ''}
@@ -6875,11 +6930,11 @@ class PrismBambuCard extends HTMLElement {
                 
                 <div class="overlay-right">
                     ${data.showActiveTool && data.activeTool ? `
-                    <div class="overlay-pill right" data-pill="active-tool" title="${data.activeTool.nozzleType ? `PrintTool ${data.activeTool.number}: ${data.activeTool.nozzleType}` : `PrintTool ${data.activeTool.number}`}">
+                    <div class="overlay-pill right" data-pill="active-tool" title="${data.activeTool.nozzleType ? `热端 ${data.activeTool.number}：${data.activeTool.nozzleType}` : `热端 ${data.activeTool.number}`}">
                         <div class="pill-icon-container"><ha-icon icon="mdi:printer-3d-nozzle" style="color: ${data.activeTool.color || '#a78bfa'};"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value">${this._formatActiveTool(data.activeTool)}</span>
-                            <span class="pill-label">Tool</span>
+                            <span class="pill-label">热端</span>
                         </div>
                     </div>
                     ` : ''}
@@ -6906,7 +6961,7 @@ class PrismBambuCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:thermometer" style="color: #4ade80;"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value">${data.chamberTemp}°</span>
-                            <span class="pill-label">Cham</span>
+                            <span class="pill-label">腔温</span>
                         </div>
                     </div>
                     ` : ''}
@@ -6927,11 +6982,11 @@ class PrismBambuCard extends HTMLElement {
         <div class="card-bottom">
         <div class="stats-row">
             <div class="stat-group">
-                <span class="stat-label">Time Left</span>
+                <span class="stat-label">剩余时间</span>
                 <span class="stat-val">${data.printTimeLeft}</span>
             </div>
             <div class="stat-group" style="align-items: flex-end;">
-                <span class="stat-label">Layer</span>
+                <span class="stat-label">层数</span>
                 <span class="stat-val">${data.isIdle ? '--' : data.currentLayer} <span style="font-size: 0.875rem; opacity: 0.4;">/ ${data.isIdle ? '--' : data.totalLayers}</span></span>
             </div>
         </div>
@@ -6950,7 +7005,7 @@ class PrismBambuCard extends HTMLElement {
             </button>
             <button class="btn btn-primary btn-pause ${data.isPrinting ? 'printing' : ''}" ${data.isIdle ? 'disabled' : ''}>
                 <ha-icon icon="${data.isPaused ? 'mdi:play' : 'mdi:pause'}"></ha-icon>
-                ${data.isPaused ? 'Resume Print' : data.isPrinting ? 'Pause Print' : 'Control'}
+                ${data.isPaused ? '继续打印' : data.isPrinting ? '暂停打印' : '控制'}
             </button>
         </div>
         </div>
@@ -6974,5 +7029,5 @@ window.customCards.push({
   type: 'prism-bambu',
   name: 'Prism Bambu',
   preview: true,
-  description: 'Bambu Lab 3D Printer card with AMS support'
+  description: 'Bambu Lab 3D 打印机卡片，支持 AMS 供料系统（中文界面）'
 });
