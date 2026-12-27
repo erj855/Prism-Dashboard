@@ -231,6 +231,7 @@ Prism 仪表盘包含 **30+ 张自定义卡片**（含深色与浅色主题变�
 
 ### NAS 与存储
 - **prism-nas** – 群晖 NAS 卡片（DS1819+ 四分之三视角 + 侧板 Logo）：顶部控制条（Synology / STATUS / ALERT / 电源 / LAN1–LAN4）、金属盘位框与 8 个高剖热插拔托盘及每盘 LED、底部型号标签与 USB 口、存储卷容量条、CPU / 内存 / 温度 / 网络瓦片、硬盘温度徽标以及风扇档位（静音 / 冷却 / 全速）
+- **prism-ds918** – 群晖 DS918+ 4 盘位 NAS 卡片：四分之三视角机身与侧面散热孔 + Synology Logo，4 个宽热插拔托盘（编号、散热栅格、释放拉手、状态 LED）与右侧控制列（Synology 字标、电源键、STATUS / ALERT / LAN1 / LAN2 指示灯、型号与前置 USB 3.0），存储卷容量条、CPU / 内存 / 温度 / 网络瓦片、四盘温度徽标及风扇模式（静音 / 冷却 / 全速）
 
 ### 3D 打印
 - **prism-3dprinter** – 面向 **Moonraker/Klipper** 的通用 3D 打印机卡片（Voron、Prusa、RatRig 等）
@@ -245,7 +246,7 @@ Prism 仪表盘包含 **30+ 张自定义卡片**（含深色与浅色主题变�
 
 ### 近期新增卡片详情
 
-> 以下三张为本仓库近期新增的中文定制卡片，可直接复制 YAML 使用；完整选项与行为说明见 [Custom Components README](custom-components/README.md)。
+> 以下四张为本仓库近期新增的中文定制卡片，可直接复制 YAML 使用；完整选项与行为说明见 [Custom Components README](custom-components/README.md)。
 
 #### 1. prism-dc1 — 斐讯 zDC1 智能排插
 
@@ -302,6 +303,33 @@ side_brush_entity: sensor.template_vacuum_sidebrush
 filter_entity: sensor.template_vacuum_filter
 sensor_dirty_entity: sensor.template_vacuum_sensors
 map_camera: camera.xiaomi_cloud_map_extractor   # 可选，内嵌地图
+```
+
+#### 4. prism-ds918 — 群晖 DS918+ 4 盘位 NAS
+
+- 四分之三视角黑色机身，右侧板带散热格栅与竖向压印 Synology Logo；正面 4 个宽热插拔托盘（编号、散热栅格、释放拉手、状态 LED）与右侧控制列（Synology 字标、电源键、STATUS / ALERT / LAN1 / LAN2 灯、型号 DS918+ 与前置蓝色 USB 3.0 口）
+- 存储卷使用率大数字 + 进度条（已用 / 总容量）、CPU / 内存 / 系统温度 / 网络四联瓦片、四盘温度徽标、运行时间角标与风扇模式分段控制（静音 / 冷却 / 全速）
+- 硬盘状态、告警与温度联动盘位 LED：正常绿、注意琥珀、异常红；点按存储卷、瓦片或硬盘徽标打开 more-info
+- 默认实体示例沿用本 HA 实例的 `synology_dsm` 设备 `xjtd`；接入真实 DS918+ 时替换为对应实体即可（`drive_count` 默认 4、最多 4）
+
+```yaml
+type: custom:prism-ds918
+name: 群晖 DS918+
+model: DS918+
+volume_used_sensor: sensor.xjtd_volume_1_volume_used
+volume_used_space_sensor: sensor.xjtd_volume_1_used_space
+volume_total_size_sensor: sensor.xjtd_volume_1_total_size
+volume_status_sensor: sensor.xjtd_volume_1_status
+cpu_sensor: sensor.xjtd_cpu_utilization_total
+memory_sensor: sensor.xjtd_memory_usage_real
+temperature_sensor: sensor.xjtd_temperature
+uptime_sensor: sensor.xjtd_last_boot
+download_sensor: sensor.xjtd_download_throughput
+upload_sensor: sensor.xjtd_upload_throughput
+fan_mode_entity: select.cun_chu_xjtd_fan_speed_mode
+drive_prefix: sensor.xjtd_drive_
+drive_alert_prefix: binary_sensor.xjtd_drive_
+drive_count: 4
 ```
 
 > 📚 所有卡片的**完整文档**见 [Custom Components README](custom-components/README.md)

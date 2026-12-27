@@ -837,6 +837,49 @@ drive_count: 8                                             # number of drive bay
 
 ---
 
+### prism-ds918
+
+A 4-bay Synology **DS918+** card in the Prism NAS family (same layout and controls as `prism-nas`, with its own 4-bay artwork). The illustration is a dark charcoal chassis in three-quarter view: the front panel carries four wide hot-swap trays inside a metallic bay frame (per-tray number, status LED, recessed vent slats and release handle) plus a right control column (Synology wordmark, power button with breathing ring, STATUS / ALERT / LAN1 / LAN2 LEDs, `DS918+` model label and a blue front USB 3.0 port); the right side panel has vent slots and the embossed vertical Synology logo, over rubber feet and a floor shadow.
+
+Below the artwork: a storage volume usage bar (used / total space), **CPU / 内存 / 系统温度 / 网络** stat tiles, four drive temperature chips (盘 1–4), an uptime chip and the **风扇模式** segmented control (静音 / 冷却 / 全速). Clicking the volume block, stat tiles or drive chips opens the entity's more-info dialog.
+
+**Card size:** `width: 100%` and self-sizing to its content (roughly 630px tall at 380px wide), like `prism-nas`.
+
+**Usage:**
+
+```yaml
+# Stub config uses the xjtd synology_dsm entities of this HA instance and 4 bays;
+# replace every entity with your own DS918+ sensors when you have one.
+type: custom:prism-ds918
+name: 群晖 DS918+
+model: DS918+                                              # status-line prefix + chassis label
+volume_used_sensor: sensor.xjtd_volume_1_volume_used       # volume usage (%)
+volume_used_space_sensor: sensor.xjtd_volume_1_used_space  # used space (TB)
+volume_total_size_sensor: sensor.xjtd_volume_1_total_size  # total space (TB)
+volume_status_sensor: sensor.xjtd_volume_1_status          # normal / degraded / crashed …
+cpu_sensor: sensor.xjtd_cpu_utilization_total              # CPU (%) → first stat tile
+memory_sensor: sensor.xjtd_memory_usage_real               # memory (%) → second stat tile
+temperature_sensor: sensor.xjtd_temperature                # system temperature (°C) → third tile
+uptime_sensor: sensor.xjtd_last_boot                       # last boot timestamp → “已运行 …” chip
+download_sensor: sensor.xjtd_download_throughput           # kB/s → down arrow in the network tile
+upload_sensor: sensor.xjtd_upload_throughput               # kB/s → “↑ …” in the network tile label
+fan_mode_entity: select.cun_chu_xjtd_fan_speed_mode        # options quiet / cool / full_speed → 静音 / 冷却 / 全速
+drive_prefix: sensor.xjtd_drive_                           # <prefix><n>_status / <prefix><n>_temperature
+drive_alert_prefix: binary_sensor.xjtd_drive_              # <prefix><n>_exceeded_max_bad_sectors / _below_min_remaining_life
+drive_count: 4                                             # 0–4 (DS918+ has four bays)
+```
+
+**Options:** identical to `prism-nas` (`name`, `model`, `volume_*`, `cpu_sensor`, `memory_sensor`, `temperature_sensor`, `uptime_sensor`, `download_sensor`, `upload_sensor`, `fan_mode_entity`, `drive_prefix`, `drive_alert_prefix`, `drive_count`), except:
+
+| Option | Description |
+| --- | --- |
+| `model` | Defaults to `DS918+`; printed in the right control column and used as the status-line prefix |
+| `drive_count` | Defaults to `4`, clamped to 0–4 (the artwork has four trays / bay LEDs) |
+
+**Behavior:** identical to `prism-nas` — per-bay LED and drive chip colours (green normal, amber `initializing` / `not_initialized` or ≥ 45 °C, red failed / degraded / bad-sector or ≥ 55 °C alerts or ≥ 55 °C), `select.select_option` for the fan modes, STATUS / ALERT / LAN1 / LAN2 and power-ring animations while online, `设备离线` with dimmed controls when the primary sensors are unavailable, and domain-filtered visual editor pickers. Status text uses `DS918+` as its prefix: `DS918+ · 存储卷…` → `DS918+ · 磁盘 N… 异常 / 注意` → `DS918+ · 运行正常` → 未配置.
+
+---
+
 ### prism-creality
 
 A Creality 3D printer card with **CFS (Creality Filament System)** support, glassmorphism design, and full feature parity with prism-bambu. Supports K1, K1C, K1 Max, K1 SE, K2, K2 Plus, Ender 3 V3 series.
