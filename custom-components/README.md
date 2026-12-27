@@ -1129,6 +1129,55 @@ Outlet labels are read from the entities' `friendly_name` automatically (临时�
 
 ---
 
+### prism-ztc1
+
+A card for the **Phicomm TC1 (ZTC1) six-outlet smart power strip** (the white long strip used in the home HA instance, device `ztc1`, serial `d0bae464105e`). It follows the same warm-brown design language as **prism-dc1**: a white strip illustration with a **PHICOMM** wordmark, Wi-Fi indicator, POWER LED and three USB ports (the first one is USB 3.0 with a blue tongue) on the left, followed by six five-hole sockets in a row, each with its own pill switch + LED bar. Sockets glow in their own accent colour when powered; the wordmark / Wi-Fi icon / power LED light up amber while the strip is online.
+
+The header shows the card name, a status line (`全部开启`, `3 / 6 路开启`, `全部关闭`, `设备离线`) and a rounded count pill (`3/6`). Below the artwork are three stat tiles — **瞬时功率** (W), **累计用电** (kWh) and **运行时间** (text, e.g. `98天10小时`) — followed by six outlet tiles (LED dot + name + 开启 / 关闭 / 离线 state), laid out 6-up on wide cards and folding to 3 / 2 columns on narrow cards via container queries. The card sizes itself to its content.
+
+**Usage:**
+
+```yaml
+# ZTC1 (home HA instance, entities as they exist) — also the stub config
+type: custom:prism-ztc1
+name: ZTC1 排插                                         # optional; default 斐讯 ZTC1 排插
+outlet_1_entity: switch.ztc1_1_d0bae464105e             # AppleTV
+outlet_2_entity: switch.ztc1_2_d0bae464105e             # XBOX
+outlet_3_entity: switch.ztc1_3_d0bae464105e             # 当贝
+outlet_4_entity: switch.ztc1_4_d0bae464105e             # Podmini
+outlet_5_entity: switch.ztc1_5_d0bae464105e             # 空闲5
+outlet_6_entity: switch.ztc1_6_d0bae464105e             # 空闲6
+power_entity: sensor.ztc1_power_d0bae464105e            # W
+energy_entity: sensor.ztc1_spent                        # kWh
+runtime_entity: sensor.ztc1_time_d0bae464105e           # text, e.g. 98天10小时
+# master_entity: switch.ztc1_master                     # optional; ZTC1 normally exposes none
+```
+
+Outlet labels are read from the entities' `friendly_name` automatically (AppleTV / XBOX / 当贝 / Podmini / 空闲5 / 空闲6); override any of them with `outlet_N_name`.
+
+**Entity options:**
+
+| Option | Domain | Description |
+| --- | --- | --- |
+| `name` | text | Card title (default `斐讯 ZTC1 排插`; when a `master_entity` is configured and the name is empty the card strips `总开关` from its friendly name) |
+| `master_entity` | `switch` / `input_boolean` | Optional master switch. ZTC1 exposes none, so the header master button and the artwork power-LED tap target stay hidden; when configured, the master button appears and while it is off all outlets show `断电` and are disabled |
+| `outlet_1_entity` … `outlet_6_entity` | `switch` / `input_boolean` | The six AC outlet switches |
+| `outlet_N_name` | text | Optional label override for outlet N (default: entity friendly name, else `插座 N`) |
+| `outlet_N_color` | text | Optional accent hex colour for outlet N (defaults `#fb923c`, `#34d399`, `#60a5fa`, `#f472b6`, `#a78bfa`, `#2dd4bf`) |
+| `power_entity` | `sensor` | Instantaneous power in W → 瞬时功率 tile (1 decimal, rounded when ≥ 100 W) |
+| `energy_entity` | `sensor` | Total energy in kWh → 累计用电 tile (2 decimals below 100, 1 decimal from 100, integer from 1000) |
+| `runtime_entity` | `sensor` | Running-time sensor, displayed as its raw text state → 运行时间 tile |
+
+**Behavior:**
+- **Interactions**: tap an outlet tile or the matching socket in the artwork to call `switch.turn_on` / `switch.turn_off` for that outlet (optimistic state for ~1.6 s, then it re-syncs with the real state); **long-press** (600 ms) an outlet tile / socket to open that switch's more-info dialog; tap the 瞬时功率 / 累计用电 / 运行时间 tiles for their sensor's more-info dialog. Keyboard activation works on the tiles and buttons.
+- **Outlet states**: `开启` (lit tile + glowing socket), `关闭`, `断电` (only with `master_entity` off), `离线` (entity `unavailable` / `unknown`), `未配置` / `未找到` (no entity configured / entity missing from HA).
+- **Status line**: 未配置实体 → 设备离线 (every configured entity is unavailable) → 全部开启 (all configured outlets on) → X / Y 路开启 → 全部关闭 (all off). With `master_entity` the wording matches prism-dc1 (`总开关开 · X/Y 插座开启`, `总开关关 · 全部断电`, `总开关不可用`).
+- **Count pill**: shows the number of lit outlets over the number of configured outlets (e.g. `3/6`; falls back to `/6` when none are configured).
+- **Artwork feedback**: `.is-powered` lights the PHICOMM wordmark, Wi-Fi icon and power LED; each `.socket-group.on` lights its pill LED in the outlet colour and enables the socket glow. Offline cards grey the stage, stats and outlets.
+- **Visual editor**: every entity picker is filtered to the right domain; the six outlets and the three metering sensors are grouped in collapsible sections.
+
+---
+
 ### prism-relay3
 
 A card for a **3-channel in-wall relay module** (3路开关模块, qlwz ESP8266 firmware — in this HA instance the MQTT device `relay_f8c674` at `192.168.50.45`, exposed as `light.relay_f8c674_l1` / `_l2` / `_l3`). It reuses the **prism-dc1 design language**: a dark warm card with a white hardware illustration in the centre and three colour-coded channel tiles underneath.

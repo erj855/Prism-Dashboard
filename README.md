@@ -227,6 +227,7 @@ Prism 仪表盘包含 **30+ 张自定义卡片**（含深色与浅色主题变�
 - **prism-energy** – 带动画效果的能量流动可视化
 - **prism-energy-horizontal** – 横向能量流布局
 - **prism-dc1** – 斐讯 DC1 智能排插卡片（zDC1）：白色排插插画，插座与总开关可点按，各插座独立开关与实时状态，功率 / 电流 / 电压瓦片，以及可选的电量 / 电费底栏
+- **prism-ztc1** – 斐讯 TC1（ZTC1）六位智能排插卡片：白色长条排插插画，6 路插座独立开关 + 指示灯（插孔可直接点按）、3 个 USB 口、PHICOMM 字标与 Wi‑Fi 指示、开启路数徽标，以及瞬时功率 / 累计用电 / 运行时间瓦片
 - **prism-relay3** – 3 路开关模块卡片（3路开关模块 / `relay_f8c674`，zDC1 风格）：白色模块插画，三个可点按的开关 + LED + 接线端子仓按通道配色，通道瓦片显示实时状态并带开启路数徽标
 
 ### NAS 与存储
@@ -246,7 +247,7 @@ Prism 仪表盘包含 **30+ 张自定义卡片**（含深色与浅色主题变�
 
 ### 近期新增卡片详情
 
-> 以下四张为本仓库近期新增的中文定制卡片，可直接复制 YAML 使用；完整选项与行为说明见 [Custom Components README](custom-components/README.md)。
+> 以下五张为本仓库近期新增的中文定制卡片，可直接复制 YAML 使用；完整选项与行为说明见 [Custom Components README](custom-components/README.md)。
 
 #### 1. prism-dc1 — 斐讯 zDC1 智能排插
 
@@ -330,6 +331,28 @@ fan_mode_entity: select.cun_chu_xjtd_fan_speed_mode
 drive_prefix: sensor.xjtd_drive_
 drive_alert_prefix: binary_sensor.xjtd_drive_
 drive_count: 4
+```
+
+#### 5. prism-ztc1 — 斐讯 ZTC1 六位智能排插
+
+- 白色长条排插插画：PHICOMM 字标、Wi‑Fi 指示、POWER 指示灯、3 个 USB 口（其中 1 个 USB 3.0 蓝舌）以及 6 个新国标五孔插座，每个插座上方有药丸开关 + 指示灯，均可直接点按
+- 点按插画中的插座或插座瓦片切换对应开关（1.6 s 乐观状态）；长按 600 ms 打开该实体的 more-info；点按功率 / 累计用电 / 运行时间瓦片查看详情
+- 顶部状态行（`全部开启`、`x / 6 路开启`、`全部关闭`、`设备离线`）与右上角开启路数徽标（如 `3/6`）
+- 6 路插座瓦片默认六色（`#fb923c` / `#34d399` / `#60a5fa` / `#f472b6` / `#a78bfa` / `#2dd4bf`），宽卡片 6 列、窄卡片自动折成 3 列 / 2 列
+- 瞬时功率（W）、累计用电（kWh）、运行时间（`98天10小时` 文本）瓦片；总开关可选（ZTC1 通常无总控实体）
+
+```yaml
+type: custom:prism-ztc1
+name: ZTC1 排插                                 # 可选，默认「斐讯 ZTC1 排插」
+outlet_1_entity: switch.ztc1_1_d0bae464105e    # AppleTV
+outlet_2_entity: switch.ztc1_2_d0bae464105e    # XBOX
+outlet_3_entity: switch.ztc1_3_d0bae464105e    # 当贝
+outlet_4_entity: switch.ztc1_4_d0bae464105e    # Podmini
+outlet_5_entity: switch.ztc1_5_d0bae464105e    # 空闲5
+outlet_6_entity: switch.ztc1_6_d0bae464105e    # 空闲6
+power_entity: sensor.ztc1_power_d0bae464105e   # 瞬时功率（W）
+energy_entity: sensor.ztc1_spent               # 累计用电（kWh）
+runtime_entity: sensor.ztc1_time_d0bae464105e  # 运行时间
 ```
 
 > 📚 所有卡片的**完整文档**见 [Custom Components README](custom-components/README.md)
