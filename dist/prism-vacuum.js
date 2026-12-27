@@ -10,7 +10,7 @@ class PrismVacuumCard extends HTMLElement {
     static getStubConfig() {
       return { 
         entity: "vacuum.example", 
-        name: "Vacuum"
+        name: "扫地机"
       }
     }
 
@@ -37,49 +37,49 @@ class PrismVacuumCard extends HTMLElement {
           {
             name: "",
             type: "expandable",
-            title: "Water Control",
+            title: "水量控制",
             schema: [
               {
                 name: "water_entity",
                 selector: { entity: { domain: ["select", "number"] } },
-                description: "Entity for water level/mop mode (e.g. select.vacuum_water_box_mode or number.vacuum_water_level)"
+                description: "水量/拖地模式实体（如 select.vacuum_water_box_mode 或 number.vacuum_water_level）"
               },
               {
                 name: "water_levels",
                 selector: { text: {} },
-                description: "Water levels comma-separated (e.g. 'Off,Low,Medium,High' or '1,2,3'). Empty = auto-detect from entity"
+                description: "水量档位，逗号分隔（如 'Off,Low,Medium,High' 或 '1,2,3'）；留空则从实体自动识别"
               }
             ]
           },
           {
             name: "",
             type: "expandable",
-            title: "Scene Mode",
+            title: "场景模式",
             schema: [
               {
                 name: "use_scenes",
                 selector: { boolean: {} },
-                description: "Enables scene selection. The play button will start the selected scene instead of the normal start command."
+                description: "启用场景选择：播放按钮将启动所选场景，而非普通启动命令。"
               },
               {
                 name: "scene_1",
                 selector: { entity: { domain: "scene" } },
-                description: "First scene (e.g. 'Clean all rooms')"
+                description: "场景 1（如“全屋清扫”）"
               },
               {
                 name: "scene_1_name",
                 selector: { text: {} },
-                description: "Display name for scene 1 (optional, e.g. 'All')"
+                description: "场景 1 显示名称（可选，如“全部”）"
               },
               {
                 name: "scene_2",
                 selector: { entity: { domain: "scene" } },
-                description: "Second scene (e.g. 'Clean kitchen only')"
+                description: "场景 2（如“仅清扫厨房”）"
               },
               {
                 name: "scene_2_name",
                 selector: { text: {} },
-                description: "Display name for scene 2 (optional, e.g. 'Kitchen')"
+                description: "场景 2 显示名称（可选，如“厨房”）"
               }
             ]
           }
@@ -89,7 +89,7 @@ class PrismVacuumCard extends HTMLElement {
   
     setConfig(config) {
       if (!config.entity) {
-        throw new Error('Please define an entity');
+        throw new Error('请配置实体');
       }
       this.config = {
         show_status: true,
@@ -328,27 +328,27 @@ class PrismVacuumCard extends HTMLElement {
     getSpeedLabel(speed) {
       const labels = {
         // Roborock / Xiaomi
-        'silent': 'Silent',
-        'quiet': 'Silent',
-        'balanced': 'Std',
-        'standard': 'Std',
-        'medium': 'Med',
-        'turbo': 'Turbo',
-        'max': 'Max',
-        'max+': 'Max+',
-        'off': 'Off',
+        'silent': '静音',
+        'quiet': '静音',
+        'balanced': '标准',
+        'standard': '标准',
+        'medium': '中',
+        'turbo': '强劲',
+        'max': '最大',
+        'max+': '最大+',
+        'off': '关闭',
         // Dreame
-        'strong': 'Strong',
+        'strong': '强力',
         // Valetudo
-        'min': 'Min',
-        'low': 'Low',
-        'high': 'High',
+        'min': '最小',
+        'low': '低',
+        'high': '高',
         // Generic
-        'auto': 'Auto',
-        'gentle': 'Gentle',
-        'normal': 'Normal',
-        'power': 'Power',
-        'mop': 'Mop'
+        'auto': '自动',
+        'gentle': '轻柔',
+        'normal': '标准',
+        'power': '强力',
+        'mop': '拖地'
       };
       
       const lowerSpeed = speed.toLowerCase();
@@ -358,19 +358,19 @@ class PrismVacuumCard extends HTMLElement {
     // Get display label for water level
     getWaterLabel(level) {
       const labels = {
-        'off': 'Aus',
-        'low': 'Wenig',
-        'medium': 'Mittel',
-        'med': 'Mittel',
-        'high': 'Viel',
-        'max': 'Max',
-        'mild': 'Mild',
-        'moderate': 'Mod',
-        'intense': 'Stark',
-        '1': 'Wenig',
-        '2': 'Mittel',
-        '3': 'Viel',
-        '4': 'Max'
+        'off': '关闭',
+        'low': '少',
+        'medium': '中',
+        'med': '中',
+        'high': '多',
+        'max': '最大',
+        'mild': '轻柔',
+        'moderate': '中',
+        'intense': '强力',
+        '1': '少',
+        '2': '中',
+        '3': '多',
+        '4': '最大'
       };
       
       const lowerLevel = level.toLowerCase();
@@ -407,19 +407,19 @@ class PrismVacuumCard extends HTMLElement {
       
       const translations = {
         // Status texts
-        'cleaning': isGerman ? 'Reinigt' : 'Cleaning',
-        'docked': isGerman ? 'Angedockt' : 'Docked',
-        'idle': isGerman ? 'Bereit' : 'Idle',
-        'paused': isGerman ? 'Pausiert' : 'Paused',
-        'returning': isGerman ? 'Fährt zurück' : 'Returning',
-        'error': isGerman ? 'Fehler' : 'Error',
-        'off': isGerman ? 'Aus' : 'Off',
-        'unavailable': isGerman ? 'Nicht verfügbar' : 'Unavailable',
+        'cleaning': '清扫中',
+        'docked': '已回充',
+        'idle': '空闲',
+        'paused': '已暂停',
+        'returning': '回充中',
+        'error': '故障',
+        'off': '关闭',
+        'unavailable': '不可用',
         // UI labels
-        'vacuum': isGerman ? 'Staubsauger' : 'Vacuum',
-        'fan_speed': isGerman ? 'Saugstärke' : 'Fan Speed',
-        'water_level': isGerman ? 'Wasserstand' : 'Water Level',
-        'home': isGerman ? 'Basis' : 'Home'
+        'vacuum': '扫地机',
+        'fan_speed': '吸力',
+        'water_level': '水量',
+        'home': '基站'
       };
       
       return translations[key] || key;
@@ -471,7 +471,7 @@ class PrismVacuumCard extends HTMLElement {
       const attr = this._entity ? this._entity.attributes : {};
       const state = this._entity ? this._entity.state : 'idle';
       const battery = attr.battery_level !== undefined ? attr.battery_level : 85; // Default for preview
-      const name = this.config.name || (this._entity ? attr.friendly_name : null) || 'Vacuum';
+      const name = this.config.name || (this._entity ? attr.friendly_name : null) || '扫地机';
       const fanSpeed = attr.fan_speed || 'Standard';
       const isCharging = attr.status === 'charging' || state === 'docked';
       
@@ -1289,7 +1289,7 @@ class PrismVacuumCard extends HTMLElement {
           <div class="vacuum-inlet">
               ${showMap ? `
               <div class="map-container">
-                  <img class="map-image" src="${mapUrl}" alt="Vacuum Map" />
+                  <img class="map-image" src="${mapUrl}" alt="扫地机地图" />
                   <div class="map-overlay"></div>
               </div>
               ` : `
@@ -1328,13 +1328,13 @@ class PrismVacuumCard extends HTMLElement {
                      ${this.config.scene_1 ? `
                      <div class="scene-btn ${this._activeScene === 1 ? 'active' : 'inactive'}" data-scene="1">
                          <ha-icon icon="mdi:play-circle-outline" style="width: 12px; height: 12px; margin-right: 4px;"></ha-icon>
-                         ${this.config.scene_1_name || 'Szene 1'}
+                         ${this.config.scene_1_name || '场景 1'}
                      </div>
                      ` : ''}
                      ${this.config.scene_2 ? `
                      <div class="scene-btn ${this._activeScene === 2 ? 'active' : 'inactive'}" data-scene="2">
                          <ha-icon icon="mdi:play-circle-outline" style="width: 12px; height: 12px; margin-right: 4px;"></ha-icon>
-                         ${this.config.scene_2_name || 'Szene 2'}
+                         ${this.config.scene_2_name || '场景 2'}
                      </div>
                      ` : ''}
                  </div>
@@ -1383,7 +1383,7 @@ class PrismVacuumCard extends HTMLElement {
   window.customCards = window.customCards || [];
   window.customCards.push({
     type: "prism-vacuum",
-    name: "Prism Vacuum",
+    name: "Prism 扫地机",
     preview: true,
-    description: "A robot vacuum card with inlet styling, animation, water control and scene support"
+    description: "扫地机卡片：进出水口风格、动画、水量控制与场景支持"
   });

@@ -21,7 +21,7 @@ class PrismSpacerCard extends HTMLElement {
       schema: [
         {
           name: "height",
-          label: "Height (px)",
+          label: "高度（px）",
           selector: { number: { min: 0, max: 500, step: 5, unit_of_measurement: "px", mode: "slider" } }
         }
       ]
@@ -68,7 +68,7 @@ customElements.define('prism-spacer', PrismSpacerCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-spacer",
-  name: "Prism Spacer",
+  name: "Prism 占位间隔",
   preview: true,
-  description: "An invisible spacer card with configurable height - perfect for creating space below navigation"
+  description: "可设置高度的透明间隔卡片－适合在导航栏下方留出空白"
 });

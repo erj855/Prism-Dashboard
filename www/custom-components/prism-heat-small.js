@@ -5,7 +5,7 @@ class PrismHeatSmallCard extends HTMLElement {
   }
 
   static getStubConfig() {
-    return { entity: "climate.example", name: "Thermostat", icon: "mdi:fire" }
+    return { entity: "climate.example", name: "温控", icon: "mdi:fire" }
   }
 
   static getConfigForm() {
@@ -38,7 +38,7 @@ class PrismHeatSmallCard extends HTMLElement {
 
   setConfig(config) {
     if (!config.entity) {
-      throw new Error('Please define an entity');
+      throw new Error('请配置实体');
     }
     this.config = { ...config };
     // Set default icon
@@ -88,13 +88,13 @@ class PrismHeatSmallCard extends HTMLElement {
     const isGerman = lang.startsWith('de');
     
     const translations = {
-      'off': isGerman ? 'Aus' : 'Off',
-      'auto': isGerman ? 'Auto' : 'Auto',
-      'heating': isGerman ? 'Heizen' : 'Heating',
-      'cooling': isGerman ? 'Kühlen' : 'Cooling',
-      'dry': isGerman ? 'Entfeuchten' : 'Dry',
-      'fan': isGerman ? 'Lüfter' : 'Fan',
-      'thermostat': isGerman ? 'Heizung' : 'Thermostat'
+      'off': '关闭',
+      'auto': '自动',
+      'heating': '制热',
+      'cooling': '制冷',
+      'dry': '除湿',
+      'fan': '送风',
+      'thermostat': '温控'
     };
     
     return translations[key] || key;
@@ -205,7 +205,8 @@ class PrismHeatSmallCard extends HTMLElement {
   }
 
   formatTemp(temp) {
-      return temp.toFixed(1).replace('.', ',');
+      const lang = this._hass?.language || this._hass?.locale?.language || 'en';
+      return lang.startsWith('de') ? temp.toFixed(1).replace('.', ',') : temp.toFixed(1).replace(',', '.');
   }
 
   render() {
@@ -539,7 +540,7 @@ customElements.define('prism-heat-small', PrismHeatSmallCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-heat-small",
-  name: "Prism Heat Small",
+  name: "Prism 小型温控",
   preview: true,
-  description: "A compact heating card with inlet controls"
+  description: "紧凑型供暖控制卡片"
 });

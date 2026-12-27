@@ -7,7 +7,7 @@ class PrismVacuumCard extends HTMLElement {
     static getStubConfig() {
       return { 
         entity: "vacuum.example", 
-        name: "Vacuum"
+        name: "扫地机"
       }
     }
 
@@ -29,7 +29,7 @@ class PrismVacuumCard extends HTMLElement {
   
     setConfig(config) {
       if (!config.entity) {
-        throw new Error('Please define an entity');
+        throw new Error('请配置实体');
       }
       this.config = config;
     }
@@ -402,12 +402,12 @@ class PrismVacuumCard extends HTMLElement {
              <div class="controls-header">
                  <div class="controls-label">
                      <ha-icon icon="mdi:fan" style="width: 14px; height: 14px; color: rgba(255,255,255,0.4);"></ha-icon>
-                     <span>Saugleistung</span>
+                     <span>吸力</span>
                  </div>
                  
                  <div id="home-btn" class="home-btn ${isReturning || isDocked ? 'active' : 'inactive'}">
                      <ha-icon icon="mdi:home" style="width: 14px; height: 14px;"></ha-icon>
-                     <span class="home-text">Home</span>
+                     <span class="home-text">基站</span>
                  </div>
              </div>
              
@@ -418,7 +418,7 @@ class PrismVacuumCard extends HTMLElement {
                             <div class="speed-fill"></div>
                             <div class="speed-line"></div>
                         </div>
-                        <span class="speed-text">${s}</span>
+                        <span class="speed-text">${({ quiet: '静音', balanced: '标准', turbo: '强劲', max: '最大' }[s] || s)}</span>
                     </div>
                  `).join('')}
              </div>
@@ -435,7 +435,7 @@ class PrismVacuumCard extends HTMLElement {
   window.customCards = window.customCards || [];
   window.customCards.push({
     type: "prism-vacuum",
-    name: "Prism Vacuum",
+    name: "Prism 扫地机",
     preview: true,
-    description: "A robot vacuum card with inlet styling and animation"
+    description: "扫地机卡片：进出水口风格与动画"
   });

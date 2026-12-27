@@ -14,7 +14,7 @@ class PrismHeatCard extends HTMLElement {
   }
 
   static getStubConfig() {
-    return { entity: "climate.example", name: "Living Room", icon: "mdi:heating-coil", color: "#fb923c" }
+    return { entity: "climate.example", name: "客厅", icon: "mdi:heating-coil", color: "#fb923c" }
   }
 
   // Use getConfigForm for automatic form generation - more reliable than custom editor
@@ -60,7 +60,7 @@ class PrismHeatCard extends HTMLElement {
 
   setConfig(config) {
     if (!config.entity) {
-      throw new Error('Please define an entity');
+      throw new Error('请配置实体');
     }
     // Create a copy to avoid modifying read-only config object
     this.config = { ...config };
@@ -313,21 +313,21 @@ class PrismHeatCard extends HTMLElement {
     const isGerman = lang.startsWith('de');
     
     const translations = {
-      'off': isGerman ? 'Aus' : 'Off',
-      'heat': isGerman ? 'Heizen' : 'Heat',
-      'cool': isGerman ? 'Kühlen' : 'Cool',
-      'heat_cool': isGerman ? 'Auto' : 'Auto',
-      'auto': isGerman ? 'Auto' : 'Auto',
-      'dry': isGerman ? 'Entfeuchten' : 'Dry',
-      'fan_only': isGerman ? 'Lüfter' : 'Fan',
-      'heating': isGerman ? 'Heizung' : 'Thermostat',
+      'off': '关闭',
+      'heat': '制热',
+      'cool': '制冷',
+      'heat_cool': '自动',
+      'auto': '自动',
+      'dry': '除湿',
+      'fan_only': '送风',
+      'heating': '温控',
       // Fan mode translations
-      'fan_auto': isGerman ? 'Auto' : 'Auto',
-      'fan_low': isGerman ? 'Niedrig' : 'Low',
-      'fan_medium': isGerman ? 'Mittel' : 'Medium',
-      'fan_high': isGerman ? 'Hoch' : 'High',
-      'fan_quiet': isGerman ? 'Leise' : 'Quiet',
-      'fan_turbo': isGerman ? 'Turbo' : 'Turbo'
+      'fan_auto': '自动',
+      'fan_low': '低',
+      'fan_medium': '中',
+      'fan_high': '高',
+      'fan_quiet': '静音',
+      'fan_turbo': '强劲'
     };
     
     return translations[key] || key;
@@ -501,7 +501,7 @@ class PrismHeatCard extends HTMLElement {
                   <div class="indicator"></div>
                   <div class="temp-display" id="temp-text" style="transform: rotate(${-rotation}deg)">
                       <div class="temp-val">${this._targetTemp.toFixed(1)}°</div>
-                      <div class="temp-label">TARGET</div>
+                      <div class="temp-label">目标</div>
                       <div class="sensor-row">
                           <span>${this._currentTemp.toFixed(1)}°C</span>
                           ${this._humidity !== null ? `<span>${this._humidity.toFixed(0)}%</span>` : ''}
@@ -808,7 +808,7 @@ class PrismHeatCard extends HTMLElement {
                 <div class="indicator"></div>
                 <div class="temp-display" id="temp-text" style="transform: rotate(${-rotation}deg)">
                     <div class="temp-val">${this._targetTemp.toFixed(1)}°</div>
-                    <div class="temp-label">TARGET</div>
+                    <div class="temp-label">目标</div>
                 </div>
             </div>
         </div>
@@ -913,12 +913,12 @@ class PrismHeatCardEditor extends HTMLElement {
       picker.value = this._config?.entity || '';
     }
 
-    const nameField = this.querySelector('ha-textfield[label="Name (Optional)"]');
+    const nameField = this.querySelector('ha-textfield[label="名称（可选）"]');
     if (nameField && nameField.value !== (this._config?.name || '')) {
       nameField.value = this._config?.name || '';
     }
 
-    const colorField = this.querySelector('ha-textfield[label="Ring Color (Hex, e.g. #fb923c)"]');
+    const colorField = this.querySelector('ha-textfield[label="圆环颜色（十六进制，如 #fb923c）"]');
     const colorPicker = this.querySelector('input[type="color"]');
     if (colorField && colorPicker) {
       const currentColor = this._config?.color || '#fb923c';
@@ -943,17 +943,17 @@ class PrismHeatCardEditor extends HTMLElement {
     this.innerHTML = `
       <div style="display: flex; flex-direction: column; gap: 16px; padding: 16px;">
         <ha-entity-picker
-          label="Entity (Climate)"
+          label="实体（温控/空调）"
           allow-custom-entity
           style="display: block; width: 100%;"
         ></ha-entity-picker>
         <ha-textfield
-          label="Name (Optional)"
+          label="名称（可选）"
           style="display: block; width: 100%;"
         ></ha-textfield>
         <div style="display: flex; align-items: center; gap: 12px;">
           <ha-textfield
-            label="Ring Color (Hex, e.g. #fb923c)"
+            label="圆环颜色（十六进制，如 #fb923c）"
             style="flex: 1; display: block;"
           ></ha-textfield>
           <input
@@ -1011,7 +1011,7 @@ class PrismHeatCardEditor extends HTMLElement {
         console.error('[PrismHeatCardEditor] Entity picker not found in DOM!');
       }
 
-      const nameField = this.querySelector('ha-textfield[label="Name (Optional)"]');
+      const nameField = this.querySelector('ha-textfield[label="名称（可选）"]');
       if (nameField) {
         console.log('[PrismHeatCardEditor] Setting up name field');
         nameField.value = this._config?.name || '';
@@ -1030,7 +1030,7 @@ class PrismHeatCardEditor extends HTMLElement {
         console.error('[PrismHeatCardEditor] Name field not found!');
       }
 
-      const colorField = this.querySelector('ha-textfield[label="Ring Color (Hex, e.g. #fb923c)"]');
+      const colorField = this.querySelector('ha-textfield[label="圆环颜色（十六进制，如 #fb923c）"]');
       const colorPicker = this.querySelector('input[type="color"]');
       if (colorField && colorPicker) {
         console.log('[PrismHeatCardEditor] Setting up color fields');
@@ -1082,7 +1082,7 @@ customElements.define('prism-heat', PrismHeatCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-heat",
-  name: "Prism Heat",
+  name: "Prism 温控旋钮",
   preview: true,
-  description: "A custom thermostat knob card"
+  description: "自定义温控旋钮卡片"
 });

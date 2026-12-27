@@ -21,7 +21,7 @@ class PrismVacuumSwitchbotCard extends HTMLElement {
             name: "device_id",
             required: true,
             selector: { text: {} },
-            description: "SwitchBot Device MAC Address (e.g. b0e9fe012c6d)"
+            description: "SwitchBot 设备 MAC 地址（如 b0e9fe012c6d）"
           },
           {
             name: "name",
@@ -38,32 +38,32 @@ class PrismVacuumSwitchbotCard extends HTMLElement {
           {
             name: "",
             type: "expandable",
-            title: "Scene Mode",
+            title: "场景模式",
             schema: [
               {
                 name: "use_scenes",
                 selector: { boolean: {} },
-                description: "Enables scene selection. The play button will start the selected scene instead of the normal start command."
+                description: "启用场景选择：播放按钮将启动所选场景，而非普通启动命令。"
               },
               {
                 name: "scene_1",
                 selector: { entity: { domain: "scene" } },
-                description: "First scene (e.g. 'Clean all rooms')"
+                description: "场景 1（如“全屋清扫”）"
               },
               {
                 name: "scene_1_name",
                 selector: { text: {} },
-                description: "Display name for scene 1 (optional, e.g. 'All')"
+                description: "场景 1 显示名称（可选，如“全部”）"
               },
               {
                 name: "scene_2",
                 selector: { entity: { domain: "scene" } },
-                description: "Second scene (e.g. 'Clean kitchen only')"
+                description: "场景 2（如“仅清扫厨房”）"
               },
               {
                 name: "scene_2_name",
                 selector: { text: {} },
-                description: "Display name for scene 2 (optional, e.g. 'Kitchen')"
+                description: "场景 2 显示名称（可选，如“厨房”）"
               }
             ]
           }
@@ -73,7 +73,7 @@ class PrismVacuumSwitchbotCard extends HTMLElement {
   
     setConfig(config) {
       if (!config.device_id) {
-        throw new Error('Please define a device_id (SwitchBot MAC Address)');
+        throw new Error('请配置 device_id（SwitchBot 设备 MAC 地址）');
       }
       this.config = {
         show_status: true,
@@ -310,31 +310,31 @@ class PrismVacuumSwitchbotCard extends HTMLElement {
       
       const translations = {
         // SwitchBot taskType statuses
-        'standBy': isGerman ? 'Bereit' : 'Standby',
-        'explore': isGerman ? 'Erkundet' : 'Exploring',
-        'cleanAll': isGerman ? 'Reinigt Alles' : 'Cleaning All',
-        'cleanArea': isGerman ? 'Reinigt Bereich' : 'Cleaning Area',
-        'cleanRoom': isGerman ? 'Reinigt Raum' : 'Cleaning Room',
-        'fillWater': isGerman ? 'Füllt Wasser' : 'Filling Water',
-        'deepWashing': isGerman ? 'Tiefenreinigung' : 'Deep Washing',
-        'backToCharge': isGerman ? 'Fährt zur Station' : 'Returning',
-        'markingWaterBase': isGerman ? 'Markiert Station' : 'Marking Base',
-        'drying': isGerman ? 'Trocknet' : 'Drying',
-        'collectDust': isGerman ? 'Staubsammlung' : 'Collecting Dust',
-        'remoteControl': isGerman ? 'Fernsteuerung' : 'Remote Control',
-        'cleanWithExplorer': isGerman ? 'Reinigt & Erkundet' : 'Clean & Explore',
-        'fillWaterForHumi': isGerman ? 'Füllt Befeuchter' : 'Fill Humidifier',
-        'markingHumi': isGerman ? 'Markiert Befeuchter' : 'Marking Humidifier',
+        'standBy': '待机',
+        'explore': '探索中',
+        'cleanAll': '全局清扫中',
+        'cleanArea': '区域清扫中',
+        'cleanRoom': '房间清扫中',
+        'fillWater': '补水中',
+        'deepWashing': '深度洗拖中',
+        'backToCharge': '回充中',
+        'markingWaterBase': '标记基站中',
+        'drying': '烘干中',
+        'collectDust': '集尘中',
+        'remoteControl': '遥控中',
+        'cleanWithExplorer': '清扫并探索',
+        'fillWaterForHumi': '加湿器补水',
+        'markingHumi': '标记加湿器',
         // workingStatus
-        'Charging': isGerman ? 'Lädt' : 'Charging',
-        'ChargeDone': isGerman ? 'Geladen' : 'Charged',
-        'Dormant': isGerman ? 'Ruhemodus' : 'Dormant',
-        'InTrouble': isGerman ? 'Fehler' : 'Error',
-        'Paused': isGerman ? 'Pausiert' : 'Paused',
+        'Charging': '充电中',
+        'ChargeDone': '已充满',
+        'Dormant': '休眠',
+        'InTrouble': '故障',
+        'Paused': '已暂停',
         // Fallback
-        'unknown': isGerman ? 'Unbekannt' : 'Unknown',
+        'unknown': '未知',
         // UI labels
-        'vacuum': isGerman ? 'Staubsauger' : 'Vacuum'
+        'vacuum': '扫地机'
       };
       
       return translations[key] || key;
@@ -390,7 +390,7 @@ class PrismVacuumSwitchbotCard extends HTMLElement {
       const isOnline = this._onlineStatusEntity?.state === 'on' || this._onlineStatusEntity?.state === 'Verbunden';
       const fanLevel = this.getFanLevel();
       
-      const name = this.config.name || 'SwitchBot Vacuum';
+      const name = this.config.name || 'SwitchBot 扫地机';
       
       // Determine states based on taskType (more accurate than workingStatus)
       // taskType cleaning states
@@ -434,17 +434,17 @@ class PrismVacuumSwitchbotCard extends HTMLElement {
 
       // Fan speed levels for S10 (1-4)
       const fanLevels = [
-        { level: 1, label: 'Leise' },
-        { level: 2, label: 'Normal' },
-        { level: 3, label: 'Stark' },
-        { level: 4, label: 'Max' }
+        { level: 1, label: '静音' },
+        { level: 2, label: '标准' },
+        { level: 3, label: '强力' },
+        { level: 4, label: '最大' }
       ];
       
       // Water levels for S10 (1-2)
       const waterLevel = this.getWaterLevel();
       const waterLevels = [
-        { level: 1, label: 'Wenig' },
-        { level: 2, label: 'Viel' }
+        { level: 1, label: '少' },
+        { level: 2, label: '多' }
       ];
 
       this.shadowRoot.innerHTML = `
@@ -1216,7 +1216,7 @@ class PrismVacuumSwitchbotCard extends HTMLElement {
           <div class="vacuum-inlet">
               ${showMap ? `
               <div class="map-container">
-                  <img class="map-image" src="${mapUrl}" alt="Vacuum Map" />
+                  <img class="map-image" src="${mapUrl}" alt="扫地机地图" />
                   <div class="map-overlay"></div>
               </div>
               ` : `
@@ -1248,13 +1248,13 @@ class PrismVacuumSwitchbotCard extends HTMLElement {
                      ${this.config.scene_1 ? `
                      <div class="scene-btn ${this._activeScene === 1 ? 'active' : 'inactive'}" data-scene="1">
                          <ha-icon icon="mdi:play-circle-outline" style="width: 12px; height: 12px; margin-right: 4px;"></ha-icon>
-                         ${this.config.scene_1_name || 'Szene 1'}
+                         ${this.config.scene_1_name || '场景 1'}
                      </div>
                      ` : ''}
                      ${this.config.scene_2 ? `
                      <div class="scene-btn ${this._activeScene === 2 ? 'active' : 'inactive'}" data-scene="2">
                          <ha-icon icon="mdi:play-circle-outline" style="width: 12px; height: 12px; margin-right: 4px;"></ha-icon>
-                         ${this.config.scene_2_name || 'Szene 2'}
+                         ${this.config.scene_2_name || '场景 2'}
                      </div>
                      ` : ''}
                  </div>
@@ -1303,7 +1303,7 @@ class PrismVacuumSwitchbotCard extends HTMLElement {
   window.customCards = window.customCards || [];
   window.customCards.push({
     type: "prism-vacuum-switchbot",
-    name: "Prism Vacuum SwitchBot",
+    name: "Prism 扫地机（SwitchBot）",
     preview: true,
-    description: "A robot vacuum card for SwitchBot MQTT integration with inlet styling and animation"
+    description: "SwitchBot MQTT 扫地机卡片：进出水口风格与动画"
   });

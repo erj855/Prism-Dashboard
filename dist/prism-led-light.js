@@ -14,7 +14,7 @@ class PrismLedLightCard extends HTMLElement {
     static getStubConfig() {
       return { 
         entity: "light.example", 
-        name: "LED"
+        name: "灯光"
       }
     }
 
@@ -114,9 +114,9 @@ class PrismLedLightCard extends HTMLElement {
       const isGerman = lang.startsWith('de');
       
       const translations = {
-        'color': isGerman ? 'Farbe' : 'Color',
-        'white': isGerman ? 'Weiß' : 'White',
-        'off': isGerman ? 'Ausgeschaltet' : 'Off'
+        'color': '色彩',
+        'white': '白光',
+        'off': '关闭'
       };
       
       return translations[key] || key;
@@ -351,7 +351,7 @@ class PrismLedLightCard extends HTMLElement {
         const color = this.getDisplayColor();
         
         if(center) center.style.backgroundColor = color;
-        if(text) text.textContent = this.mode === 'color' ? this.localColor : (this.localTemp > 50 ? 'COOL' : 'WARM');
+        if(text) text.textContent = this.mode === 'color' ? this.localColor : (this.localTemp > 50 ? '偏冷' : '偏暖');
         if(text && this.mode === 'white') text.style.color = color;
         else if(text) text.style.color = '';
         
@@ -396,7 +396,7 @@ class PrismLedLightCard extends HTMLElement {
       // Render preview even if entity doesn't exist
       const state = this._entity ? this._entity.state : 'off';
       const isOn = state === 'on';
-      const name = this.config.name || (this._entity ? this._entity.attributes.friendly_name : null) || 'LED';
+      const name = this.config.name || (this._entity ? this._entity.attributes.friendly_name : null) || '灯光';
       const color = this.getDisplayColor();
       
       // Set defaults for preview
@@ -599,7 +599,7 @@ class PrismLedLightCard extends HTMLElement {
               <div class="wheel-center">
                   <div class="wheel-center-bg" id="wheel-center-color"></div>
                   <ha-icon icon="${this.mode === 'color' ? 'mdi:palette' : 'mdi:thermometer'}" class="wheel-icon" id="wheel-icon"></ha-icon>
-                  ${isOn ? `<span class="wheel-text" id="wheel-text">${this.mode === 'color' ? this.localColor : (this.localTemp > 50 ? 'COOL' : 'WARM')}</span>` : ''}
+                  ${isOn ? `<span class="wheel-text" id="wheel-text">${this.mode === 'color' ? this.localColor : (this.localTemp > 50 ? '偏冷' : '偏暖')}</span>` : ''}
               </div>
           </div>
           
@@ -626,7 +626,7 @@ class PrismLedLightCard extends HTMLElement {
   window.customCards = window.customCards || [];
   window.customCards.push({
     type: "prism-led-light",
-    name: "Prism LED Light",
+    name: "Prism 灯光（浅色）",
     preview: true,
-    description: "A glassmorphism light card with color wheel and inlet controls (light theme)"
+    description: "玻璃拟态灯光卡片：色轮与白平衡控制（浅色主题）"
   });

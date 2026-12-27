@@ -6,7 +6,7 @@ class PrismShutterVerticalLightCard extends HTMLElement {
     }
 
     static getStubConfig() {
-      return { entity: "cover.example_shutter", name: "Shutter" }
+      return { entity: "cover.example_shutter", name: "窗帘" }
     }
 
     static getConfigForm() {
@@ -27,7 +27,7 @@ class PrismShutterVerticalLightCard extends HTMLElement {
   
     setConfig(config) {
       if (!config.entity) {
-        throw new Error('Please define an entity');
+        throw new Error('请配置实体');
       }
       this.config = config;
       this.render();
@@ -351,7 +351,7 @@ customElements.define('prism-shutter-vertical-light', PrismShutterVerticalLightC
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-shutter-vertical-light",
-  name: "Prism Shutter Vertical Light",
+  name: "Prism 竖向窗帘（浅色）",
   preview: true,
-  description: "A narrow vertical shutter card with inlet styling"
+  description: "窄条形竖向窗帘卡片"
 });

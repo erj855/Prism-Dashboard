@@ -1,5 +1,5 @@
 /**
- * Prism Navigation Card
+ * Prism 导航栏 Card
  * A centered navigation bar for dashboard views with glassmorphism styling
  * Uses external DOM injection to avoid grid layout issues
  */
@@ -17,10 +17,10 @@ class PrismNavigationCard extends HTMLElement {
 
   static getStubConfig() {
     return {
-      tab_1_name: "Home",
+      tab_1_name: "首页",
       tab_1_path: "home",
       tab_1_icon: "mdi:home",
-      tab_2_name: "Rooms",
+      tab_2_name: "房间",
       tab_2_path: "rooms",
       tab_2_icon: "",
       active_color: "#2196f3",
@@ -38,130 +38,130 @@ class PrismNavigationCard extends HTMLElement {
       schema: [
         {
           name: "sticky_position",
-          label: "Fixed position at top (recommended for grid layouts)",
+          label: "固定在顶部（推荐用于网格布局）",
           selector: { boolean: {} }
         },
         {
           name: "top_offset",
-          label: "Top Offset (px) - Distance from top when sticky",
+          label: "顶部偏移（px）－吸顶时距顶部的距离",
           selector: { number: { min: 0, max: 200, step: 1, unit_of_measurement: "px", mode: "slider" } }
         },
         {
           name: "sidebar_width",
-          label: "Sidebar Width (px) - Navigation centers in remaining space",
+          label: "侧边栏宽度（px）－导航在剩余空间中居中",
           selector: { number: { min: 0, max: 500, step: 10, unit_of_measurement: "px", mode: "slider" } }
         },
         {
           name: "sidebar_gap",
-          label: "Sidebar Gap (px) - Grid gap between sidebar and content",
+          label: "侧边栏间距（px）－侧边栏与内容区的网格间距",
           selector: { number: { min: 0, max: 100, step: 1, unit_of_measurement: "px", mode: "slider" } }
         },
         {
           name: "sidebar_breakpoint",
-          label: "Sidebar Breakpoint (px) - Screen width where sidebar disappears",
+          label: "侧边栏断点（px）－屏幕小于此宽度时隐藏侧边栏",
           selector: { number: { min: 0, max: 1600, step: 50, unit_of_measurement: "px", mode: "slider" } }
         },
         {
           name: "active_color",
-          label: "Active Tab Color",
+          label: "选中标签颜色",
           selector: { color_rgb: {} }
         },
         {
           name: "show_icons",
-          label: "Show Icons next to Text",
+          label: "在文字旁显示图标",
           selector: { boolean: {} }
         },
         {
           name: "icon_only",
-          label: "Icon Only Mode (hide text, show only icons)",
+          label: "仅图标模式（隐藏文字，只显示图标）",
           selector: { boolean: {} }
         },
         // Tab 1
         {
           type: 'expandable',
           name: '',
-          title: '📍 Tab 1',
+          title: '📍 标签 1',
           schema: [
-            { name: "tab_1_name", label: "Name (displayed text)", selector: { text: {} } },
-            { name: "tab_1_path", label: "Path (view path, e.g. 'erdgeschoss')", selector: { text: {} } },
-            { name: "tab_1_icon", label: "Icon (optional, e.g. mdi:home)", selector: { icon: {} } }
+            { name: "tab_1_name", label: "名称（显示的文字）", selector: { text: {} } },
+            { name: "tab_1_path", label: "路径（视图路径，如 'home'）", selector: { text: {} } },
+            { name: "tab_1_icon", label: "图标（可选，如 mdi:home）", selector: { icon: {} } }
           ]
         },
         // Tab 2
         {
           type: 'expandable',
           name: '',
-          title: '📍 Tab 2',
+          title: '📍 标签 2',
           schema: [
-            { name: "tab_2_name", label: "Name", selector: { text: {} } },
-            { name: "tab_2_path", label: "Path", selector: { text: {} } },
-            { name: "tab_2_icon", label: "Icon", selector: { icon: {} } }
+            { name: "tab_2_name", label: "名称", selector: { text: {} } },
+            { name: "tab_2_path", label: "路径", selector: { text: {} } },
+            { name: "tab_2_icon", label: "图标", selector: { icon: {} } }
           ]
         },
         // Tab 3
         {
           type: 'expandable',
           name: '',
-          title: '📍 Tab 3',
+          title: '📍 标签 3',
           schema: [
-            { name: "tab_3_name", label: "Name", selector: { text: {} } },
-            { name: "tab_3_path", label: "Path", selector: { text: {} } },
-            { name: "tab_3_icon", label: "Icon", selector: { icon: {} } }
+            { name: "tab_3_name", label: "名称", selector: { text: {} } },
+            { name: "tab_3_path", label: "路径", selector: { text: {} } },
+            { name: "tab_3_icon", label: "图标", selector: { icon: {} } }
           ]
         },
         // Tab 4
         {
           type: 'expandable',
           name: '',
-          title: '📍 Tab 4',
+          title: '📍 标签 4',
           schema: [
-            { name: "tab_4_name", label: "Name", selector: { text: {} } },
-            { name: "tab_4_path", label: "Path", selector: { text: {} } },
-            { name: "tab_4_icon", label: "Icon", selector: { icon: {} } }
+            { name: "tab_4_name", label: "名称", selector: { text: {} } },
+            { name: "tab_4_path", label: "路径", selector: { text: {} } },
+            { name: "tab_4_icon", label: "图标", selector: { icon: {} } }
           ]
         },
         // Tab 5
         {
           type: 'expandable',
           name: '',
-          title: '📍 Tab 5',
+          title: '📍 标签 5',
           schema: [
-            { name: "tab_5_name", label: "Name", selector: { text: {} } },
-            { name: "tab_5_path", label: "Path", selector: { text: {} } },
-            { name: "tab_5_icon", label: "Icon", selector: { icon: {} } }
+            { name: "tab_5_name", label: "名称", selector: { text: {} } },
+            { name: "tab_5_path", label: "路径", selector: { text: {} } },
+            { name: "tab_5_icon", label: "图标", selector: { icon: {} } }
           ]
         },
         // Tab 6
         {
           type: 'expandable',
           name: '',
-          title: '📍 Tab 6',
+          title: '📍 标签 6',
           schema: [
-            { name: "tab_6_name", label: "Name", selector: { text: {} } },
-            { name: "tab_6_path", label: "Path", selector: { text: {} } },
-            { name: "tab_6_icon", label: "Icon", selector: { icon: {} } }
+            { name: "tab_6_name", label: "名称", selector: { text: {} } },
+            { name: "tab_6_path", label: "路径", selector: { text: {} } },
+            { name: "tab_6_icon", label: "图标", selector: { icon: {} } }
           ]
         },
         // Tab 7
         {
           type: 'expandable',
           name: '',
-          title: '📍 Tab 7',
+          title: '📍 标签 7',
           schema: [
-            { name: "tab_7_name", label: "Name", selector: { text: {} } },
-            { name: "tab_7_path", label: "Path", selector: { text: {} } },
-            { name: "tab_7_icon", label: "Icon", selector: { icon: {} } }
+            { name: "tab_7_name", label: "名称", selector: { text: {} } },
+            { name: "tab_7_path", label: "路径", selector: { text: {} } },
+            { name: "tab_7_icon", label: "图标", selector: { icon: {} } }
           ]
         },
         // Tab 8
         {
           type: 'expandable',
           name: '',
-          title: '📍 Tab 8',
+          title: '📍 标签 8',
           schema: [
-            { name: "tab_8_name", label: "Name", selector: { text: {} } },
-            { name: "tab_8_path", label: "Path", selector: { text: {} } },
-            { name: "tab_8_icon", label: "Icon", selector: { icon: {} } }
+            { name: "tab_8_name", label: "名称", selector: { text: {} } },
+            { name: "tab_8_path", label: "路径", selector: { text: {} } },
+            { name: "tab_8_icon", label: "图标", selector: { icon: {} } }
           ]
         }
       ]
@@ -182,7 +182,7 @@ class PrismNavigationCard extends HTMLElement {
         
         if (name || path) {
           tabs.push({
-            name: name || path || `Tab ${i}`,
+            name: name || path || `标签 ${i}`,
             path: path || name?.toLowerCase().replace(/[^a-z0-9]/g, '-') || `tab-${i}`,
             icon: icon || ''
           });
@@ -191,7 +191,7 @@ class PrismNavigationCard extends HTMLElement {
     }
     
     if (tabs.length === 0) {
-      throw new Error('Please define at least one tab (set Tab 1 Name and Path)');
+      throw new Error('请至少配置一个标签页（设置 Tab 1 的名称和路径）');
     }
     
     this._config = { 
@@ -821,7 +821,7 @@ class PrismNavigationCard extends HTMLElement {
         <div class="edit-placeholder">
           <ha-icon icon="mdi:navigation"></ha-icon>
           <div class="edit-info">
-            <span class="edit-title">Prism Navigation</span>
+            <span class="edit-title">Prism 导航栏</span>
             <span class="edit-subtitle">Klicke hier zum Bearbeiten • ${this._config.tabs?.length || 0} Tabs konfiguriert</span>
           </div>
         </div>
@@ -971,7 +971,7 @@ customElements.define('prism-navigation', PrismNavigationCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-navigation",
-  name: "Prism Navigation",
+  name: "Prism 导航栏",
   preview: true,
-  description: "A centered navigation bar for switching between dashboard views with glassmorphism styling"
+  description: "居中的仪表盘视图切换导航栏（玻璃拟态风格）"
 });

@@ -34,7 +34,7 @@ class BambuCard extends HTMLElement {
     
     const currentLayer = attributes.current_layer || 0;
     const totalLayers = attributes.total_layers || 0;
-    const name = this.config.name || attributes.friendly_name || 'Bambu Lab Printer';
+    const name = this.config.name || attributes.friendly_name || 'Bambu Lab 打印机';
     
     // Camera
     const cameraEntity = this.config.camera_entity;
@@ -454,7 +454,7 @@ class BambuCard extends HTMLElement {
                         <div class="spool-center"></div>
                     </div>
                     <div class="ams-info">
-                        <div class="ams-type">${slot.empty ? 'Empty' : slot.type}</div>
+                        <div class="ams-type">${slot.empty ? '空' : slot.type}</div>
                     </div>
                 </div>
             `).join('')}
@@ -479,14 +479,14 @@ class BambuCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:fan" style="width: 12px; height: 12px;"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value">${partFanSpeed}%</span>
-                            <span class="pill-label">Part</span>
+                            <span class="pill-label">模型</span>
                         </div>
                     </div>
                     <div class="overlay-pill">
                         <div class="pill-icon-container"><ha-icon icon="mdi:weather-windy" style="width: 12px; height: 12px;"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value">${auxFanSpeed}%</span>
-                            <span class="pill-label">Aux</span>
+                            <span class="pill-label">辅助</span>
                         </div>
                     </div>
                 </div>
@@ -510,7 +510,7 @@ class BambuCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:thermometer" style="color: #4ade80; width: 12px; height: 12px;"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value">${chamberTemp}°</span>
-                            <span class="pill-label">Cham</span>
+                            <span class="pill-label">腔温</span>
                         </div>
                     </div>
                 </div>
@@ -519,11 +519,11 @@ class BambuCard extends HTMLElement {
 
         <div class="stats-row">
             <div class="stat-group">
-                <span class="stat-label">Time Left</span>
+                <span class="stat-label">剩余时间</span>
                 <span class="stat-val">${printTimeLeft}</span>
             </div>
             <div class="stat-group" style="align-items: flex-end;">
-                <span class="stat-label">Layer</span>
+                <span class="stat-label">层数</span>
                 <span class="stat-val">${currentLayer} <span style="font-size: 0.875rem; opacity: 0.4;">/ ${totalLayers}</span></span>
             </div>
         </div>
@@ -542,7 +542,7 @@ class BambuCard extends HTMLElement {
             </button>
             <button class="btn btn-primary">
                 <ha-icon icon="mdi:pause"></ha-icon>
-                Pause Print
+                暂停打印
             </button>
         </div>
 
@@ -562,7 +562,7 @@ class BambuCard extends HTMLElement {
 
   setConfig(config) {
     if (!config.entity) {
-      throw new Error('You need to define an entity');
+      throw new Error('请配置实体');
     }
     this.config = config;
   }

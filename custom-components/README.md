@@ -1,5 +1,7 @@
 ## Custom Cards
 
+> **🇨🇳 中文界面（简体）**：本仓库所有 Prism 卡片的界面均已汉化——可见文案（状态、统计标签、按钮、弹窗、确认框、通知）、可视化编辑器的 `label` / `title` / `description` 与下拉选项、默认名称与 `customCards` 注册名称（如「Prism 温控旋钮」「Prism 扫地机」）全部为简体中文；HA 语言为中文时日期/时间按 `zh-CN` 格式化，数字小数点使用 `.`。仅品牌名、设备型号与耗材类型保留原文。各卡片内部对实体返回的英文状态值（如 `cleaning`、`playing`、`heat`）提供中文映射表，因此无需在 HA 中重命名实体。
+
 > **💡 Tip:** After adding the cards to Resources, you can find them in the Dashboard Editor (preview section) by searching for "prism". All Prism cards will then be displayed.
 
 ---

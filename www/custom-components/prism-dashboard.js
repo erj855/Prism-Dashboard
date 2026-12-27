@@ -37,7 +37,7 @@ class PrismButtonCard extends HTMLElement {
   static getStubConfig() {
     return { 
       entity: "light.example_light", 
-      name: "Example", 
+      name: "示例", 
       icon: "mdi:lightbulb", 
       layout: "horizontal", 
       active_color: "#ffc864",
@@ -76,37 +76,37 @@ class PrismButtonCard extends HTMLElement {
         },
         {
           name: "show_state",
-          label: "Show State (on/off/% below name)",
+          label: "显示状态（名称下方显示开/关/%）",
           default: true,
           selector: { boolean: {} }
         },
         {
           name: "show_brightness_slider",
-          label: "Show Brightness Slider (for lights)",
+          label: "显示亮度滑块（灯光）",
           default: true,
           selector: { boolean: {} }
         },
         {
           name: "slider_entity",
-          label: "Slider Entity (optional, separate entity for brightness)",
+          label: "滑块实体（可选，单独指定亮度的实体）",
           selector: { entity: { domain: "light" } }
         },
         {
           type: "expandable",
           name: "",
-          title: "👆 Tap & Hold Actions",
+          title: "👆 点击与长按动作",
           schema: [
             {
               name: "tap_action",
-              label: "Tap Action (default: toggle)",
+              label: "点击动作（默认：切换）",
               selector: {
                 select: {
                   options: [
-                    { value: "toggle", label: "Toggle" },
-                    { value: "more-info", label: "More Info" },
-                    { value: "navigate", label: "Navigate" },
-                    { value: "call-service", label: "Call Service" },
-                    { value: "none", label: "None" }
+                    { value: "toggle", label: "切换" },
+                    { value: "more-info", label: "更多信息" },
+                    { value: "navigate", label: "跳转" },
+                    { value: "call-service", label: "调用服务" },
+                    { value: "none", label: "无" }
                   ],
                   mode: "dropdown"
                 }
@@ -114,15 +114,15 @@ class PrismButtonCard extends HTMLElement {
             },
             {
               name: "hold_action",
-              label: "Hold Action (default: more-info)",
+              label: "长按动作（默认：更多信息）",
               selector: {
                 select: {
                   options: [
-                    { value: "toggle", label: "Toggle" },
-                    { value: "more-info", label: "More Info" },
-                    { value: "navigate", label: "Navigate" },
-                    { value: "call-service", label: "Call Service" },
-                    { value: "none", label: "None" }
+                    { value: "toggle", label: "切换" },
+                    { value: "more-info", label: "更多信息" },
+                    { value: "navigate", label: "跳转" },
+                    { value: "call-service", label: "调用服务" },
+                    { value: "none", label: "无" }
                   ],
                   mode: "dropdown"
                 }
@@ -130,17 +130,17 @@ class PrismButtonCard extends HTMLElement {
             },
             {
               name: "navigation_path",
-              label: "Navigation Path (e.g. /lovelace/living-room)",
+              label: "跳转路径（如 /lovelace/living-room）",
               selector: { text: {} }
             },
             {
               name: "service",
-              label: "Service (e.g. scene.turn_on, script.turn_on)",
+              label: "服务（如 scene.turn_on、script.turn_on）",
               selector: { text: {} }
             },
             {
               name: "service_data",
-              label: "Service Data (YAML object with service parameters)",
+              label: "服务数据（YAML 对象，包含服务参数）",
               selector: { object: {} }
             }
           ]
@@ -148,36 +148,36 @@ class PrismButtonCard extends HTMLElement {
         {
           type: "expandable",
           name: "",
-          title: "🪟 Popup Mode",
+          title: "🪟 弹窗模式",
           schema: [
             {
               name: "use_as_popup",
-              label: "Use as Popup Trigger (opens popup instead of toggle)",
+              label: "用作弹窗触发（点击打开弹窗而非直接切换）",
               selector: { boolean: {} }
             },
             {
               name: "popup_icon",
-              label: "Popup Icon",
+              label: "弹窗图标",
               selector: { icon: {} }
             },
             {
               name: "popup_title",
-              label: "Popup Title",
+              label: "弹窗标题",
               selector: { text: {} }
             },
             {
               name: "status_entity",
-              label: "Status Entity 1 (show state of this entity on button)",
+              label: "状态实体 1（在按钮上显示该实体状态）",
               selector: { entity: {} }
             },
             {
               name: "status_entity_2",
-              label: "Status Entity 2 (optional, shown next to first)",
+              label: "状态实体 2（可选，显示在第一个旁边）",
               selector: { entity: {} }
             },
             {
               name: "popup_cards",
-              label: "Popup Cards (YAML config for cards inside popup)",
+              label: "弹窗卡片（弹窗内卡片的 YAML 配置）",
               selector: { object: {} }
             }
           ]
@@ -189,7 +189,7 @@ class PrismButtonCard extends HTMLElement {
   setConfig(config) {
     // Entity only required if NOT in popup mode
     if (!config.use_as_popup && !config.entity) {
-      throw new Error('Please define an entity');
+      throw new Error('请配置实体');
     }
     // Create a copy to avoid modifying read-only config object
     this._config = { ...config };
@@ -247,7 +247,7 @@ class PrismButtonCard extends HTMLElement {
     }
     // Update popup cards if popup is open (live updates)
     if (this._popupCards && this._popupCards.length > 0) {
-      console.log('Prism Button: Updating', this._popupCards.length, 'popup cards with new hass');
+      console.log('Prism 按钮: Updating', this._popupCards.length, 'popup cards with new hass');
       this._popupCards.forEach(card => {
         if (card) {
           card.hass = hass;
@@ -842,7 +842,7 @@ class PrismButtonCard extends HTMLElement {
         </div>
         <div class="prism-popup-content">
           <div class="prism-popup-scale-wrapper">
-            <div class="prism-popup-loading">Loading cards...</div>
+            <div class="prism-popup-loading">正在加载卡片…</div>
           </div>
         </div>
       </div>
@@ -880,7 +880,7 @@ class PrismButtonCard extends HTMLElement {
     }
     
     if (!cardsConfig) {
-      scaleWrapper.innerHTML = '<div class="prism-popup-error">No popup_cards configured</div>';
+      scaleWrapper.innerHTML = '<div class="prism-popup-error">未配置 popup_cards</div>';
       return;
     }
     
@@ -907,7 +907,7 @@ class PrismButtonCard extends HTMLElement {
     try {
       helpers = await window.loadCardHelpers?.();
     } catch (e) {
-      console.warn('Prism Button Popup: Could not load card helpers', e);
+      console.warn('Prism 按钮 Popup: Could not load card helpers', e);
     }
     
     for (const cardConfig of cardConfigs) {
@@ -942,17 +942,17 @@ class PrismButtonCard extends HTMLElement {
           this._popupCards.push(cardElement);
         }
       } catch (e) {
-        console.error('Prism Button Popup: Failed to create card', cardConfig, e);
+        console.error('Prism 按钮 Popup: Failed to create card', cardConfig, e);
         const errorDiv = document.createElement('div');
         errorDiv.className = 'prism-popup-error';
-        errorDiv.textContent = `Failed to load card: ${cardConfig.type || 'unknown'}`;
+        errorDiv.textContent = `加载卡片失败：${cardConfig.type || '未知'}`;
         scaleWrapper.appendChild(errorDiv);
       }
     }
     
     // If no cards were added, show message
     if (scaleWrapper.children.length === 0) {
-      scaleWrapper.innerHTML = '<div class="prism-popup-error">No cards could be loaded</div>';
+      scaleWrapper.innerHTML = '<div class="prism-popup-error">无法加载卡片</div>';
     }
     
     // Scale cards to fit available height (same as working prism-sidebar)
@@ -1649,9 +1649,9 @@ customElements.define('prism-button', PrismButtonCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-button",
-  name: "Prism Button",
+  name: "Prism 按钮",
   preview: true,
-  description: "A glassmorphism-styled entity card with neumorphism effects and glowing icon circle"
+  description: "玻璃拟态风格实体卡片：拟物立体效果与发光圆形图标"
 });
 
 })();
@@ -1676,7 +1676,7 @@ class PrismButtonLightCard extends HTMLElement {
   static getStubConfig() {
     return { 
       entity: "light.example_light", 
-      name: "Example", 
+      name: "示例", 
       icon: "mdi:lightbulb", 
       layout: "horizontal", 
       active_color: "#ffc864",
@@ -1715,37 +1715,37 @@ class PrismButtonLightCard extends HTMLElement {
         },
         {
           name: "show_state",
-          label: "Show State (on/off/% below name)",
+          label: "显示状态（名称下方显示开/关/%）",
           default: true,
           selector: { boolean: {} }
         },
         {
           name: "show_brightness_slider",
-          label: "Show Brightness Slider (for lights)",
+          label: "显示亮度滑块（灯光）",
           default: true,
           selector: { boolean: {} }
         },
         {
           name: "slider_entity",
-          label: "Slider Entity (optional, separate entity for brightness)",
+          label: "滑块实体（可选，单独指定亮度的实体）",
           selector: { entity: { domain: "light" } }
         },
         {
           type: "expandable",
           name: "",
-          title: "👆 Tap & Hold Actions",
+          title: "👆 点击与长按动作",
           schema: [
             {
               name: "tap_action",
-              label: "Tap Action (default: toggle)",
+              label: "点击动作（默认：切换）",
               selector: {
                 select: {
                   options: [
-                    { value: "toggle", label: "Toggle" },
-                    { value: "more-info", label: "More Info" },
-                    { value: "navigate", label: "Navigate" },
-                    { value: "call-service", label: "Call Service" },
-                    { value: "none", label: "None" }
+                    { value: "toggle", label: "切换" },
+                    { value: "more-info", label: "更多信息" },
+                    { value: "navigate", label: "跳转" },
+                    { value: "call-service", label: "调用服务" },
+                    { value: "none", label: "无" }
                   ],
                   mode: "dropdown"
                 }
@@ -1753,15 +1753,15 @@ class PrismButtonLightCard extends HTMLElement {
             },
             {
               name: "hold_action",
-              label: "Hold Action (default: more-info)",
+              label: "长按动作（默认：更多信息）",
               selector: {
                 select: {
                   options: [
-                    { value: "toggle", label: "Toggle" },
-                    { value: "more-info", label: "More Info" },
-                    { value: "navigate", label: "Navigate" },
-                    { value: "call-service", label: "Call Service" },
-                    { value: "none", label: "None" }
+                    { value: "toggle", label: "切换" },
+                    { value: "more-info", label: "更多信息" },
+                    { value: "navigate", label: "跳转" },
+                    { value: "call-service", label: "调用服务" },
+                    { value: "none", label: "无" }
                   ],
                   mode: "dropdown"
                 }
@@ -1769,17 +1769,17 @@ class PrismButtonLightCard extends HTMLElement {
             },
             {
               name: "navigation_path",
-              label: "Navigation Path (e.g. /lovelace/living-room)",
+              label: "跳转路径（如 /lovelace/living-room）",
               selector: { text: {} }
             },
             {
               name: "service",
-              label: "Service (e.g. scene.turn_on, script.turn_on)",
+              label: "服务（如 scene.turn_on、script.turn_on）",
               selector: { text: {} }
             },
             {
               name: "service_data",
-              label: "Service Data (YAML object with service parameters)",
+              label: "服务数据（YAML 对象，包含服务参数）",
               selector: { object: {} }
             }
           ]
@@ -1787,36 +1787,36 @@ class PrismButtonLightCard extends HTMLElement {
         {
           type: "expandable",
           name: "",
-          title: "🪟 Popup Mode",
+          title: "🪟 弹窗模式",
           schema: [
             {
               name: "use_as_popup",
-              label: "Use as Popup Trigger (opens popup instead of toggle)",
+              label: "用作弹窗触发（点击打开弹窗而非直接切换）",
               selector: { boolean: {} }
             },
             {
               name: "popup_icon",
-              label: "Popup Icon",
+              label: "弹窗图标",
               selector: { icon: {} }
             },
             {
               name: "popup_title",
-              label: "Popup Title",
+              label: "弹窗标题",
               selector: { text: {} }
             },
             {
               name: "status_entity",
-              label: "Status Entity 1 (show state of this entity on button)",
+              label: "状态实体 1（在按钮上显示该实体状态）",
               selector: { entity: {} }
             },
             {
               name: "status_entity_2",
-              label: "Status Entity 2 (optional, shown next to first)",
+              label: "状态实体 2（可选，显示在第一个旁边）",
               selector: { entity: {} }
             },
             {
               name: "popup_cards",
-              label: "Popup Cards (YAML config for cards inside popup)",
+              label: "弹窗卡片（弹窗内卡片的 YAML 配置）",
               selector: { object: {} }
             }
           ]
@@ -1828,7 +1828,7 @@ class PrismButtonLightCard extends HTMLElement {
   setConfig(config) {
     // Entity only required if NOT in popup mode
     if (!config.use_as_popup && !config.entity) {
-      throw new Error('Please define an entity');
+      throw new Error('请配置实体');
     }
     // Create a copy to avoid modifying read-only config object
     this._config = { ...config };
@@ -2482,7 +2482,7 @@ class PrismButtonLightCard extends HTMLElement {
         </div>
         <div class="prism-popup-content-light">
           <div class="prism-popup-scale-wrapper-light">
-            <div class="prism-popup-loading-light">Loading cards...</div>
+            <div class="prism-popup-loading-light">正在加载卡片…</div>
           </div>
         </div>
       </div>
@@ -2520,7 +2520,7 @@ class PrismButtonLightCard extends HTMLElement {
     }
     
     if (!cardsConfig) {
-      scaleWrapper.innerHTML = '<div class="prism-popup-error-light">No popup_cards configured</div>';
+      scaleWrapper.innerHTML = '<div class="prism-popup-error-light">未配置 popup_cards</div>';
       return;
     }
     
@@ -2544,7 +2544,7 @@ class PrismButtonLightCard extends HTMLElement {
     try {
       helpers = await window.loadCardHelpers?.();
     } catch (e) {
-      console.warn('Prism Button Popup: Could not load card helpers', e);
+      console.warn('Prism 按钮 Popup: Could not load card helpers', e);
     }
     
     for (const cardConfig of cardConfigs) {
@@ -2577,17 +2577,17 @@ class PrismButtonLightCard extends HTMLElement {
           scaleWrapper.appendChild(cardElement);
         }
       } catch (e) {
-        console.error('Prism Button Popup: Failed to create card', cardConfig, e);
+        console.error('Prism 按钮 Popup: Failed to create card', cardConfig, e);
         const errorDiv = document.createElement('div');
         errorDiv.className = 'prism-popup-error-light';
-        errorDiv.textContent = `Failed to load card: ${cardConfig.type || 'unknown'}`;
+        errorDiv.textContent = `加载卡片失败：${cardConfig.type || '未知'}`;
         scaleWrapper.appendChild(errorDiv);
       }
     }
     
     // If no cards were added, show message
     if (scaleWrapper.children.length === 0) {
-      scaleWrapper.innerHTML = '<div class="prism-popup-error-light">No cards could be loaded</div>';
+      scaleWrapper.innerHTML = '<div class="prism-popup-error-light">无法加载卡片</div>';
     }
     
     // Scale cards to fit available height (same as working prism-sidebar)
@@ -3225,9 +3225,9 @@ customElements.define('prism-button-light', PrismButtonLightCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-button-light",
-  name: "Prism Button Light",
+  name: "Prism 按钮（浅色）",
   preview: true,
-  description: "A glassmorphism-styled entity card with transparency, blur and glowing icons"
+  description: "玻璃拟态风格实体卡片：半透明、毛玻璃与发光图标"
 });
 
 })();
@@ -3252,7 +3252,7 @@ class PrismHeatCard extends HTMLElement {
   }
 
   static getStubConfig() {
-    return { entity: "climate.example", name: "Living Room", icon: "mdi:heating-coil", color: "#fb923c" }
+    return { entity: "climate.example", name: "客厅", icon: "mdi:heating-coil", color: "#fb923c" }
   }
 
   // Use getConfigForm for automatic form generation - more reliable than custom editor
@@ -3298,7 +3298,7 @@ class PrismHeatCard extends HTMLElement {
 
   setConfig(config) {
     if (!config.entity) {
-      throw new Error('Please define an entity');
+      throw new Error('请配置实体');
     }
     // Create a copy to avoid modifying read-only config object
     this.config = { ...config };
@@ -3551,21 +3551,21 @@ class PrismHeatCard extends HTMLElement {
     const isGerman = lang.startsWith('de');
     
     const translations = {
-      'off': isGerman ? 'Aus' : 'Off',
-      'heat': isGerman ? 'Heizen' : 'Heat',
-      'cool': isGerman ? 'Kühlen' : 'Cool',
-      'heat_cool': isGerman ? 'Auto' : 'Auto',
-      'auto': isGerman ? 'Auto' : 'Auto',
-      'dry': isGerman ? 'Entfeuchten' : 'Dry',
-      'fan_only': isGerman ? 'Lüfter' : 'Fan',
-      'heating': isGerman ? 'Heizung' : 'Thermostat',
+      'off': '关闭',
+      'heat': '制热',
+      'cool': '制冷',
+      'heat_cool': '自动',
+      'auto': '自动',
+      'dry': '除湿',
+      'fan_only': '送风',
+      'heating': '温控',
       // Fan mode translations
-      'fan_auto': isGerman ? 'Auto' : 'Auto',
-      'fan_low': isGerman ? 'Niedrig' : 'Low',
-      'fan_medium': isGerman ? 'Mittel' : 'Medium',
-      'fan_high': isGerman ? 'Hoch' : 'High',
-      'fan_quiet': isGerman ? 'Leise' : 'Quiet',
-      'fan_turbo': isGerman ? 'Turbo' : 'Turbo'
+      'fan_auto': '自动',
+      'fan_low': '低',
+      'fan_medium': '中',
+      'fan_high': '高',
+      'fan_quiet': '静音',
+      'fan_turbo': '强劲'
     };
     
     return translations[key] || key;
@@ -3739,7 +3739,7 @@ class PrismHeatCard extends HTMLElement {
                   <div class="indicator"></div>
                   <div class="temp-display" id="temp-text" style="transform: rotate(${-rotation}deg)">
                       <div class="temp-val">${this._targetTemp.toFixed(1)}°</div>
-                      <div class="temp-label">TARGET</div>
+                      <div class="temp-label">目标</div>
                       <div class="sensor-row">
                           <span>${this._currentTemp.toFixed(1)}°C</span>
                           ${this._humidity !== null ? `<span>${this._humidity.toFixed(0)}%</span>` : ''}
@@ -4046,7 +4046,7 @@ class PrismHeatCard extends HTMLElement {
                 <div class="indicator"></div>
                 <div class="temp-display" id="temp-text" style="transform: rotate(${-rotation}deg)">
                     <div class="temp-val">${this._targetTemp.toFixed(1)}°</div>
-                    <div class="temp-label">TARGET</div>
+                    <div class="temp-label">目标</div>
                 </div>
             </div>
         </div>
@@ -4151,12 +4151,12 @@ class PrismHeatCardEditor extends HTMLElement {
       picker.value = this._config?.entity || '';
     }
 
-    const nameField = this.querySelector('ha-textfield[label="Name (Optional)"]');
+    const nameField = this.querySelector('ha-textfield[label="名称（可选）"]');
     if (nameField && nameField.value !== (this._config?.name || '')) {
       nameField.value = this._config?.name || '';
     }
 
-    const colorField = this.querySelector('ha-textfield[label="Ring Color (Hex, e.g. #fb923c)"]');
+    const colorField = this.querySelector('ha-textfield[label="圆环颜色（十六进制，如 #fb923c）"]');
     const colorPicker = this.querySelector('input[type="color"]');
     if (colorField && colorPicker) {
       const currentColor = this._config?.color || '#fb923c';
@@ -4181,17 +4181,17 @@ class PrismHeatCardEditor extends HTMLElement {
     this.innerHTML = `
       <div style="display: flex; flex-direction: column; gap: 16px; padding: 16px;">
         <ha-entity-picker
-          label="Entity (Climate)"
+          label="实体（温控/空调）"
           allow-custom-entity
           style="display: block; width: 100%;"
         ></ha-entity-picker>
         <ha-textfield
-          label="Name (Optional)"
+          label="名称（可选）"
           style="display: block; width: 100%;"
         ></ha-textfield>
         <div style="display: flex; align-items: center; gap: 12px;">
           <ha-textfield
-            label="Ring Color (Hex, e.g. #fb923c)"
+            label="圆环颜色（十六进制，如 #fb923c）"
             style="flex: 1; display: block;"
           ></ha-textfield>
           <input
@@ -4249,7 +4249,7 @@ class PrismHeatCardEditor extends HTMLElement {
         console.error('[PrismHeatCardEditor] Entity picker not found in DOM!');
       }
 
-      const nameField = this.querySelector('ha-textfield[label="Name (Optional)"]');
+      const nameField = this.querySelector('ha-textfield[label="名称（可选）"]');
       if (nameField) {
         console.log('[PrismHeatCardEditor] Setting up name field');
         nameField.value = this._config?.name || '';
@@ -4268,7 +4268,7 @@ class PrismHeatCardEditor extends HTMLElement {
         console.error('[PrismHeatCardEditor] Name field not found!');
       }
 
-      const colorField = this.querySelector('ha-textfield[label="Ring Color (Hex, e.g. #fb923c)"]');
+      const colorField = this.querySelector('ha-textfield[label="圆环颜色（十六进制，如 #fb923c）"]');
       const colorPicker = this.querySelector('input[type="color"]');
       if (colorField && colorPicker) {
         console.log('[PrismHeatCardEditor] Setting up color fields');
@@ -4320,9 +4320,9 @@ customElements.define('prism-heat', PrismHeatCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-heat",
-  name: "Prism Heat",
+  name: "Prism 温控旋钮",
   preview: true,
-  description: "A custom thermostat knob card"
+  description: "自定义温控旋钮卡片"
 });
 
 })();
@@ -4347,7 +4347,7 @@ class PrismHeatLightCard extends HTMLElement {
   }
 
   static getStubConfig() {
-    return { entity: "climate.example", name: "Living Room", icon: "mdi:heating-coil", color: "#fb923c" }
+    return { entity: "climate.example", name: "客厅", icon: "mdi:heating-coil", color: "#fb923c" }
   }
 
   // Use getConfigForm for automatic form generation - more reliable than custom editor
@@ -4393,7 +4393,7 @@ class PrismHeatLightCard extends HTMLElement {
 
   setConfig(config) {
     if (!config.entity) {
-      throw new Error('Please define an entity');
+      throw new Error('请配置实体');
     }
     // Create a copy to avoid modifying read-only config object
     this.config = { ...config };
@@ -4646,21 +4646,21 @@ class PrismHeatLightCard extends HTMLElement {
     const isGerman = lang.startsWith('de');
     
     const translations = {
-      'off': isGerman ? 'Aus' : 'Off',
-      'heat': isGerman ? 'Heizen' : 'Heat',
-      'cool': isGerman ? 'Kühlen' : 'Cool',
-      'heat_cool': isGerman ? 'Auto' : 'Auto',
-      'auto': isGerman ? 'Auto' : 'Auto',
-      'dry': isGerman ? 'Entfeuchten' : 'Dry',
-      'fan_only': isGerman ? 'Lüfter' : 'Fan',
-      'heating': isGerman ? 'Heizung' : 'Thermostat',
+      'off': '关闭',
+      'heat': '制热',
+      'cool': '制冷',
+      'heat_cool': '自动',
+      'auto': '自动',
+      'dry': '除湿',
+      'fan_only': '送风',
+      'heating': '温控',
       // Fan mode translations
-      'fan_auto': isGerman ? 'Auto' : 'Auto',
-      'fan_low': isGerman ? 'Niedrig' : 'Low',
-      'fan_medium': isGerman ? 'Mittel' : 'Medium',
-      'fan_high': isGerman ? 'Hoch' : 'High',
-      'fan_quiet': isGerman ? 'Leise' : 'Quiet',
-      'fan_turbo': isGerman ? 'Turbo' : 'Turbo'
+      'fan_auto': '自动',
+      'fan_low': '低',
+      'fan_medium': '中',
+      'fan_high': '高',
+      'fan_quiet': '静音',
+      'fan_turbo': '强劲'
     };
     
     return translations[key] || key;
@@ -4830,7 +4830,7 @@ class PrismHeatLightCard extends HTMLElement {
                   <div class="indicator"></div>
                   <div class="temp-display" id="temp-text" style="transform: rotate(${-rotation}deg)">
                       <div class="temp-val">${this._targetTemp.toFixed(1)}°</div>
-                      <div class="temp-label">TARGET</div>
+                      <div class="temp-label">目标</div>
                       <div class="sensor-row">
                           <span>${this._currentTemp.toFixed(1)}°C</span>
                           ${this._humidity !== null ? `<span>${this._humidity.toFixed(0)}%</span>` : ''}
@@ -5087,7 +5087,7 @@ class PrismHeatLightCard extends HTMLElement {
                 <div class="indicator"></div>
                 <div class="temp-display" id="temp-text" style="transform: rotate(${-rotation}deg)">
                     <div class="temp-val">${this._targetTemp.toFixed(1)}°</div>
-                    <div class="temp-label">TARGET</div>
+                    <div class="temp-label">目标</div>
                 </div>
             </div>
         </div>
@@ -5192,12 +5192,12 @@ class PrismHeatLightCardEditor extends HTMLElement {
       picker.value = this._config?.entity || '';
     }
 
-    const nameField = this.querySelector('ha-textfield[label="Name (Optional)"]');
+    const nameField = this.querySelector('ha-textfield[label="名称（可选）"]');
     if (nameField && nameField.value !== (this._config?.name || '')) {
       nameField.value = this._config?.name || '';
     }
 
-    const colorField = this.querySelector('ha-textfield[label="Ring Color (Hex, e.g. #fb923c)"]');
+    const colorField = this.querySelector('ha-textfield[label="圆环颜色（十六进制，如 #fb923c）"]');
     const colorPicker = this.querySelector('input[type="color"]');
     if (colorField && colorPicker) {
       const currentColor = this._config?.color || '#fb923c';
@@ -5222,17 +5222,17 @@ class PrismHeatLightCardEditor extends HTMLElement {
     this.innerHTML = `
       <div style="display: flex; flex-direction: column; gap: 16px; padding: 16px;">
         <ha-entity-picker
-          label="Entity (Climate)"
+          label="实体（温控/空调）"
           allow-custom-entity
           style="display: block; width: 100%;"
         ></ha-entity-picker>
         <ha-textfield
-          label="Name (Optional)"
+          label="名称（可选）"
           style="display: block; width: 100%;"
         ></ha-textfield>
         <div style="display: flex; align-items: center; gap: 12px;">
           <ha-textfield
-            label="Ring Color (Hex, e.g. #fb923c)"
+            label="圆环颜色（十六进制，如 #fb923c）"
             style="flex: 1; display: block;"
           ></ha-textfield>
           <input
@@ -5290,7 +5290,7 @@ class PrismHeatLightCardEditor extends HTMLElement {
         console.error('[PrismHeatCardEditor] Entity picker not found in DOM!');
       }
 
-      const nameField = this.querySelector('ha-textfield[label="Name (Optional)"]');
+      const nameField = this.querySelector('ha-textfield[label="名称（可选）"]');
       if (nameField) {
         console.log('[PrismHeatCardEditor] Setting up name field');
         nameField.value = this._config?.name || '';
@@ -5309,7 +5309,7 @@ class PrismHeatLightCardEditor extends HTMLElement {
         console.error('[PrismHeatCardEditor] Name field not found!');
       }
 
-      const colorField = this.querySelector('ha-textfield[label="Ring Color (Hex, e.g. #fb923c)"]');
+      const colorField = this.querySelector('ha-textfield[label="圆环颜色（十六进制，如 #fb923c）"]');
       const colorPicker = this.querySelector('input[type="color"]');
       if (colorField && colorPicker) {
         console.log('[PrismHeatCardEditor] Setting up color fields');
@@ -5361,9 +5361,9 @@ customElements.define('prism-heat-light', PrismHeatLightCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-heat-light",
-  name: "Prism Heat Light",
+  name: "Prism 温控旋钮（浅色）",
   preview: true,
-  description: "A custom thermostat knob card (light theme)"
+  description: "自定义温控旋钮卡片（浅色主题）"
 });
 
 })();
@@ -5379,7 +5379,7 @@ class PrismHeatSmallCard extends HTMLElement {
   }
 
   static getStubConfig() {
-    return { entity: "climate.example", name: "Thermostat", icon: "mdi:fire" }
+    return { entity: "climate.example", name: "温控", icon: "mdi:fire" }
   }
 
   static getConfigForm() {
@@ -5412,7 +5412,7 @@ class PrismHeatSmallCard extends HTMLElement {
 
   setConfig(config) {
     if (!config.entity) {
-      throw new Error('Please define an entity');
+      throw new Error('请配置实体');
     }
     this.config = { ...config };
     // Set default icon
@@ -5462,13 +5462,13 @@ class PrismHeatSmallCard extends HTMLElement {
     const isGerman = lang.startsWith('de');
     
     const translations = {
-      'off': isGerman ? 'Aus' : 'Off',
-      'auto': isGerman ? 'Auto' : 'Auto',
-      'heating': isGerman ? 'Heizen' : 'Heating',
-      'cooling': isGerman ? 'Kühlen' : 'Cooling',
-      'dry': isGerman ? 'Entfeuchten' : 'Dry',
-      'fan': isGerman ? 'Lüfter' : 'Fan',
-      'thermostat': isGerman ? 'Heizung' : 'Thermostat'
+      'off': '关闭',
+      'auto': '自动',
+      'heating': '制热',
+      'cooling': '制冷',
+      'dry': '除湿',
+      'fan': '送风',
+      'thermostat': '温控'
     };
     
     return translations[key] || key;
@@ -5579,7 +5579,8 @@ class PrismHeatSmallCard extends HTMLElement {
   }
 
   formatTemp(temp) {
-      return temp.toFixed(1).replace('.', ',');
+      const lang = this._hass?.language || this._hass?.locale?.language || 'en';
+      return lang.startsWith('de') ? temp.toFixed(1).replace('.', ',') : temp.toFixed(1).replace(',', '.');
   }
 
   render() {
@@ -5913,9 +5914,9 @@ customElements.define('prism-heat-small', PrismHeatSmallCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-heat-small",
-  name: "Prism Heat Small",
+  name: "Prism 小型温控",
   preview: true,
-  description: "A compact heating card with inlet controls"
+  description: "紧凑型供暖控制卡片"
 });
 
 })();
@@ -5931,7 +5932,7 @@ class PrismHeatSmallLightCard extends HTMLElement {
   }
 
   static getStubConfig() {
-    return { entity: "climate.example", name: "Thermostat", icon: "mdi:fire" }
+    return { entity: "climate.example", name: "温控", icon: "mdi:fire" }
   }
 
   static getConfigForm() {
@@ -5964,7 +5965,7 @@ class PrismHeatSmallLightCard extends HTMLElement {
 
   setConfig(config) {
     if (!config.entity) {
-      throw new Error('Please define an entity');
+      throw new Error('请配置实体');
     }
     this.config = { ...config };
     // Set default icon
@@ -6014,13 +6015,13 @@ class PrismHeatSmallLightCard extends HTMLElement {
     const isGerman = lang.startsWith('de');
     
     const translations = {
-      'off': isGerman ? 'Aus' : 'Off',
-      'auto': isGerman ? 'Auto' : 'Auto',
-      'heating': isGerman ? 'Heizen' : 'Heating',
-      'cooling': isGerman ? 'Kühlen' : 'Cooling',
-      'dry': isGerman ? 'Entfeuchten' : 'Dry',
-      'fan': isGerman ? 'Lüfter' : 'Fan',
-      'thermostat': isGerman ? 'Heizung' : 'Thermostat'
+      'off': '关闭',
+      'auto': '自动',
+      'heating': '制热',
+      'cooling': '制冷',
+      'dry': '除湿',
+      'fan': '送风',
+      'thermostat': '温控'
     };
     
     return translations[key] || key;
@@ -6146,7 +6147,8 @@ class PrismHeatSmallLightCard extends HTMLElement {
   }
 
   formatTemp(temp) {
-      return temp.toFixed(1).replace('.', ',');
+      const lang = this._hass?.language || this._hass?.locale?.language || 'en';
+      return lang.startsWith('de') ? temp.toFixed(1).replace('.', ',') : temp.toFixed(1).replace(',', '.');
   }
 
   render() {
@@ -6502,9 +6504,9 @@ customElements.define('prism-heat-small-light', PrismHeatSmallLightCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-heat-small-light",
-  name: "Prism Heat Small Light",
+  name: "Prism 小型温控（浅色）",
   preview: true,
-  description: "A compact heating card with inlet controls (light theme)"
+  description: "紧凑型供暖控制卡片（浅色主题）"
 });
 
 })();
@@ -6542,7 +6544,7 @@ class PrismMediaCard extends HTMLElement {
 
   setConfig(config) {
     if (!config.entity) {
-      throw new Error('Please define an entity');
+      throw new Error('请配置实体');
     }
     // Create a copy to avoid modifying read-only config object
     this.config = { ...config };
@@ -6586,17 +6588,17 @@ class PrismMediaCard extends HTMLElement {
     const isGerman = lang.startsWith('de');
     
     const translations = {
-      'playing': isGerman ? 'Wiedergabe' : 'Playing',
-      'paused': isGerman ? 'Pausiert' : 'Paused',
-      'idle': isGerman ? 'Bereit' : 'Idle',
-      'off': isGerman ? 'Aus' : 'Off',
-      'standby': isGerman ? 'Standby' : 'Standby',
-      'buffering': isGerman ? 'Puffern...' : 'Buffering...',
-      'on': isGerman ? 'An' : 'On',
-      'unavailable': isGerman ? 'Nicht verfügbar' : 'Unavailable',
-      'play': isGerman ? 'Play' : 'Play',
-      'pause': isGerman ? 'Pause' : 'Pause',
-      'no_media': isGerman ? 'Keine Medien' : 'No Media'
+      'playing': '播放中',
+      'paused': '已暂停',
+      'idle': '空闲',
+      'off': '关闭',
+      'standby': '待机',
+      'buffering': '缓冲中…',
+      'on': '开启',
+      'unavailable': '不可用',
+      'play': '播放',
+      'pause': '暂停',
+      'no_media': '暂无媒体'
     };
     
     return translations[key] || key;
@@ -7011,10 +7013,11 @@ customElements.define('prism-media', PrismMediaCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-media",
-  name: "Prism Media",
+  name: "Prism 媒体播放器",
   preview: true,
-  description: "A custom media player card with inlet controls"
+  description: "自定义媒体播放器卡片"
 });
+
 })();
 
 // ============================================
@@ -7050,7 +7053,7 @@ class PrismMediaLightCard extends HTMLElement {
 
   setConfig(config) {
     if (!config.entity) {
-      throw new Error('Please define an entity');
+      throw new Error('请配置实体');
     }
     // Create a copy to avoid modifying read-only config object
     this.config = { ...config };
@@ -7094,17 +7097,17 @@ class PrismMediaLightCard extends HTMLElement {
     const isGerman = lang.startsWith('de');
     
     const translations = {
-      'playing': isGerman ? 'Wiedergabe' : 'Playing',
-      'paused': isGerman ? 'Pausiert' : 'Paused',
-      'idle': isGerman ? 'Bereit' : 'Idle',
-      'off': isGerman ? 'Aus' : 'Off',
-      'standby': isGerman ? 'Standby' : 'Standby',
-      'buffering': isGerman ? 'Puffern...' : 'Buffering...',
-      'on': isGerman ? 'An' : 'On',
-      'unavailable': isGerman ? 'Nicht verfügbar' : 'Unavailable',
-      'play': isGerman ? 'Play' : 'Play',
-      'pause': isGerman ? 'Pause' : 'Pause',
-      'no_media': isGerman ? 'Keine Medien' : 'No Media'
+      'playing': '播放中',
+      'paused': '已暂停',
+      'idle': '空闲',
+      'off': '关闭',
+      'standby': '待机',
+      'buffering': '缓冲中…',
+      'on': '开启',
+      'unavailable': '不可用',
+      'play': '播放',
+      'pause': '暂停',
+      'no_media': '暂无媒体'
     };
     
     return translations[key] || key;
@@ -7507,10 +7510,11 @@ customElements.define('prism-media-light', PrismMediaLightCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-media-light",
-  name: "Prism Media Light",
+  name: "Prism 媒体播放器（浅色）",
   preview: true,
-  description: "A custom media player card with inlet controls"
+  description: "自定义媒体播放器卡片"
 });
+
 })();
 
 // ============================================
@@ -7542,7 +7546,7 @@ class PrismCalendarCard extends HTMLElement {
         {
           name: "",
           type: "expandable",
-          title: "Kalender 1 (Hauptkalender)",
+          title: "日历 1（主日历）",
           icon: "mdi:calendar",
           schema: [
             {
@@ -7559,7 +7563,7 @@ class PrismCalendarCard extends HTMLElement {
         {
           name: "",
           type: "expandable",
-          title: "Kalender 2 (Optional)",
+          title: "日历 2（可选）",
           icon: "mdi:calendar-plus",
           schema: [
             {
@@ -7575,7 +7579,7 @@ class PrismCalendarCard extends HTMLElement {
         {
           name: "",
           type: "expandable",
-          title: "Kalender 3 (Optional)",
+          title: "日历 3（可选）",
           icon: "mdi:calendar-plus",
           schema: [
             {
@@ -7591,7 +7595,7 @@ class PrismCalendarCard extends HTMLElement {
         {
           name: "",
           type: "expandable",
-          title: "Allgemeine Einstellungen",
+          title: "常规设置",
           icon: "mdi:cog",
           schema: [
             {
@@ -7612,7 +7616,7 @@ class PrismCalendarCard extends HTMLElement {
     // Support both old (entity) and new (entity_1) config formats
     const entity1 = config.entity_1 || config.entity;
     if (!entity1) {
-      throw new Error('Please define at least one calendar entity (entity_1)');
+      throw new Error('请至少配置一个日历实体（entity_1）');
     }
     
     // Create a copy to avoid modifying read-only config object
@@ -7696,7 +7700,7 @@ class PrismCalendarCard extends HTMLElement {
               `calendars/${cal.entity}?start=${encodeURIComponent(startDate)}&end=${encodeURIComponent(endDate)}`
             );
           } catch (apiError) {
-            console.debug(`Prism Calendar: callApi failed for ${cal.entity}, trying WebSocket...`, apiError);
+            console.debug(`Prism 日历: callApi failed for ${cal.entity}, trying WebSocket...`, apiError);
             
             // Method 2: Fallback to WebSocket
             try {
@@ -7708,7 +7712,7 @@ class PrismCalendarCard extends HTMLElement {
               });
               eventsArray = wsResult?.events || wsResult || [];
             } catch (wsError) {
-              console.warn(`Prism Calendar: WebSocket also failed for ${cal.entity}:`, wsError);
+              console.warn(`Prism 日历: WebSocket also failed for ${cal.entity}:`, wsError);
               return [];
             }
           }
@@ -7730,7 +7734,7 @@ class PrismCalendarCard extends HTMLElement {
           }
           return [];
         } catch (error) {
-          console.warn(`Prism Calendar: Error fetching ${cal.entity}:`, error);
+          console.warn(`Prism 日历: Error fetching ${cal.entity}:`, error);
           return [];
         }
       });
@@ -7753,7 +7757,7 @@ class PrismCalendarCard extends HTMLElement {
       
       // Fallback to entity attributes if no events found via API
       if (this._events.length === 0 && this.config.entity_1) {
-        console.debug('Prism Calendar: No events from API, trying entity attributes fallback...');
+        console.debug('Prism 日历: No events from API, trying entity attributes fallback...');
         const entity = this._hass.states[this.config.entity_1];
         if (entity && entity.attributes) {
           const attr = entity.attributes;
@@ -7765,13 +7769,13 @@ class PrismCalendarCard extends HTMLElement {
               calendarEntity: this.config.entity_1,
               calendarColor: this.config.color_1
             }];
-            console.debug('Prism Calendar: Using entity attribute fallback (1 event)');
+            console.debug('Prism 日历: Using entity attribute fallback (1 event)');
           }
         }
       }
       
     } catch (error) {
-      console.warn('Prism Calendar: Could not fetch calendar events:', error);
+      console.warn('Prism 日历: Could not fetch calendar events:', error);
       this._events = [];
     }
     
@@ -7795,17 +7799,17 @@ class PrismCalendarCard extends HTMLElement {
     const isGerman = lang.startsWith('de');
     
     const translations = {
-      'loading': isGerman ? 'Lade Termine...' : 'Loading events...',
-      'no_events': isGerman ? 'Keine kommenden Termine' : 'No upcoming events',
-      'no_more_events': isGerman ? 'Keine weiteren Termine' : 'No more events',
-      'all_day': isGerman ? 'Ganztägig' : 'All day',
-      'today': isGerman ? 'Heute' : 'Today',
-      'tomorrow': isGerman ? 'Morgen' : 'Tomorrow',
-      'all_day_suffix': isGerman ? '(ganztägig)' : '(all day)',
-      'calendar': isGerman ? 'Kalender' : 'Calendar',
-      'events': isGerman ? 'Termine' : 'Events',
-      'next_event': isGerman ? 'Nächstes Event' : 'Next Event',
-      'untitled': isGerman ? 'Unbenannt' : 'Untitled'
+      'loading': '正在加载日程…',
+      'no_events': '暂无日程',
+      'no_more_events': '没有更多日程',
+      'all_day': '全天',
+      'today': '今天',
+      'tomorrow': '明天',
+      'all_day_suffix': '（全天）',
+      'calendar': '日历',
+      'events': '日程',
+      'next_event': '下一个日程',
+      'untitled': '未命名'
     };
     
     return translations[key] || key;
@@ -7814,6 +7818,7 @@ class PrismCalendarCard extends HTMLElement {
   // Get locale for date/time formatting
   _getLocale() {
     const lang = this._hass?.language || this._hass?.locale?.language || 'en';
+    if (lang.startsWith('zh')) return 'zh-CN';
     return lang.startsWith('de') ? 'de-DE' : 'en-US';
   }
 
@@ -8055,9 +8060,9 @@ customElements.define('prism-calendar', PrismCalendarCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-calendar",
-  name: "Prism Calendar",
+  name: "Prism 日历",
   preview: true,
-  description: "A custom calendar card supporting up to 3 calendars with individual colors"
+  description: "自定义日历卡片，最多支持 3 个日历并分别设置颜色"
 });
 
 })();
@@ -8091,7 +8096,7 @@ class PrismCalendarLightCard extends HTMLElement {
         {
           name: "",
           type: "expandable",
-          title: "Kalender 1 (Hauptkalender)",
+          title: "日历 1（主日历）",
           icon: "mdi:calendar",
           schema: [
             {
@@ -8108,7 +8113,7 @@ class PrismCalendarLightCard extends HTMLElement {
         {
           name: "",
           type: "expandable",
-          title: "Kalender 2 (Optional)",
+          title: "日历 2（可选）",
           icon: "mdi:calendar-plus",
           schema: [
             {
@@ -8124,7 +8129,7 @@ class PrismCalendarLightCard extends HTMLElement {
         {
           name: "",
           type: "expandable",
-          title: "Kalender 3 (Optional)",
+          title: "日历 3（可选）",
           icon: "mdi:calendar-plus",
           schema: [
             {
@@ -8140,7 +8145,7 @@ class PrismCalendarLightCard extends HTMLElement {
         {
           name: "",
           type: "expandable",
-          title: "Allgemeine Einstellungen",
+          title: "常规设置",
           icon: "mdi:cog",
           schema: [
             {
@@ -8161,7 +8166,7 @@ class PrismCalendarLightCard extends HTMLElement {
     // Support both old (entity) and new (entity_1) config formats
     const entity1 = config.entity_1 || config.entity;
     if (!entity1) {
-      throw new Error('Please define at least one calendar entity (entity_1)');
+      throw new Error('请至少配置一个日历实体（entity_1）');
     }
     
     // Create a copy to avoid modifying read-only config object
@@ -8245,7 +8250,7 @@ class PrismCalendarLightCard extends HTMLElement {
               `calendars/${cal.entity}?start=${encodeURIComponent(startDate)}&end=${encodeURIComponent(endDate)}`
             );
           } catch (apiError) {
-            console.debug(`Prism Calendar Light: callApi failed for ${cal.entity}, trying WebSocket...`, apiError);
+            console.debug(`Prism 日历（浅色）: callApi failed for ${cal.entity}, trying WebSocket...`, apiError);
             
             // Method 2: Fallback to WebSocket
             try {
@@ -8257,7 +8262,7 @@ class PrismCalendarLightCard extends HTMLElement {
               });
               eventsArray = wsResult?.events || wsResult || [];
             } catch (wsError) {
-              console.warn(`Prism Calendar Light: WebSocket also failed for ${cal.entity}:`, wsError);
+              console.warn(`Prism 日历（浅色）: WebSocket also failed for ${cal.entity}:`, wsError);
               return [];
             }
           }
@@ -8279,7 +8284,7 @@ class PrismCalendarLightCard extends HTMLElement {
           }
           return [];
         } catch (error) {
-          console.warn(`Prism Calendar Light: Error fetching ${cal.entity}:`, error);
+          console.warn(`Prism 日历（浅色）: Error fetching ${cal.entity}:`, error);
           return [];
         }
       });
@@ -8302,7 +8307,7 @@ class PrismCalendarLightCard extends HTMLElement {
       
       // Fallback to entity attributes if no events found via API
       if (this._events.length === 0 && this.config.entity_1) {
-        console.debug('Prism Calendar Light: No events from API, trying entity attributes fallback...');
+        console.debug('Prism 日历（浅色）: No events from API, trying entity attributes fallback...');
         const entity = this._hass.states[this.config.entity_1];
         if (entity && entity.attributes) {
           const attr = entity.attributes;
@@ -8314,13 +8319,13 @@ class PrismCalendarLightCard extends HTMLElement {
               calendarEntity: this.config.entity_1,
               calendarColor: this.config.color_1
             }];
-            console.debug('Prism Calendar Light: Using entity attribute fallback (1 event)');
+            console.debug('Prism 日历（浅色）: Using entity attribute fallback (1 event)');
           }
         }
       }
       
     } catch (error) {
-      console.warn('Prism Calendar Light: Could not fetch calendar events:', error);
+      console.warn('Prism 日历（浅色）: Could not fetch calendar events:', error);
       this._events = [];
     }
     
@@ -8344,17 +8349,17 @@ class PrismCalendarLightCard extends HTMLElement {
     const isGerman = lang.startsWith('de');
     
     const translations = {
-      'loading': isGerman ? 'Lade Termine...' : 'Loading events...',
-      'no_events': isGerman ? 'Keine kommenden Termine' : 'No upcoming events',
-      'no_more_events': isGerman ? 'Keine weiteren Termine' : 'No more events',
-      'all_day': isGerman ? 'Ganztägig' : 'All day',
-      'today': isGerman ? 'Heute' : 'Today',
-      'tomorrow': isGerman ? 'Morgen' : 'Tomorrow',
-      'all_day_suffix': isGerman ? '(ganztägig)' : '(all day)',
-      'calendar': isGerman ? 'Kalender' : 'Calendar',
-      'events': isGerman ? 'Termine' : 'Events',
-      'next_event': isGerman ? 'Nächstes Event' : 'Next Event',
-      'untitled': isGerman ? 'Unbenannt' : 'Untitled'
+      'loading': '正在加载日程…',
+      'no_events': '暂无日程',
+      'no_more_events': '没有更多日程',
+      'all_day': '全天',
+      'today': '今天',
+      'tomorrow': '明天',
+      'all_day_suffix': '（全天）',
+      'calendar': '日历',
+      'events': '日程',
+      'next_event': '下一个日程',
+      'untitled': '未命名'
     };
     
     return translations[key] || key;
@@ -8363,6 +8368,7 @@ class PrismCalendarLightCard extends HTMLElement {
   // Get locale for date/time formatting
   _getLocale() {
     const lang = this._hass?.language || this._hass?.locale?.language || 'en';
+    if (lang.startsWith('zh')) return 'zh-CN';
     return lang.startsWith('de') ? 'de-DE' : 'en-US';
   }
 
@@ -8604,9 +8610,9 @@ customElements.define('prism-calendar-light', PrismCalendarLightCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-calendar-light",
-  name: "Prism Calendar Light",
+  name: "Prism 日历（浅色）",
   preview: true,
-  description: "A custom calendar card supporting up to 3 calendars with individual colors"
+  description: "自定义日历卡片，最多支持 3 个日历并分别设置颜色"
 });
 
 })();
@@ -8624,7 +8630,7 @@ class PrismShutterCard extends HTMLElement {
   }
 
   static getStubConfig() {
-    return { entity: "cover.example_shutter", name: "Shutter" }
+    return { entity: "cover.example_shutter", name: "窗帘" }
   }
 
   static getConfigForm() {
@@ -8641,7 +8647,7 @@ class PrismShutterCard extends HTMLElement {
         },
         {
           name: "hide_slider",
-          label: "Slider-Linie ausblenden",
+          label: "隐藏滑块轨道线",
           selector: { boolean: {} }
         }
       ]
@@ -8650,7 +8656,7 @@ class PrismShutterCard extends HTMLElement {
 
   setConfig(config) {
     if (!config.entity) {
-      throw new Error('Please define an entity');
+      throw new Error('请配置实体');
     }
     this.config = config;
     this.render();
@@ -8676,10 +8682,10 @@ class PrismShutterCard extends HTMLElement {
     const isGerman = lang.startsWith('de');
     
     const translations = {
-      'closed': isGerman ? 'Geschlossen' : 'Closed',
-      'open': isGerman ? 'Offen' : 'Open',
-      'open_percent': isGerman ? '% Offen' : '% Open',
-      'shutter': isGerman ? 'Rollladen' : 'Shutter'
+      'closed': '已关闭',
+      'open': '已打开',
+      'open_percent': '% 打开',
+      'shutter': '窗帘'
     };
     
     return translations[key] || key;
@@ -9052,9 +9058,9 @@ customElements.define('prism-shutter', PrismShutterCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-shutter",
-  name: "Prism Shutter",
+  name: "Prism 窗帘",
   preview: true,
-  description: "A custom shutter card with inlet styling"
+  description: "自定义窗帘卡片"
 });
 
 })();
@@ -9072,7 +9078,7 @@ class PrismShutterLightCard extends HTMLElement {
   }
 
   static getStubConfig() {
-    return { entity: "cover.example_shutter", name: "Shutter" }
+    return { entity: "cover.example_shutter", name: "窗帘" }
   }
 
   static getConfigForm() {
@@ -9089,7 +9095,7 @@ class PrismShutterLightCard extends HTMLElement {
         },
         {
           name: "hide_slider",
-          label: "Slider-Linie ausblenden",
+          label: "隐藏滑块轨道线",
           selector: { boolean: {} }
         }
       ]
@@ -9098,7 +9104,7 @@ class PrismShutterLightCard extends HTMLElement {
 
   setConfig(config) {
     if (!config.entity) {
-      throw new Error('Please define an entity');
+      throw new Error('请配置实体');
     }
     this.config = config;
     this.render();
@@ -9124,10 +9130,10 @@ class PrismShutterLightCard extends HTMLElement {
     const isGerman = lang.startsWith('de');
     
     const translations = {
-      'closed': isGerman ? 'Geschlossen' : 'Closed',
-      'open': isGerman ? 'Offen' : 'Open',
-      'open_percent': isGerman ? '% Offen' : '% Open',
-      'shutter': isGerman ? 'Rollladen' : 'Shutter'
+      'closed': '已关闭',
+      'open': '已打开',
+      'open_percent': '% 打开',
+      'shutter': '窗帘'
     };
     
     return translations[key] || key;
@@ -9495,9 +9501,9 @@ customElements.define('prism-shutter-light', PrismShutterLightCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-shutter-light",
-  name: "Prism Shutter Light",
+  name: "Prism 窗帘（浅色）",
   preview: true,
-  description: "A custom shutter card with inlet styling"
+  description: "自定义窗帘卡片"
 });
 
 })();
@@ -9514,7 +9520,7 @@ class PrismShutterVerticalCard extends HTMLElement {
     }
 
     static getStubConfig() {
-      return { entity: "cover.example_shutter", name: "Shutter" }
+      return { entity: "cover.example_shutter", name: "窗帘" }
     }
 
     static getConfigForm() {
@@ -9535,7 +9541,7 @@ class PrismShutterVerticalCard extends HTMLElement {
   
     setConfig(config) {
       if (!config.entity) {
-        throw new Error('Please define an entity');
+        throw new Error('请配置实体');
       }
       this.config = config;
       this.render();
@@ -9861,10 +9867,11 @@ customElements.define('prism-shutter-vertical', PrismShutterVerticalCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-shutter-vertical",
-  name: "Prism Shutter Vertical",
+  name: "Prism 竖向窗帘",
   preview: true,
-  description: "A narrow vertical shutter card with inlet styling"
+  description: "窄条形竖向窗帘卡片"
 });
+
 })();
 
 // ============================================
@@ -9879,7 +9886,7 @@ class PrismShutterVerticalLightCard extends HTMLElement {
     }
 
     static getStubConfig() {
-      return { entity: "cover.example_shutter", name: "Shutter" }
+      return { entity: "cover.example_shutter", name: "窗帘" }
     }
 
     static getConfigForm() {
@@ -9900,7 +9907,7 @@ class PrismShutterVerticalLightCard extends HTMLElement {
   
     setConfig(config) {
       if (!config.entity) {
-        throw new Error('Please define an entity');
+        throw new Error('请配置实体');
       }
       this.config = config;
       this.render();
@@ -10224,10 +10231,11 @@ customElements.define('prism-shutter-vertical-light', PrismShutterVerticalLightC
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-shutter-vertical-light",
-  name: "Prism Shutter Vertical Light",
+  name: "Prism 竖向窗帘（浅色）",
   preview: true,
-  description: "A narrow vertical shutter card with inlet styling"
+  description: "窄条形竖向窗帘卡片"
 });
+
 })();
 
 // ============================================
@@ -10246,7 +10254,7 @@ class PrismVacuumCard extends HTMLElement {
     static getStubConfig() {
       return { 
         entity: "vacuum.example", 
-        name: "Vacuum"
+        name: "扫地机"
       }
     }
 
@@ -10273,49 +10281,49 @@ class PrismVacuumCard extends HTMLElement {
           {
             name: "",
             type: "expandable",
-            title: "Water Control",
+            title: "水量控制",
             schema: [
               {
                 name: "water_entity",
                 selector: { entity: { domain: ["select", "number"] } },
-                description: "Entity for water level/mop mode (e.g. select.vacuum_water_box_mode or number.vacuum_water_level)"
+                description: "水量/拖地模式实体（如 select.vacuum_water_box_mode 或 number.vacuum_water_level）"
               },
               {
                 name: "water_levels",
                 selector: { text: {} },
-                description: "Water levels comma-separated (e.g. 'Off,Low,Medium,High' or '1,2,3'). Empty = auto-detect from entity"
+                description: "水量档位，逗号分隔（如 'Off,Low,Medium,High' 或 '1,2,3'）；留空则从实体自动识别"
               }
             ]
           },
           {
             name: "",
             type: "expandable",
-            title: "Scene Mode",
+            title: "场景模式",
             schema: [
               {
                 name: "use_scenes",
                 selector: { boolean: {} },
-                description: "Enables scene selection. The play button will start the selected scene instead of the normal start command."
+                description: "启用场景选择：播放按钮将启动所选场景，而非普通启动命令。"
               },
               {
                 name: "scene_1",
                 selector: { entity: { domain: "scene" } },
-                description: "First scene (e.g. 'Clean all rooms')"
+                description: "场景 1（如“全屋清扫”）"
               },
               {
                 name: "scene_1_name",
                 selector: { text: {} },
-                description: "Display name for scene 1 (optional, e.g. 'All')"
+                description: "场景 1 显示名称（可选，如“全部”）"
               },
               {
                 name: "scene_2",
                 selector: { entity: { domain: "scene" } },
-                description: "Second scene (e.g. 'Clean kitchen only')"
+                description: "场景 2（如“仅清扫厨房”）"
               },
               {
                 name: "scene_2_name",
                 selector: { text: {} },
-                description: "Display name for scene 2 (optional, e.g. 'Kitchen')"
+                description: "场景 2 显示名称（可选，如“厨房”）"
               }
             ]
           }
@@ -10325,7 +10333,7 @@ class PrismVacuumCard extends HTMLElement {
   
     setConfig(config) {
       if (!config.entity) {
-        throw new Error('Please define an entity');
+        throw new Error('请配置实体');
       }
       this.config = {
         show_status: true,
@@ -10564,27 +10572,27 @@ class PrismVacuumCard extends HTMLElement {
     getSpeedLabel(speed) {
       const labels = {
         // Roborock / Xiaomi
-        'silent': 'Silent',
-        'quiet': 'Silent',
-        'balanced': 'Std',
-        'standard': 'Std',
-        'medium': 'Med',
-        'turbo': 'Turbo',
-        'max': 'Max',
-        'max+': 'Max+',
-        'off': 'Off',
+        'silent': '静音',
+        'quiet': '静音',
+        'balanced': '标准',
+        'standard': '标准',
+        'medium': '中',
+        'turbo': '强劲',
+        'max': '最大',
+        'max+': '最大+',
+        'off': '关闭',
         // Dreame
-        'strong': 'Strong',
+        'strong': '强力',
         // Valetudo
-        'min': 'Min',
-        'low': 'Low',
-        'high': 'High',
+        'min': '最小',
+        'low': '低',
+        'high': '高',
         // Generic
-        'auto': 'Auto',
-        'gentle': 'Gentle',
-        'normal': 'Normal',
-        'power': 'Power',
-        'mop': 'Mop'
+        'auto': '自动',
+        'gentle': '轻柔',
+        'normal': '标准',
+        'power': '强力',
+        'mop': '拖地'
       };
       
       const lowerSpeed = speed.toLowerCase();
@@ -10594,19 +10602,19 @@ class PrismVacuumCard extends HTMLElement {
     // Get display label for water level
     getWaterLabel(level) {
       const labels = {
-        'off': 'Aus',
-        'low': 'Wenig',
-        'medium': 'Mittel',
-        'med': 'Mittel',
-        'high': 'Viel',
-        'max': 'Max',
-        'mild': 'Mild',
-        'moderate': 'Mod',
-        'intense': 'Stark',
-        '1': 'Wenig',
-        '2': 'Mittel',
-        '3': 'Viel',
-        '4': 'Max'
+        'off': '关闭',
+        'low': '少',
+        'medium': '中',
+        'med': '中',
+        'high': '多',
+        'max': '最大',
+        'mild': '轻柔',
+        'moderate': '中',
+        'intense': '强力',
+        '1': '少',
+        '2': '中',
+        '3': '多',
+        '4': '最大'
       };
       
       const lowerLevel = level.toLowerCase();
@@ -10643,19 +10651,19 @@ class PrismVacuumCard extends HTMLElement {
       
       const translations = {
         // Status texts
-        'cleaning': isGerman ? 'Reinigt' : 'Cleaning',
-        'docked': isGerman ? 'Angedockt' : 'Docked',
-        'idle': isGerman ? 'Bereit' : 'Idle',
-        'paused': isGerman ? 'Pausiert' : 'Paused',
-        'returning': isGerman ? 'Fährt zurück' : 'Returning',
-        'error': isGerman ? 'Fehler' : 'Error',
-        'off': isGerman ? 'Aus' : 'Off',
-        'unavailable': isGerman ? 'Nicht verfügbar' : 'Unavailable',
+        'cleaning': '清扫中',
+        'docked': '已回充',
+        'idle': '空闲',
+        'paused': '已暂停',
+        'returning': '回充中',
+        'error': '故障',
+        'off': '关闭',
+        'unavailable': '不可用',
         // UI labels
-        'vacuum': isGerman ? 'Staubsauger' : 'Vacuum',
-        'fan_speed': isGerman ? 'Saugstärke' : 'Fan Speed',
-        'water_level': isGerman ? 'Wasserstand' : 'Water Level',
-        'home': isGerman ? 'Basis' : 'Home'
+        'vacuum': '扫地机',
+        'fan_speed': '吸力',
+        'water_level': '水量',
+        'home': '基站'
       };
       
       return translations[key] || key;
@@ -10707,7 +10715,7 @@ class PrismVacuumCard extends HTMLElement {
       const attr = this._entity ? this._entity.attributes : {};
       const state = this._entity ? this._entity.state : 'idle';
       const battery = attr.battery_level !== undefined ? attr.battery_level : 85; // Default for preview
-      const name = this.config.name || (this._entity ? attr.friendly_name : null) || 'Vacuum';
+      const name = this.config.name || (this._entity ? attr.friendly_name : null) || '扫地机';
       const fanSpeed = attr.fan_speed || 'Standard';
       const isCharging = attr.status === 'charging' || state === 'docked';
       
@@ -11525,7 +11533,7 @@ class PrismVacuumCard extends HTMLElement {
           <div class="vacuum-inlet">
               ${showMap ? `
               <div class="map-container">
-                  <img class="map-image" src="${mapUrl}" alt="Vacuum Map" />
+                  <img class="map-image" src="${mapUrl}" alt="扫地机地图" />
                   <div class="map-overlay"></div>
               </div>
               ` : `
@@ -11564,13 +11572,13 @@ class PrismVacuumCard extends HTMLElement {
                      ${this.config.scene_1 ? `
                      <div class="scene-btn ${this._activeScene === 1 ? 'active' : 'inactive'}" data-scene="1">
                          <ha-icon icon="mdi:play-circle-outline" style="width: 12px; height: 12px; margin-right: 4px;"></ha-icon>
-                         ${this.config.scene_1_name || 'Szene 1'}
+                         ${this.config.scene_1_name || '场景 1'}
                      </div>
                      ` : ''}
                      ${this.config.scene_2 ? `
                      <div class="scene-btn ${this._activeScene === 2 ? 'active' : 'inactive'}" data-scene="2">
                          <ha-icon icon="mdi:play-circle-outline" style="width: 12px; height: 12px; margin-right: 4px;"></ha-icon>
-                         ${this.config.scene_2_name || 'Szene 2'}
+                         ${this.config.scene_2_name || '场景 2'}
                      </div>
                      ` : ''}
                  </div>
@@ -11619,9 +11627,9 @@ class PrismVacuumCard extends HTMLElement {
   window.customCards = window.customCards || [];
   window.customCards.push({
     type: "prism-vacuum",
-    name: "Prism Vacuum",
+    name: "Prism 扫地机",
     preview: true,
-    description: "A robot vacuum card with inlet styling, animation, water control and scene support"
+    description: "扫地机卡片：进出水口风格、动画、水量控制与场景支持"
   });
 
 })();
@@ -11640,7 +11648,7 @@ class PrismVacuumLightCard extends HTMLElement {
     static getStubConfig() {
       return { 
         entity: "vacuum.example", 
-        name: "Vacuum"
+        name: "扫地机"
       }
     }
 
@@ -11670,7 +11678,7 @@ class PrismVacuumLightCard extends HTMLElement {
   
     setConfig(config) {
       if (!config.entity) {
-        throw new Error('Please define an entity');
+        throw new Error('请配置实体');
       }
       this.config = {
         show_status: true,
@@ -11806,24 +11814,24 @@ class PrismVacuumLightCard extends HTMLElement {
     // Get display label for speed (shorter labels for UI)
     getSpeedLabel(speed) {
       const labels = {
-        'silent': 'Silent',
-        'quiet': 'Silent',
-        'balanced': 'Std',
-        'standard': 'Std',
-        'medium': 'Med',
-        'turbo': 'Turbo',
-        'max': 'Max',
-        'max+': 'Max+',
-        'off': 'Off',
-        'strong': 'Strong',
-        'min': 'Min',
-        'low': 'Low',
-        'high': 'High',
-        'auto': 'Auto',
-        'gentle': 'Gentle',
-        'normal': 'Normal',
-        'power': 'Power',
-        'mop': 'Mop'
+        'silent': '静音',
+        'quiet': '静音',
+        'balanced': '标准',
+        'standard': '标准',
+        'medium': '中',
+        'turbo': '强劲',
+        'max': '最大',
+        'max+': '最大+',
+        'off': '关闭',
+        'strong': '强力',
+        'min': '最小',
+        'low': '低',
+        'high': '高',
+        'auto': '自动',
+        'gentle': '轻柔',
+        'normal': '标准',
+        'power': '强力',
+        'mop': '拖地'
       };
       
       const lowerSpeed = speed.toLowerCase();
@@ -11860,18 +11868,18 @@ class PrismVacuumLightCard extends HTMLElement {
       
       const translations = {
         // Status texts
-        'cleaning': isGerman ? 'Reinigt' : 'Cleaning',
-        'docked': isGerman ? 'Angedockt' : 'Docked',
-        'idle': isGerman ? 'Bereit' : 'Idle',
-        'paused': isGerman ? 'Pausiert' : 'Paused',
-        'returning': isGerman ? 'Fährt zurück' : 'Returning',
-        'error': isGerman ? 'Fehler' : 'Error',
-        'off': isGerman ? 'Aus' : 'Off',
-        'unavailable': isGerman ? 'Nicht verfügbar' : 'Unavailable',
+        'cleaning': '清扫中',
+        'docked': '已回充',
+        'idle': '空闲',
+        'paused': '已暂停',
+        'returning': '回充中',
+        'error': '故障',
+        'off': '关闭',
+        'unavailable': '不可用',
         // UI labels
-        'vacuum': isGerman ? 'Staubsauger' : 'Vacuum',
-        'fan_speed': isGerman ? 'Saugstärke' : 'Fan Speed',
-        'home': isGerman ? 'Basis' : 'Home'
+        'vacuum': '扫地机',
+        'fan_speed': '吸力',
+        'home': '基站'
       };
       
       return translations[key] || key;
@@ -11922,7 +11930,7 @@ class PrismVacuumLightCard extends HTMLElement {
       const attr = this._entity ? this._entity.attributes : {};
       const state = this._entity ? this._entity.state : 'idle';
       const battery = attr.battery_level !== undefined ? attr.battery_level : 85;
-      const name = this.config.name || (this._entity ? attr.friendly_name : null) || 'Vacuum';
+      const name = this.config.name || (this._entity ? attr.friendly_name : null) || '扫地机';
       const fanSpeed = attr.fan_speed || 'Standard';
       const isCharging = attr.status === 'charging' || state === 'docked';
       
@@ -12358,7 +12366,7 @@ class PrismVacuumLightCard extends HTMLElement {
           <div class="vacuum-inlet">
               ${showMap ? `
               <div class="map-container">
-                  <img class="map-image" src="${mapUrl}" alt="Vacuum Map" />
+                  <img class="map-image" src="${mapUrl}" alt="扫地机地图" />
                   <div class="map-overlay"></div>
               </div>
               ` : `
@@ -12411,9 +12419,9 @@ class PrismVacuumLightCard extends HTMLElement {
   window.customCards = window.customCards || [];
   window.customCards.push({
     type: "prism-vacuum-light",
-    name: "Prism Vacuum Light",
+    name: "Prism 扫地机（浅色）",
     preview: true,
-    description: "A robot vacuum card with inlet styling and animation (light theme)"
+    description: "扫地机卡片：进出水口风格与动画（浅色主题）"
   });
 
 })();
@@ -12445,7 +12453,7 @@ class PrismVacuumSwitchbotCard extends HTMLElement {
             name: "device_id",
             required: true,
             selector: { text: {} },
-            description: "SwitchBot Device MAC Address (e.g. b0e9fe012c6d)"
+            description: "SwitchBot 设备 MAC 地址（如 b0e9fe012c6d）"
           },
           {
             name: "name",
@@ -12462,32 +12470,32 @@ class PrismVacuumSwitchbotCard extends HTMLElement {
           {
             name: "",
             type: "expandable",
-            title: "Scene Mode",
+            title: "场景模式",
             schema: [
               {
                 name: "use_scenes",
                 selector: { boolean: {} },
-                description: "Enables scene selection. The play button will start the selected scene instead of the normal start command."
+                description: "启用场景选择：播放按钮将启动所选场景，而非普通启动命令。"
               },
               {
                 name: "scene_1",
                 selector: { entity: { domain: "scene" } },
-                description: "First scene (e.g. 'Clean all rooms')"
+                description: "场景 1（如“全屋清扫”）"
               },
               {
                 name: "scene_1_name",
                 selector: { text: {} },
-                description: "Display name for scene 1 (optional, e.g. 'All')"
+                description: "场景 1 显示名称（可选，如“全部”）"
               },
               {
                 name: "scene_2",
                 selector: { entity: { domain: "scene" } },
-                description: "Second scene (e.g. 'Clean kitchen only')"
+                description: "场景 2（如“仅清扫厨房”）"
               },
               {
                 name: "scene_2_name",
                 selector: { text: {} },
-                description: "Display name for scene 2 (optional, e.g. 'Kitchen')"
+                description: "场景 2 显示名称（可选，如“厨房”）"
               }
             ]
           }
@@ -12497,7 +12505,7 @@ class PrismVacuumSwitchbotCard extends HTMLElement {
   
     setConfig(config) {
       if (!config.device_id) {
-        throw new Error('Please define a device_id (SwitchBot MAC Address)');
+        throw new Error('请配置 device_id（SwitchBot 设备 MAC 地址）');
       }
       this.config = {
         show_status: true,
@@ -12734,31 +12742,31 @@ class PrismVacuumSwitchbotCard extends HTMLElement {
       
       const translations = {
         // SwitchBot taskType statuses
-        'standBy': isGerman ? 'Bereit' : 'Standby',
-        'explore': isGerman ? 'Erkundet' : 'Exploring',
-        'cleanAll': isGerman ? 'Reinigt Alles' : 'Cleaning All',
-        'cleanArea': isGerman ? 'Reinigt Bereich' : 'Cleaning Area',
-        'cleanRoom': isGerman ? 'Reinigt Raum' : 'Cleaning Room',
-        'fillWater': isGerman ? 'Füllt Wasser' : 'Filling Water',
-        'deepWashing': isGerman ? 'Tiefenreinigung' : 'Deep Washing',
-        'backToCharge': isGerman ? 'Fährt zur Station' : 'Returning',
-        'markingWaterBase': isGerman ? 'Markiert Station' : 'Marking Base',
-        'drying': isGerman ? 'Trocknet' : 'Drying',
-        'collectDust': isGerman ? 'Staubsammlung' : 'Collecting Dust',
-        'remoteControl': isGerman ? 'Fernsteuerung' : 'Remote Control',
-        'cleanWithExplorer': isGerman ? 'Reinigt & Erkundet' : 'Clean & Explore',
-        'fillWaterForHumi': isGerman ? 'Füllt Befeuchter' : 'Fill Humidifier',
-        'markingHumi': isGerman ? 'Markiert Befeuchter' : 'Marking Humidifier',
+        'standBy': '待机',
+        'explore': '探索中',
+        'cleanAll': '全局清扫中',
+        'cleanArea': '区域清扫中',
+        'cleanRoom': '房间清扫中',
+        'fillWater': '补水中',
+        'deepWashing': '深度洗拖中',
+        'backToCharge': '回充中',
+        'markingWaterBase': '标记基站中',
+        'drying': '烘干中',
+        'collectDust': '集尘中',
+        'remoteControl': '遥控中',
+        'cleanWithExplorer': '清扫并探索',
+        'fillWaterForHumi': '加湿器补水',
+        'markingHumi': '标记加湿器',
         // workingStatus
-        'Charging': isGerman ? 'Lädt' : 'Charging',
-        'ChargeDone': isGerman ? 'Geladen' : 'Charged',
-        'Dormant': isGerman ? 'Ruhemodus' : 'Dormant',
-        'InTrouble': isGerman ? 'Fehler' : 'Error',
-        'Paused': isGerman ? 'Pausiert' : 'Paused',
+        'Charging': '充电中',
+        'ChargeDone': '已充满',
+        'Dormant': '休眠',
+        'InTrouble': '故障',
+        'Paused': '已暂停',
         // Fallback
-        'unknown': isGerman ? 'Unbekannt' : 'Unknown',
+        'unknown': '未知',
         // UI labels
-        'vacuum': isGerman ? 'Staubsauger' : 'Vacuum'
+        'vacuum': '扫地机'
       };
       
       return translations[key] || key;
@@ -12814,7 +12822,7 @@ class PrismVacuumSwitchbotCard extends HTMLElement {
       const isOnline = this._onlineStatusEntity?.state === 'on' || this._onlineStatusEntity?.state === 'Verbunden';
       const fanLevel = this.getFanLevel();
       
-      const name = this.config.name || 'SwitchBot Vacuum';
+      const name = this.config.name || 'SwitchBot 扫地机';
       
       // Determine states based on taskType (more accurate than workingStatus)
       // taskType cleaning states
@@ -12858,17 +12866,17 @@ class PrismVacuumSwitchbotCard extends HTMLElement {
 
       // Fan speed levels for S10 (1-4)
       const fanLevels = [
-        { level: 1, label: 'Leise' },
-        { level: 2, label: 'Normal' },
-        { level: 3, label: 'Stark' },
-        { level: 4, label: 'Max' }
+        { level: 1, label: '静音' },
+        { level: 2, label: '标准' },
+        { level: 3, label: '强力' },
+        { level: 4, label: '最大' }
       ];
       
       // Water levels for S10 (1-2)
       const waterLevel = this.getWaterLevel();
       const waterLevels = [
-        { level: 1, label: 'Wenig' },
-        { level: 2, label: 'Viel' }
+        { level: 1, label: '少' },
+        { level: 2, label: '多' }
       ];
 
       this.shadowRoot.innerHTML = `
@@ -13640,7 +13648,7 @@ class PrismVacuumSwitchbotCard extends HTMLElement {
           <div class="vacuum-inlet">
               ${showMap ? `
               <div class="map-container">
-                  <img class="map-image" src="${mapUrl}" alt="Vacuum Map" />
+                  <img class="map-image" src="${mapUrl}" alt="扫地机地图" />
                   <div class="map-overlay"></div>
               </div>
               ` : `
@@ -13672,13 +13680,13 @@ class PrismVacuumSwitchbotCard extends HTMLElement {
                      ${this.config.scene_1 ? `
                      <div class="scene-btn ${this._activeScene === 1 ? 'active' : 'inactive'}" data-scene="1">
                          <ha-icon icon="mdi:play-circle-outline" style="width: 12px; height: 12px; margin-right: 4px;"></ha-icon>
-                         ${this.config.scene_1_name || 'Szene 1'}
+                         ${this.config.scene_1_name || '场景 1'}
                      </div>
                      ` : ''}
                      ${this.config.scene_2 ? `
                      <div class="scene-btn ${this._activeScene === 2 ? 'active' : 'inactive'}" data-scene="2">
                          <ha-icon icon="mdi:play-circle-outline" style="width: 12px; height: 12px; margin-right: 4px;"></ha-icon>
-                         ${this.config.scene_2_name || 'Szene 2'}
+                         ${this.config.scene_2_name || '场景 2'}
                      </div>
                      ` : ''}
                  </div>
@@ -13727,9 +13735,9 @@ class PrismVacuumSwitchbotCard extends HTMLElement {
   window.customCards = window.customCards || [];
   window.customCards.push({
     type: "prism-vacuum-switchbot",
-    name: "Prism Vacuum SwitchBot",
+    name: "Prism 扫地机（SwitchBot）",
     preview: true,
-    description: "A robot vacuum card for SwitchBot MQTT integration with inlet styling and animation"
+    description: "SwitchBot MQTT 扫地机卡片：进出水口风格与动画"
   });
 
 })();
@@ -13754,7 +13762,7 @@ class PrismLedCard extends HTMLElement {
     static getStubConfig() {
       return { 
         entity: "light.example", 
-        name: "LED"
+        name: "灯光"
       }
     }
 
@@ -13856,9 +13864,9 @@ class PrismLedCard extends HTMLElement {
       const isGerman = lang.startsWith('de');
       
       const translations = {
-        'color': isGerman ? 'Farbe' : 'Color',
-        'white': isGerman ? 'Weiß' : 'White',
-        'off': isGerman ? 'Ausgeschaltet' : 'Off'
+        'color': '色彩',
+        'white': '白光',
+        'off': '关闭'
       };
       
       return translations[key] || key;
@@ -14099,7 +14107,7 @@ class PrismLedCard extends HTMLElement {
         const color = this.getDisplayColor();
         
         if(center) center.style.backgroundColor = color;
-        if(text) text.textContent = this.mode === 'color' ? this.localColor : (this.localTemp > 50 ? 'COOL' : 'WARM');
+        if(text) text.textContent = this.mode === 'color' ? this.localColor : (this.localTemp > 50 ? '偏冷' : '偏暖');
         if(text && this.mode === 'white') text.style.color = color;
         else if(text) text.style.color = '';
         
@@ -14152,7 +14160,7 @@ class PrismLedCard extends HTMLElement {
       // Render preview even if entity doesn't exist
       const state = this._entity ? this._entity.state : 'off';
       const isOn = state === 'on';
-      const name = this.config.name || (this._entity ? this._entity.attributes.friendly_name : null) || 'LED';
+      const name = this.config.name || (this._entity ? this._entity.attributes.friendly_name : null) || '灯光';
       const color = this.getDisplayColor();
       
       // Set defaults for preview
@@ -14444,7 +14452,7 @@ class PrismLedCard extends HTMLElement {
               <div class="wheel-center">
                   <div class="wheel-center-bg" id="wheel-center-color"></div>
                   <ha-icon icon="${this.mode === 'color' ? 'mdi:palette' : 'mdi:thermometer'}" class="wheel-icon" id="wheel-icon"></ha-icon>
-                  ${isOn ? `<span class="wheel-text" id="wheel-text">${this.mode === 'color' ? this.localColor : (this.localTemp > 50 ? 'COOL' : 'WARM')}</span>` : ''}
+                  ${isOn ? `<span class="wheel-text" id="wheel-text">${this.mode === 'color' ? this.localColor : (this.localTemp > 50 ? '偏冷' : '偏暖')}</span>` : ''}
               </div>
           </div>
           
@@ -14471,9 +14479,9 @@ class PrismLedCard extends HTMLElement {
   window.customCards = window.customCards || [];
   window.customCards.push({
     type: "prism-led",
-    name: "Prism LED",
+    name: "Prism 灯光",
     preview: true,
-    description: "A glassmorphism light card with color wheel and inlet controls"
+    description: "玻璃拟态灯光卡片：色轮与白平衡控制"
   });
 
 })();
@@ -14498,7 +14506,7 @@ class PrismLedLightCard extends HTMLElement {
     static getStubConfig() {
       return { 
         entity: "light.example", 
-        name: "LED"
+        name: "灯光"
       }
     }
 
@@ -14598,9 +14606,9 @@ class PrismLedLightCard extends HTMLElement {
       const isGerman = lang.startsWith('de');
       
       const translations = {
-        'color': isGerman ? 'Farbe' : 'Color',
-        'white': isGerman ? 'Weiß' : 'White',
-        'off': isGerman ? 'Ausgeschaltet' : 'Off'
+        'color': '色彩',
+        'white': '白光',
+        'off': '关闭'
       };
       
       return translations[key] || key;
@@ -14835,7 +14843,7 @@ class PrismLedLightCard extends HTMLElement {
         const color = this.getDisplayColor();
         
         if(center) center.style.backgroundColor = color;
-        if(text) text.textContent = this.mode === 'color' ? this.localColor : (this.localTemp > 50 ? 'COOL' : 'WARM');
+        if(text) text.textContent = this.mode === 'color' ? this.localColor : (this.localTemp > 50 ? '偏冷' : '偏暖');
         if(text && this.mode === 'white') text.style.color = color;
         else if(text) text.style.color = '';
         
@@ -14880,7 +14888,7 @@ class PrismLedLightCard extends HTMLElement {
       // Render preview even if entity doesn't exist
       const state = this._entity ? this._entity.state : 'off';
       const isOn = state === 'on';
-      const name = this.config.name || (this._entity ? this._entity.attributes.friendly_name : null) || 'LED';
+      const name = this.config.name || (this._entity ? this._entity.attributes.friendly_name : null) || '灯光';
       const color = this.getDisplayColor();
       
       // Set defaults for preview
@@ -15083,7 +15091,7 @@ class PrismLedLightCard extends HTMLElement {
               <div class="wheel-center">
                   <div class="wheel-center-bg" id="wheel-center-color"></div>
                   <ha-icon icon="${this.mode === 'color' ? 'mdi:palette' : 'mdi:thermometer'}" class="wheel-icon" id="wheel-icon"></ha-icon>
-                  ${isOn ? `<span class="wheel-text" id="wheel-text">${this.mode === 'color' ? this.localColor : (this.localTemp > 50 ? 'COOL' : 'WARM')}</span>` : ''}
+                  ${isOn ? `<span class="wheel-text" id="wheel-text">${this.mode === 'color' ? this.localColor : (this.localTemp > 50 ? '偏冷' : '偏暖')}</span>` : ''}
               </div>
           </div>
           
@@ -15110,9 +15118,9 @@ class PrismLedLightCard extends HTMLElement {
   window.customCards = window.customCards || [];
   window.customCards.push({
     type: "prism-led-light",
-    name: "Prism LED Light",
+    name: "Prism 灯光（浅色）",
     preview: true,
-    description: "A glassmorphism light card with color wheel and inlet controls (light theme)"
+    description: "玻璃拟态灯光卡片：色轮与白平衡控制（浅色主题）"
   });
 
 })();
@@ -15172,38 +15180,38 @@ class PrismSidebarCard extends HTMLElement {
             schema: [
                 {
                     name: "width",
-                    label: "Sidebar width (optional, e.g. 350px)",
+                    label: "侧边栏宽度（可选，如 350px）",
                     selector: { text: {} }
                 },
                 // Clock Section
                 {
                     type: 'expandable',
                     name: '',
-                    title: '🕐 Clock',
+                    title: '🕐 时钟',
                     schema: [
                         {
                             name: "hide_clock",
-                            label: "Hide clock (time and date)",
+                            label: "隐藏时钟（时间与日期）",
                             selector: { boolean: {} }
                         },
                         {
                             name: "hide_time",
-                            label: "Hide time (show date only)",
+                            label: "隐藏时间（仅显示日期）",
                             selector: { boolean: {} }
                         },
                         {
                             name: "hide_date",
-                            label: "Hide date (show time only)",
+                            label: "隐藏日期（仅显示时间）",
                             selector: { boolean: {} }
                         },
                         {
                             name: "time_format",
-                            label: "Time format",
+                            label: "时间格式",
                             selector: { 
                                 select: { 
                                     options: [
-                                        { value: "24h", label: "24 hour (14:30)" },
-                                        { value: "12h", label: "12 hour (2:30 PM)" }
+                                        { value: "24h", label: "24 小时制（14:30）" },
+                                        { value: "12h", label: "12 小时制（下午 2:30）" }
                                     ]
                                 } 
                             },
@@ -15211,12 +15219,12 @@ class PrismSidebarCard extends HTMLElement {
                         },
                         {
                             name: "date_format",
-                            label: "Date format",
+                            label: "日期格式",
                             selector: { 
                                 select: { 
                                     options: [
-                                        { value: "full", label: "Wednesday, 5. Mar" },
-                                        { value: "short", label: "Wed, 5. Mar" },
+                                        { value: "full", label: "星期三，3月5日" },
+                                        { value: "short", label: "周三，3月5日" },
                                         { value: "numeric", label: "05.03.2026" },
                                         { value: "numeric_us", label: "03/05/2026" },
                                         { value: "iso", label: "2026-03-05" }
@@ -15231,37 +15239,37 @@ class PrismSidebarCard extends HTMLElement {
                 {
                     type: 'expandable',
                     name: '',
-                    title: '📷 Camera',
+                    title: '📷 摄像头',
                     schema: [
                         {
                             name: "camera_entity",
-                            label: "Camera entity",
+                            label: "摄像头实体",
                             selector: { entity: { domain: "camera" } }
                         },
                         {
                             name: "camera_entity_2",
-                            label: "Camera entity 2",
+                            label: "摄像头实体 2",
                             selector: { entity: { domain: "camera" } }
                         },
                         {
                             name: "camera_entity_3",
-                            label: "Camera entity 3",
+                            label: "摄像头实体 3",
                             selector: { entity: { domain: "camera" } }
                         },
                         {
                             name: "rotation_interval",
-                            label: "Rotation interval",
+                            label: "轮播间隔",
                             selector: { number: { min: 3, max: 60, step: 1, unit_of_measurement: "s" } },
                             default: 10
                         },
                         {
                             name: "camera_live_stream",
-                            label: "Use live stream (instead of snapshot)",
+                            label: "使用实时画面（替代抓拍）",
                             selector: { boolean: {} }
                         },
                         {
                             name: "camera_refresh_interval",
-                            label: "Snapshot refresh interval (only for snapshot mode)",
+                            label: "抓拍刷新间隔（仅抓拍模式）",
                             selector: { number: { min: 1, max: 30, step: 1, unit_of_measurement: "s" } },
                             default: 5
                         }
@@ -15271,21 +15279,21 @@ class PrismSidebarCard extends HTMLElement {
                 {
                     type: 'expandable',
                     name: '',
-                    title: '📅 Calendar',
+                    title: '📅 日历',
                     schema: [
                         {
                             name: "calendar_entity",
-                            label: "Calendar entity",
+                            label: "日历实体",
                             selector: { entity: { domain: "calendar" } }
                         },
                         {
                             name: "use_custom_popup_calendar",
-                            label: "Use Custom Popup",
+                            label: "使用自定义弹窗",
                             selector: { boolean: {} }
                         },
                         {
                             name: "popup_cards_calendar",
-                            label: "Custom Popup Cards (YAML - array of card configs)",
+                            label: "自定义弹窗卡片（YAML，卡片配置数组）",
                             selector: { object: {} }
                         }
                     ]
@@ -15294,43 +15302,43 @@ class PrismSidebarCard extends HTMLElement {
                 {
                     type: 'expandable',
                     name: '',
-                    title: '🌤️ Weather',
+                    title: '🌤️ 天气',
                     schema: [
                         {
                             name: "temperature_entity",
-                            label: "Temperature entity",
+                            label: "温度实体",
                             selector: { entity: { domain: "sensor" } }
                         },
                         {
                             name: "temperature_title",
-                            label: "Temperature section title",
+                            label: "温度区标题",
                             selector: { text: {} }
                         },
                         {
                             name: "weather_entity",
-                            label: "Weather entity",
+                            label: "天气实体",
                             selector: { entity: { domain: "weather" } }
                         },
                         {
                             name: "forecast_days",
-                            label: "Forecast days",
+                            label: "预报天数",
                             selector: { number: { min: 1, max: 7, step: 1, unit_of_measurement: "days" } },
                             default: 3
                         },
                         {
                             name: "graph_hours",
-                            label: "Graph hours to show (requires mini-graph-card from HACS)",
+                            label: "趋势图显示小时数（需 HACS 的 mini-graph-card）",
                             selector: { number: { min: 1, max: 168, step: 1, unit_of_measurement: "h" } },
                             default: 24
                         },
                         {
                             name: "use_custom_popup_weather",
-                            label: "Use Custom Popup",
+                            label: "使用自定义弹窗",
                             selector: { boolean: {} }
                         },
                         {
                             name: "popup_cards_weather",
-                            label: "Custom Popup Cards (YAML - array of card configs)",
+                            label: "自定义弹窗卡片（YAML，卡片配置数组）",
                             selector: { object: {} }
                         }
                     ]
@@ -15339,31 +15347,31 @@ class PrismSidebarCard extends HTMLElement {
                 {
                     type: 'expandable',
                     name: '',
-                    title: '⚡ Energy',
+                    title: '⚡ 能源',
                     schema: [
                         {
                             name: "grid_entity",
-                            label: "Grid entity",
+                            label: "电网实体",
                             selector: { entity: {} }
                         },
                         {
                             name: "solar_entity",
-                            label: "Solar entity",
+                            label: "光伏实体",
                             selector: { entity: {} }
                         },
                         {
                             name: "home_entity",
-                            label: "Home entity",
+                            label: "家庭用电实体",
                             selector: { entity: {} }
                         },
                         {
                             name: "use_custom_popup_energy",
-                            label: "Use Custom Popup",
+                            label: "使用自定义弹窗",
                             selector: { boolean: {} }
                         },
                         {
                             name: "popup_cards_energy",
-                            label: "Custom Popup Cards (YAML - array of card configs)",
+                            label: "自定义弹窗卡片（YAML，卡片配置数组）",
                             selector: { object: {} }
                         }
                     ]
@@ -15372,21 +15380,21 @@ class PrismSidebarCard extends HTMLElement {
                 {
                     type: 'expandable',
                     name: '',
-                    title: '🎴 Custom Card',
+                    title: '🎴 自定义卡片',
                     schema: [
                         {
                             name: "custom_card",
-                            label: "Custom card config (YAML)",
+                            label: "自定义卡片配置（YAML）",
                             selector: { object: {} }
                         },
                         {
                             name: "use_custom_popup_card",
-                            label: "Use Custom Popup (opens popup when clicked)",
+                            label: "使用自定义弹窗（点击时打开弹窗）",
                             selector: { boolean: {} }
                         },
                         {
                             name: "popup_cards_custom",
-                            label: "Custom Popup Cards (YAML - array of card configs)",
+                            label: "自定义弹窗卡片（YAML，卡片配置数组）",
                             selector: { object: {} }
                         }
                     ]
@@ -15409,7 +15417,7 @@ class PrismSidebarCard extends HTMLElement {
         this.solarEntity = this.config.solar_entity || 'sensor.example';
         this.homeEntity = this.config.home_entity || 'sensor.example';
         this.calendarEntity = this.config.calendar_entity || 'calendar.example';
-        this.temperatureTitle = this.config.temperature_title || 'Outdoor';
+        this.temperatureTitle = this.config.temperature_title || '室外';
         this.customCardConfig = this.config.custom_card || null;
         
         // Custom Popup Configs
@@ -15632,7 +15640,7 @@ class PrismSidebarCard extends HTMLElement {
         if (!slot) return;
         
         // Show loading state
-        slot.innerHTML = '<div style="padding: 20px; color: rgba(255,255,255,0.5); text-align: center; font-size: 12px;">Loading...</div>';
+        slot.innerHTML = '<div style="padding: 20px; color: rgba(255,255,255,0.5); text-align: center; font-size: 12px;">加载中…</div>';
         
         const card = await this._createCustomCard();
         if (card) {
@@ -15640,7 +15648,7 @@ class PrismSidebarCard extends HTMLElement {
             this._customCardElement = card;
             slot.appendChild(card);
         } else {
-            slot.innerHTML = '<div style="padding: 20px; color: rgba(255,255,255,0.4); text-align: center; font-size: 12px;">Could not load card</div>';
+            slot.innerHTML = '<div style="padding: 20px; color: rgba(255,255,255,0.4); text-align: center; font-size: 12px;">无法加载卡片</div>';
         }
     }
     
@@ -15843,7 +15851,7 @@ class PrismSidebarCard extends HTMLElement {
         if (camNameEl && cameraState) {
             camNameEl.textContent = cameraState.attributes.friendly_name || cameraEntity.split('.')[1];
         } else if (camNameEl) {
-            camNameEl.textContent = cameraEntity.split('.')[1] || 'Camera';
+            camNameEl.textContent = cameraEntity.split('.')[1] || '摄像头';
         }
     }
 
@@ -16128,11 +16136,11 @@ class PrismSidebarCard extends HTMLElement {
                     console.log('[Prism Sidebar] Forecast timeout - still no data');
                     forecastGridEl.innerHTML = `
                         <div style="grid-column: 1 / -1; text-align: center; color: rgba(255,255,255,0.5); padding: 20px;">
-                            <div style="font-size: 12px; margin-bottom: 8px;">Forecast not available</div>
+                            <div style="font-size: 12px; margin-bottom: 8px;">暂无天气预报</div>
                             <div style="font-size: 10px; color: rgba(255,255,255,0.3);">
                                 ${this.weatherEntity}<br>
-                                <small>Please use a weather integration that supports forecast<br>
-                                (e.g. Open-Meteo, Met.no, or update OpenWeatherMap)</small>
+                                <small>请使用支持天气预报的天气集成<br>
+                                （如 Open-Meteo、Met.no，或更新 OpenWeatherMap）</small>
                             </div>
                         </div>
                     `;
@@ -16227,7 +16235,7 @@ class PrismSidebarCard extends HTMLElement {
         const homeState = this._hass?.states[this.homeEntity];
 
         const cameraImage = cameraState?.attributes?.entity_picture || 'https://images.unsplash.com/photo-1558435186-d31d1eb6fa3c?q=80&w=600&auto=format&fit=crop';
-        const cameraName = cameraState?.attributes?.friendly_name || cameraEntity.split('.')[1] || 'Camera';
+        const cameraName = cameraState?.attributes?.friendly_name || cameraEntity.split('.')[1] || '摄像头';
         const currentTemp = temperatureState?.state || '0';
         const calendarTitle = calendarState?.attributes?.message || this._t('no_events');
         const calendarSub = calendarState?.attributes?.all_day ? this._t('all_day') : 
@@ -17542,7 +17550,7 @@ class PrismSidebarCard extends HTMLElement {
                 <div class="camera-overlay"></div>
                 ${this.cameraLiveStream ? `
                 <div class="live-badge">
-                    <div class="pulse"></div> LIVE
+                    <div class="pulse"></div> 实时
                 </div>
                 ` : ''}
                 <div class="cam-name" id="cam-name">${cameraName}</div>
@@ -17554,7 +17562,7 @@ class PrismSidebarCard extends HTMLElement {
             <div class="clock-box">
                 <div class="clock-glow"></div>
                 ${!this.hideTime ? `<div class="clock-time" id="clock-time">08:12</div>` : ''}
-                ${!this.hideDate ? `<div class="clock-date" id="clock-date">Wednesday, 24. Dec</div>` : ''}
+                ${!this.hideDate ? `<div class="clock-date" id="clock-date">12月24日 星期三</div>` : ''}
             </div>
             ` : ''}
 
@@ -17602,7 +17610,7 @@ class PrismSidebarCard extends HTMLElement {
                         <ha-icon class="flow-icon" icon="mdi:transmission-tower"></ha-icon>
                     </div>
                     <span class="flow-val" id="val-grid">${gridValue}</span>
-                    <span class="flow-label">Grid</span>
+                    <span class="flow-label">电网</span>
                     <div class="glow-line"></div>
                 </div>
                 <div class="energy-flow-item solar" id="energy-solar">
@@ -17610,7 +17618,7 @@ class PrismSidebarCard extends HTMLElement {
                         <ha-icon class="flow-icon" icon="mdi:solar-power-variant"></ha-icon>
                     </div>
                     <span class="flow-val" id="val-solar">${solarValue}</span>
-                    <span class="flow-label">Solar</span>
+                    <span class="flow-label">光伏</span>
                     <div class="glow-line"></div>
                 </div>
                 <div class="energy-flow-item home" id="energy-home">
@@ -17618,7 +17626,7 @@ class PrismSidebarCard extends HTMLElement {
                         <ha-icon class="flow-icon" icon="mdi:home-lightning-bolt"></ha-icon>
                     </div>
                     <span class="flow-val" id="val-home">${homeValue}</span>
-                    <span class="flow-label">Home</span>
+                    <span class="flow-label">家庭</span>
                     <div class="glow-line"></div>
                 </div>
             </div>
@@ -17663,8 +17671,8 @@ class PrismSidebarCard extends HTMLElement {
             miniGraphSlot.innerHTML = `
                 <div style="text-align: center; padding: 20px; color: rgba(255,255,255,0.5); font-size: 12px;">
                     <ha-icon icon="mdi:alert-circle-outline" style="margin-bottom: 8px;"></ha-icon>
-                    <div>mini-graph-card nicht installiert</div>
-                    <div style="font-size: 10px; margin-top: 4px;">Installiere es über HACS</div>
+                    <div>未安装 mini-graph-card</div>
+                    <div style="font-size: 10px; margin-top: 4px;">请通过 HACS 安装</div>
                 </div>
             `;
         }
@@ -17842,7 +17850,7 @@ class PrismSidebarCard extends HTMLElement {
             <div class="popup">
                 <div class="popup-header">
                     <ha-icon icon="mdi:calendar" style="--mdc-icon-size: 24px; color: #3b82f6;"></ha-icon>
-                    <span>Kommende Termine</span>
+                    <span>即将到来的日程</span>
                     <button class="popup-close">
                         <ha-icon icon="mdi:close" style="--mdc-icon-size: 20px;"></ha-icon>
                     </button>
@@ -17851,7 +17859,7 @@ class PrismSidebarCard extends HTMLElement {
                     ${upcomingEvents.length === 0 ? `
                         <div class="calendar-no-events">
                             <ha-icon icon="mdi:calendar-blank" style="--mdc-icon-size: 48px; color: rgba(255,255,255,0.2);"></ha-icon>
-                            <span>Keine Termine</span>
+                            <span>暂无日程</span>
                         </div>
                     ` : upcomingEvents.map(event => {
                         const start = new Date(event.start.dateTime || event.start.date);
@@ -18078,19 +18086,19 @@ class PrismSidebarCard extends HTMLElement {
         
         // Condition translation
         const conditionNames = {
-            'sunny': 'Sonnig',
-            'partlycloudy': 'Teilweise bewölkt',
-            'cloudy': 'Bewölkt',
-            'rainy': 'Regnerisch',
-            'snowy': 'Schnee',
-            'pouring': 'Starkregen',
-            'lightning': 'Gewitter',
-            'fog': 'Nebel',
-            'windy': 'Windig',
-            'clear-night': 'Klare Nacht',
-            'lightning-rainy': 'Gewitter mit Regen',
-            'hail': 'Hagel',
-            'exceptional': 'Außergewöhnlich'
+            'sunny': '晴',
+            'partlycloudy': '局部多云',
+            'cloudy': '多云',
+            'rainy': '有雨',
+            'snowy': '有雪',
+            'pouring': '大雨',
+            'lightning': '雷雨',
+            'fog': '雾',
+            'windy': '大风',
+            'clear-night': '晴夜',
+            'lightning-rainy': '雷阵雨',
+            'hail': '冰雹',
+            'exceptional': '极端天气'
         };
         
         const mainIcon = iconMap[condition] || 'mdi:weather-cloudy';
@@ -18109,7 +18117,7 @@ class PrismSidebarCard extends HTMLElement {
             <div class="popup">
                 <div class="popup-header">
                     <ha-icon icon="mdi:weather-partly-cloudy" style="--mdc-icon-size: 24px; color: #f59e0b;"></ha-icon>
-                    <span>Wetter</span>
+                    <span>天气</span>
                     <button class="popup-close">
                         <ha-icon icon="mdi:close" style="--mdc-icon-size: 20px;"></ha-icon>
                     </button>
@@ -18149,14 +18157,14 @@ class PrismSidebarCard extends HTMLElement {
                     ` : `
                         <div class="calendar-no-events">
                             <ha-icon icon="mdi:weather-cloudy-alert" style="--mdc-icon-size: 48px; color: rgba(255,255,255,0.2);"></ha-icon>
-                            <span>Keine Vorhersage verfügbar</span>
+                            <span>暂无天气预报</span>
                         </div>
                     `}
                 </div>
                 <div class="popup-footer">
                     <button class="popup-more-info-btn">
                         <ha-icon icon="mdi:open-in-new" style="--mdc-icon-size: 16px;"></ha-icon>
-                        Mehr Details
+                        更多详情
                     </button>
                 </div>
             </div>
@@ -18484,7 +18492,7 @@ class PrismSidebarCard extends HTMLElement {
                 </div>
                 <div class="prism-custom-popup-content">
                     <div class="prism-custom-popup-cards">
-                        <div class="prism-custom-popup-loading">Loading cards...</div>
+                        <div class="prism-custom-popup-loading">正在加载卡片…</div>
                     </div>
                 </div>
             </div>
@@ -18590,7 +18598,7 @@ class PrismSidebarCard extends HTMLElement {
     // Render custom cards in popup using HA's official card helpers (like prism-button)
     async _renderCustomPopupCards(container, cardConfigs) {
         if (!cardConfigs || cardConfigs.length === 0) {
-            container.innerHTML = '<div class="prism-custom-popup-error">No cards configured</div>';
+            container.innerHTML = '<div class="prism-custom-popup-error">未配置卡片</div>';
             return;
         }
         
@@ -18639,20 +18647,21 @@ class PrismSidebarCard extends HTMLElement {
                 console.error('Prism Sidebar Custom Popup: Failed to create card', cardConfig, e);
                 const errorDiv = document.createElement('div');
                 errorDiv.className = 'prism-custom-popup-error';
-                errorDiv.textContent = `Failed to load card: ${cardConfig.type || 'unknown'}`;
+                errorDiv.textContent = `加载卡片失败：${cardConfig.type || '未知'}`;
                 container.appendChild(errorDiv);
             }
         }
         
         // If no cards were added, show message
         if (container.children.length === 0) {
-            container.innerHTML = '<div class="prism-custom-popup-error">No cards could be loaded</div>';
+            container.innerHTML = '<div class="prism-custom-popup-error">无法加载卡片</div>';
         }
     }
 
     // Get locale for date/time formatting based on HA language
     _getLocale() {
         const lang = this._hass?.language || this._hass?.locale?.language || 'en';
+        if (lang.startsWith('zh')) return 'zh-CN';
         return lang.startsWith('de') ? 'de-DE' : 'en-US';
     }
 
@@ -18662,14 +18671,14 @@ class PrismSidebarCard extends HTMLElement {
         const isGerman = lang.startsWith('de');
         
         const translations = {
-            'all_day': isGerman ? 'Ganztägig' : 'All day',
-            'no_events': isGerman ? 'Keine Termine' : 'No events',
-            'today': isGerman ? 'Heute' : 'Today',
-            'tomorrow': isGerman ? 'Morgen' : 'Tomorrow',
-            'untitled': isGerman ? 'Ohne Titel' : 'Untitled',
-            'no_event': isGerman ? 'Kein Termin' : 'No event',
-            'show_all_events': isGerman ? 'Alle Termine anzeigen' : 'Show all events',
-            'forecast': isGerman ? 'Vorhersage' : 'Forecast'
+            'all_day': '全天',
+            'no_events': '暂无日程',
+            'today': '今天',
+            'tomorrow': '明天',
+            'untitled': '未命名',
+            'no_event': '暂无日程',
+            'show_all_events': '显示全部日程',
+            'forecast': '天气预报'
         };
         
         return translations[key] || key;
@@ -18755,11 +18764,10 @@ customElements.define('prism-sidebar', PrismSidebarCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
     type: "prism-sidebar",
-    name: "Prism Sidebar",
+    name: "Prism 侧边栏",
     preview: true,
-    description: "Full height sidebar with clock, camera, weather and energy stats"
+    description: "全高侧边栏：时钟、摄像头、天气与能源统计"
 });
-
 
 })();
 
@@ -18818,38 +18826,38 @@ class PrismSidebarLightCard extends HTMLElement {
             schema: [
                 {
                     name: "width",
-                    label: "Sidebar width (optional, e.g. 350px)",
+                    label: "侧边栏宽度（可选，如 350px）",
                     selector: { text: {} }
                 },
                 // Clock Section
                 {
                     type: 'expandable',
                     name: '',
-                    title: '🕐 Clock',
+                    title: '🕐 时钟',
                     schema: [
                         {
                             name: "hide_clock",
-                            label: "Hide clock (time and date)",
+                            label: "隐藏时钟（时间与日期）",
                             selector: { boolean: {} }
                         },
                         {
                             name: "hide_time",
-                            label: "Hide time (show date only)",
+                            label: "隐藏时间（仅显示日期）",
                             selector: { boolean: {} }
                         },
                         {
                             name: "hide_date",
-                            label: "Hide date (show time only)",
+                            label: "隐藏日期（仅显示时间）",
                             selector: { boolean: {} }
                         },
                         {
                             name: "time_format",
-                            label: "Time format",
+                            label: "时间格式",
                             selector: { 
                                 select: { 
                                     options: [
-                                        { value: "24h", label: "24 hour (14:30)" },
-                                        { value: "12h", label: "12 hour (2:30 PM)" }
+                                        { value: "24h", label: "24 小时制（14:30）" },
+                                        { value: "12h", label: "12 小时制（下午 2:30）" }
                                     ]
                                 } 
                             },
@@ -18857,12 +18865,12 @@ class PrismSidebarLightCard extends HTMLElement {
                         },
                         {
                             name: "date_format",
-                            label: "Date format",
+                            label: "日期格式",
                             selector: { 
                                 select: { 
                                     options: [
-                                        { value: "full", label: "Wednesday, 5. Mar" },
-                                        { value: "short", label: "Wed, 5. Mar" },
+                                        { value: "full", label: "星期三，3月5日" },
+                                        { value: "short", label: "周三，3月5日" },
                                         { value: "numeric", label: "05.03.2026" },
                                         { value: "numeric_us", label: "03/05/2026" },
                                         { value: "iso", label: "2026-03-05" }
@@ -18877,37 +18885,37 @@ class PrismSidebarLightCard extends HTMLElement {
                 {
                     type: 'expandable',
                     name: '',
-                    title: '📷 Camera',
+                    title: '📷 摄像头',
                     schema: [
                         {
                             name: "camera_entity",
-                            label: "Camera entity",
+                            label: "摄像头实体",
                             selector: { entity: { domain: "camera" } }
                         },
                         {
                             name: "camera_entity_2",
-                            label: "Camera entity 2",
+                            label: "摄像头实体 2",
                             selector: { entity: { domain: "camera" } }
                         },
                         {
                             name: "camera_entity_3",
-                            label: "Camera entity 3",
+                            label: "摄像头实体 3",
                             selector: { entity: { domain: "camera" } }
                         },
                         {
                             name: "rotation_interval",
-                            label: "Rotation interval",
+                            label: "轮播间隔",
                             selector: { number: { min: 3, max: 60, step: 1, unit_of_measurement: "s" } },
                             default: 10
                         },
                         {
                             name: "camera_live_stream",
-                            label: "Use live stream (instead of snapshot)",
+                            label: "使用实时画面（替代抓拍）",
                             selector: { boolean: {} }
                         },
                         {
                             name: "camera_refresh_interval",
-                            label: "Snapshot refresh interval (only for snapshot mode)",
+                            label: "抓拍刷新间隔（仅抓拍模式）",
                             selector: { number: { min: 1, max: 30, step: 1, unit_of_measurement: "s" } },
                             default: 5
                         }
@@ -18917,21 +18925,21 @@ class PrismSidebarLightCard extends HTMLElement {
                 {
                     type: 'expandable',
                     name: '',
-                    title: '📅 Calendar',
+                    title: '📅 日历',
                     schema: [
                         {
                             name: "calendar_entity",
-                            label: "Calendar entity",
+                            label: "日历实体",
                             selector: { entity: { domain: "calendar" } }
                         },
                         {
                             name: "use_custom_popup_calendar",
-                            label: "Use Custom Popup",
+                            label: "使用自定义弹窗",
                             selector: { boolean: {} }
                         },
                         {
                             name: "popup_cards_calendar",
-                            label: "Custom Popup Cards (YAML - array of card configs)",
+                            label: "自定义弹窗卡片（YAML，卡片配置数组）",
                             selector: { object: {} }
                         }
                     ]
@@ -18940,43 +18948,43 @@ class PrismSidebarLightCard extends HTMLElement {
                 {
                     type: 'expandable',
                     name: '',
-                    title: '🌤️ Weather',
+                    title: '🌤️ 天气',
                     schema: [
                         {
                             name: "temperature_entity",
-                            label: "Temperature entity",
+                            label: "温度实体",
                             selector: { entity: { domain: "sensor" } }
                         },
                         {
                             name: "temperature_title",
-                            label: "Temperature section title",
+                            label: "温度区标题",
                             selector: { text: {} }
                         },
                         {
                             name: "weather_entity",
-                            label: "Weather entity",
+                            label: "天气实体",
                             selector: { entity: { domain: "weather" } }
                         },
                         {
                             name: "forecast_days",
-                            label: "Forecast days",
+                            label: "预报天数",
                             selector: { number: { min: 1, max: 7, step: 1, unit_of_measurement: "days" } },
                             default: 3
                         },
                         {
                             name: "graph_hours",
-                            label: "Graph hours to show (requires mini-graph-card from HACS)",
+                            label: "趋势图显示小时数（需 HACS 的 mini-graph-card）",
                             selector: { number: { min: 1, max: 168, step: 1, unit_of_measurement: "h" } },
                             default: 24
                         },
                         {
                             name: "use_custom_popup_weather",
-                            label: "Use Custom Popup",
+                            label: "使用自定义弹窗",
                             selector: { boolean: {} }
                         },
                         {
                             name: "popup_cards_weather",
-                            label: "Custom Popup Cards (YAML - array of card configs)",
+                            label: "自定义弹窗卡片（YAML，卡片配置数组）",
                             selector: { object: {} }
                         }
                     ]
@@ -18985,31 +18993,31 @@ class PrismSidebarLightCard extends HTMLElement {
                 {
                     type: 'expandable',
                     name: '',
-                    title: '⚡ Energy',
+                    title: '⚡ 能源',
                     schema: [
                         {
                             name: "grid_entity",
-                            label: "Grid entity",
+                            label: "电网实体",
                             selector: { entity: {} }
                         },
                         {
                             name: "solar_entity",
-                            label: "Solar entity",
+                            label: "光伏实体",
                             selector: { entity: {} }
                         },
                         {
                             name: "home_entity",
-                            label: "Home entity",
+                            label: "家庭用电实体",
                             selector: { entity: {} }
                         },
                         {
                             name: "use_custom_popup_energy",
-                            label: "Use Custom Popup",
+                            label: "使用自定义弹窗",
                             selector: { boolean: {} }
                         },
                         {
                             name: "popup_cards_energy",
-                            label: "Custom Popup Cards (YAML - array of card configs)",
+                            label: "自定义弹窗卡片（YAML，卡片配置数组）",
                             selector: { object: {} }
                         }
                     ]
@@ -19018,21 +19026,21 @@ class PrismSidebarLightCard extends HTMLElement {
                 {
                     type: 'expandable',
                     name: '',
-                    title: '🎴 Custom Card',
+                    title: '🎴 自定义卡片',
                     schema: [
                         {
                             name: "custom_card",
-                            label: "Custom card config (YAML)",
+                            label: "自定义卡片配置（YAML）",
                             selector: { object: {} }
                         },
                         {
                             name: "use_custom_popup_card",
-                            label: "Use Custom Popup (opens popup when clicked)",
+                            label: "使用自定义弹窗（点击时打开弹窗）",
                             selector: { boolean: {} }
                         },
                         {
                             name: "popup_cards_custom",
-                            label: "Custom Popup Cards (YAML - array of card configs)",
+                            label: "自定义弹窗卡片（YAML，卡片配置数组）",
                             selector: { object: {} }
                         }
                     ]
@@ -19055,7 +19063,7 @@ class PrismSidebarLightCard extends HTMLElement {
         this.solarEntity = this.config.solar_entity || 'sensor.example';
         this.homeEntity = this.config.home_entity || 'sensor.example';
         this.calendarEntity = this.config.calendar_entity || 'calendar.example';
-        this.temperatureTitle = this.config.temperature_title || 'Outdoor';
+        this.temperatureTitle = this.config.temperature_title || '室外';
         this.customCardConfig = this.config.custom_card || null;
         
         // Custom Popup Configs
@@ -19294,8 +19302,8 @@ class PrismSidebarLightCard extends HTMLElement {
             miniGraphSlot.innerHTML = `
                 <div style="text-align: center; padding: 20px; color: rgba(0,0,0,0.5); font-size: 12px;">
                     <ha-icon icon="mdi:alert-circle-outline" style="margin-bottom: 8px;"></ha-icon>
-                    <div>mini-graph-card nicht installiert</div>
-                    <div style="font-size: 10px; margin-top: 4px;">Installiere es über HACS</div>
+                    <div>未安装 mini-graph-card</div>
+                    <div style="font-size: 10px; margin-top: 4px;">请通过 HACS 安装</div>
                 </div>
             `;
         }
@@ -19401,7 +19409,7 @@ class PrismSidebarLightCard extends HTMLElement {
         if (!slot) return;
         
         // Show loading state
-        slot.innerHTML = '<div style="padding: 20px; color: rgba(0,0,0,0.4); text-align: center; font-size: 12px;">Loading...</div>';
+        slot.innerHTML = '<div style="padding: 20px; color: rgba(0,0,0,0.4); text-align: center; font-size: 12px;">加载中…</div>';
         
         const card = await this._createCustomCard();
         if (card) {
@@ -19409,7 +19417,7 @@ class PrismSidebarLightCard extends HTMLElement {
             this._customCardElement = card;
             slot.appendChild(card);
         } else {
-            slot.innerHTML = '<div style="padding: 20px; color: rgba(0,0,0,0.3); text-align: center; font-size: 12px;">Could not load card</div>';
+            slot.innerHTML = '<div style="padding: 20px; color: rgba(0,0,0,0.3); text-align: center; font-size: 12px;">无法加载卡片</div>';
         }
     }
 
@@ -19539,7 +19547,7 @@ class PrismSidebarLightCard extends HTMLElement {
         if (camNameEl && cameraState) {
             camNameEl.textContent = cameraState.attributes.friendly_name || cameraEntity.split('.')[1];
         } else if (camNameEl) {
-            camNameEl.textContent = cameraEntity.split('.')[1] || 'Camera';
+            camNameEl.textContent = cameraEntity.split('.')[1] || '摄像头';
         }
     }
 
@@ -19824,11 +19832,11 @@ class PrismSidebarLightCard extends HTMLElement {
                     console.log('[Prism Sidebar Light] Forecast timeout - still no data');
                     forecastGridEl.innerHTML = `
                         <div style="grid-column: 1 / -1; text-align: center; color: rgba(0,0,0,0.5); padding: 20px;">
-                            <div style="font-size: 12px; margin-bottom: 8px;">Forecast not available</div>
+                            <div style="font-size: 12px; margin-bottom: 8px;">暂无天气预报</div>
                             <div style="font-size: 10px; color: rgba(0,0,0,0.3);">
                                 ${this.weatherEntity}<br>
-                                <small>Please use a weather integration that supports forecast<br>
-                                (e.g. Open-Meteo, Met.no, or update OpenWeatherMap)</small>
+                                <small>请使用支持天气预报的天气集成<br>
+                                （如 Open-Meteo、Met.no，或更新 OpenWeatherMap）</small>
                             </div>
                         </div>
                     `;
@@ -19922,7 +19930,7 @@ class PrismSidebarLightCard extends HTMLElement {
         const homeState = this._hass?.states[this.homeEntity];
 
         const cameraImage = cameraState?.attributes?.entity_picture || 'https://images.unsplash.com/photo-1558435186-d31d1eb6fa3c?q=80&w=600&auto=format&fit=crop';
-        const cameraName = cameraState?.attributes?.friendly_name || cameraEntity.split('.')[1] || 'Camera';
+        const cameraName = cameraState?.attributes?.friendly_name || cameraEntity.split('.')[1] || '摄像头';
         const currentTemp = temperatureState?.state || '0';
         const calendarTitle = calendarState?.attributes?.message || this._t('no_events');
         const calendarSub = calendarState?.attributes?.all_day ? this._t('all_day') : 
@@ -20975,7 +20983,7 @@ class PrismSidebarLightCard extends HTMLElement {
                 <div class="camera-overlay"></div>
                 ${this.cameraLiveStream ? `
                 <div class="live-badge">
-                    <div class="pulse"></div> LIVE
+                    <div class="pulse"></div> 实时
                 </div>
                 ` : ''}
                 <div class="cam-name" id="cam-name">${cameraName}</div>
@@ -20987,7 +20995,7 @@ class PrismSidebarLightCard extends HTMLElement {
             <div class="clock-box">
                 <div class="clock-glow"></div>
                 ${!this.hideTime ? `<div class="clock-time" id="clock-time">08:12</div>` : ''}
-                ${!this.hideDate ? `<div class="clock-date" id="clock-date">Wednesday, 24. Dec</div>` : ''}
+                ${!this.hideDate ? `<div class="clock-date" id="clock-date">12月24日 星期三</div>` : ''}
             </div>
             ` : ''}
 
@@ -21035,7 +21043,7 @@ class PrismSidebarLightCard extends HTMLElement {
                         <ha-icon class="flow-icon" icon="mdi:transmission-tower"></ha-icon>
                     </div>
                     <span class="flow-val" id="val-grid">${gridValue}</span>
-                    <span class="flow-label">Grid</span>
+                    <span class="flow-label">电网</span>
                     <div class="glow-line"></div>
                 </div>
                 <div class="energy-flow-item solar" id="energy-solar">
@@ -21043,7 +21051,7 @@ class PrismSidebarLightCard extends HTMLElement {
                         <ha-icon class="flow-icon" icon="mdi:solar-power-variant"></ha-icon>
                     </div>
                     <span class="flow-val" id="val-solar">${solarValue}</span>
-                    <span class="flow-label">Solar</span>
+                    <span class="flow-label">光伏</span>
                     <div class="glow-line"></div>
                 </div>
                 <div class="energy-flow-item home" id="energy-home">
@@ -21051,7 +21059,7 @@ class PrismSidebarLightCard extends HTMLElement {
                         <ha-icon class="flow-icon" icon="mdi:home-lightning-bolt"></ha-icon>
                     </div>
                     <span class="flow-val" id="val-home">${homeValue}</span>
-                    <span class="flow-label">Home</span>
+                    <span class="flow-label">家庭</span>
                     <div class="glow-line"></div>
                 </div>
             </div>
@@ -21190,7 +21198,7 @@ class PrismSidebarLightCard extends HTMLElement {
             <div class="calendar-popup">
                 <div class="calendar-popup-header">
                     <ha-icon icon="mdi:calendar" style="--mdc-icon-size: 24px; color: #3b82f6;"></ha-icon>
-                    <span>Kommende Termine</span>
+                    <span>即将到来的日程</span>
                     <button class="calendar-popup-close">
                         <ha-icon icon="mdi:close" style="--mdc-icon-size: 20px;"></ha-icon>
                     </button>
@@ -21199,7 +21207,7 @@ class PrismSidebarLightCard extends HTMLElement {
                     ${upcomingEvents.length === 0 ? `
                         <div class="calendar-no-events">
                             <ha-icon icon="mdi:calendar-blank" style="--mdc-icon-size: 48px; color: rgba(0,0,0,0.2);"></ha-icon>
-                            <span>Keine Termine</span>
+                            <span>暂无日程</span>
                         </div>
                     ` : upcomingEvents.map(event => {
                         const start = new Date(event.start.dateTime || event.start.date);
@@ -21601,19 +21609,19 @@ class PrismSidebarLightCard extends HTMLElement {
         
         // Condition translation
         const conditionNames = {
-            'sunny': 'Sonnig',
-            'partlycloudy': 'Teilweise bewölkt',
-            'cloudy': 'Bewölkt',
-            'rainy': 'Regnerisch',
-            'snowy': 'Schnee',
-            'pouring': 'Starkregen',
-            'lightning': 'Gewitter',
-            'fog': 'Nebel',
-            'windy': 'Windig',
-            'clear-night': 'Klare Nacht',
-            'lightning-rainy': 'Gewitter mit Regen',
-            'hail': 'Hagel',
-            'exceptional': 'Außergewöhnlich'
+            'sunny': '晴',
+            'partlycloudy': '局部多云',
+            'cloudy': '多云',
+            'rainy': '有雨',
+            'snowy': '有雪',
+            'pouring': '大雨',
+            'lightning': '雷雨',
+            'fog': '雾',
+            'windy': '大风',
+            'clear-night': '晴夜',
+            'lightning-rainy': '雷阵雨',
+            'hail': '冰雹',
+            'exceptional': '极端天气'
         };
         
         const mainIcon = iconMap[condition] || 'mdi:weather-cloudy';
@@ -21632,7 +21640,7 @@ class PrismSidebarLightCard extends HTMLElement {
             <div class="weather-popup">
                 <div class="weather-popup-header">
                     <ha-icon icon="mdi:weather-partly-cloudy" style="--mdc-icon-size: 24px; color: #f59e0b;"></ha-icon>
-                    <span>Wetter</span>
+                    <span>天气</span>
                     <button class="weather-popup-close">
                         <ha-icon icon="mdi:close" style="--mdc-icon-size: 20px;"></ha-icon>
                     </button>
@@ -21672,14 +21680,14 @@ class PrismSidebarLightCard extends HTMLElement {
                     ` : `
                         <div class="weather-no-forecast">
                             <ha-icon icon="mdi:weather-cloudy-alert" style="--mdc-icon-size: 48px; color: rgba(0,0,0,0.2);"></ha-icon>
-                            <span>Keine Vorhersage verfügbar</span>
+                            <span>暂无天气预报</span>
                         </div>
                     `}
                 </div>
                 <div class="weather-popup-footer">
                     <button class="weather-more-info-btn">
                         <ha-icon icon="mdi:open-in-new" style="--mdc-icon-size: 16px;"></ha-icon>
-                        Mehr Details
+                        更多详情
                     </button>
                 </div>
             </div>
@@ -22095,7 +22103,7 @@ class PrismSidebarLightCard extends HTMLElement {
                 </div>
                 <div class="prism-custom-popup-content">
                     <div class="prism-custom-popup-cards">
-                        <div class="prism-custom-popup-loading">Loading cards...</div>
+                        <div class="prism-custom-popup-loading">正在加载卡片…</div>
                     </div>
                 </div>
             </div>
@@ -22201,7 +22209,7 @@ class PrismSidebarLightCard extends HTMLElement {
     // Render custom cards in popup using HA's official card helpers (like prism-button)
     async _renderCustomPopupCards(container, cardConfigs) {
         if (!cardConfigs || cardConfigs.length === 0) {
-            container.innerHTML = '<div class="prism-custom-popup-error">No cards configured</div>';
+            container.innerHTML = '<div class="prism-custom-popup-error">未配置卡片</div>';
             return;
         }
         
@@ -22250,20 +22258,21 @@ class PrismSidebarLightCard extends HTMLElement {
                 console.error('Prism Sidebar Custom Popup: Failed to create card', cardConfig, e);
                 const errorDiv = document.createElement('div');
                 errorDiv.className = 'prism-custom-popup-error';
-                errorDiv.textContent = `Failed to load card: ${cardConfig.type || 'unknown'}`;
+                errorDiv.textContent = `加载卡片失败：${cardConfig.type || '未知'}`;
                 container.appendChild(errorDiv);
             }
         }
         
         // If no cards were added, show message
         if (container.children.length === 0) {
-            container.innerHTML = '<div class="prism-custom-popup-error">No cards could be loaded</div>';
+            container.innerHTML = '<div class="prism-custom-popup-error">无法加载卡片</div>';
         }
     }
 
     // Get locale for date/time formatting based on HA language
     _getLocale() {
         const lang = this._hass?.language || this._hass?.locale?.language || 'en';
+        if (lang.startsWith('zh')) return 'zh-CN';
         return lang.startsWith('de') ? 'de-DE' : 'en-US';
     }
 
@@ -22273,14 +22282,14 @@ class PrismSidebarLightCard extends HTMLElement {
         const isGerman = lang.startsWith('de');
         
         const translations = {
-            'all_day': isGerman ? 'Ganztägig' : 'All day',
-            'no_events': isGerman ? 'Keine Termine' : 'No events',
-            'today': isGerman ? 'Heute' : 'Today',
-            'tomorrow': isGerman ? 'Morgen' : 'Tomorrow',
-            'untitled': isGerman ? 'Ohne Titel' : 'Untitled',
-            'no_event': isGerman ? 'Kein Termin' : 'No event',
-            'show_all_events': isGerman ? 'Alle Termine anzeigen' : 'Show all events',
-            'forecast': isGerman ? 'Vorhersage' : 'Forecast'
+            'all_day': '全天',
+            'no_events': '暂无日程',
+            'today': '今天',
+            'tomorrow': '明天',
+            'untitled': '未命名',
+            'no_event': '暂无日程',
+            'show_all_events': '显示全部日程',
+            'forecast': '天气预报'
         };
         
         return translations[key] || key;
@@ -22366,11 +22375,10 @@ customElements.define('prism-sidebar-light', PrismSidebarLightCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
     type: "prism-sidebar-light",
-    name: "Prism Sidebar Light",
+    name: "Prism 侧边栏（浅色）",
     preview: true,
-    description: "Full height sidebar with clock, camera, weather and energy stats (light theme)"
+    description: "全高侧边栏：时钟、摄像头、天气与能源统计（浅色主题）"
 });
-
 
 })();
 
@@ -22379,7 +22387,7 @@ window.customCards.push({
 // ============================================
 (function() {
 /**
- * Prism Energy Card
+ * Prism 能源 Card
  * A glassmorphism energy flow card for Home Assistant
  * Designed for OpenEMS/Fenecon integration
  * 
@@ -22404,7 +22412,7 @@ class PrismEnergyCard extends HTMLElement {
 
   static getStubConfig() {
     return {
-      name: "Energy Monitor",
+      name: "能源监控",
       show_header_icon: true,
       header_icon: "mdi:solar-power-variant",
       solar_power: "",
@@ -22491,7 +22499,7 @@ class PrismEnergyCard extends HTMLElement {
       schema: [
         {
           name: "name",
-          label: "Card Name",
+          label: "卡片名称",
           selector: { text: {} }
         },
         {
@@ -22500,25 +22508,25 @@ class PrismEnergyCard extends HTMLElement {
           schema: [
             {
               name: "show_header_icon",
-              label: "Show header icon",
+              label: "显示标题图标",
               default: true,
               selector: { boolean: {} }
             },
             {
               name: "header_icon",
-              label: "Header icon",
+              label: "标题图标",
               selector: { icon: {} }
             }
           ]
         },
         {
           name: "image",
-          label: "Image URL (default: prism-energy-home.png)",
+          label: "房屋图片地址（默认：prism-energy-home.png）",
           selector: { text: {} }
         },
         {
           name: "show_details",
-          label: "Show details section at bottom",
+          label: "底部显示明细区",
           default: true,
           selector: { boolean: {} }
         },
@@ -22528,42 +22536,42 @@ class PrismEnergyCard extends HTMLElement {
         },
         {
           name: "solar_power",
-          label: "Solar Power (Total)",
+          label: "光伏总功率",
           required: true,
           selector: { entity: { domain: "sensor" } }
         },
         {
           name: "grid_power",
-          label: "Grid Power (positive=import, negative=export)",
+          label: "电网功率（正数=取电，负数=馈网）",
           required: true,
           selector: { entity: { domain: "sensor" } }
         },
         {
           name: "battery_soc",
-          label: "Battery SOC %",
+          label: "电池电量 %",
           required: true,
           selector: { entity: { domain: "sensor" } }
         },
         {
           name: "battery_power",
-          label: "Battery Power (positive=discharge, negative=charge)",
+          label: "电池功率（正数=放电，负数=充电）",
           required: true,
           selector: { entity: { domain: "sensor" } }
         },
         {
           name: "home_consumption",
-          label: "Home Consumption",
+          label: "家庭用电",
           required: true,
           selector: { entity: { domain: "sensor" } }
         },
         {
           name: "ev_power",
-          label: "EV Charging Power (optional)",
+          label: "电动车充电功率（可选）",
           selector: { entity: { domain: "sensor" } }
         },
         {
           name: "autarky",
-          label: "Autarky % (optional)",
+          label: "自给率 %（可选）",
           selector: { entity: { domain: "sensor" } }
         },
         {
@@ -22573,21 +22581,21 @@ class PrismEnergyCard extends HTMLElement {
         {
           type: "expandable",
           name: "",
-          title: "🏷️ Labels & Tap Actions",
+          title: "🏷️ 标签与点击动作",
           schema: [
             {
               type: "expandable",
               name: "",
-              title: "Solar",
+              title: "光伏",
               schema: [
                 {
                   name: "solar_label",
-                  label: "Custom label (empty = dynamic status)",
+                  label: "自定义标签（留空=动态状态）",
                   selector: { text: {} }
                 },
                 {
                   name: "solar_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 }
               ]
@@ -22595,16 +22603,16 @@ class PrismEnergyCard extends HTMLElement {
             {
               type: "expandable",
               name: "",
-              title: "Grid",
+              title: "电网",
               schema: [
                 {
                   name: "grid_label",
-                  label: "Custom label (empty = dynamic status)",
+                  label: "自定义标签（留空=动态状态）",
                   selector: { text: {} }
                 },
                 {
                   name: "grid_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 }
               ]
@@ -22612,16 +22620,16 @@ class PrismEnergyCard extends HTMLElement {
             {
               type: "expandable",
               name: "",
-              title: "Home",
+              title: "家庭",
               schema: [
                 {
                   name: "home_label",
-                  label: "Custom label (empty = dynamic status)",
+                  label: "自定义标签（留空=动态状态）",
                   selector: { text: {} }
                 },
                 {
                   name: "home_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 }
               ]
@@ -22629,16 +22637,16 @@ class PrismEnergyCard extends HTMLElement {
             {
               type: "expandable",
               name: "",
-              title: "Battery",
+              title: "电池",
               schema: [
                 {
                   name: "battery_label",
-                  label: "Custom label (empty = dynamic status)",
+                  label: "自定义标签（留空=动态状态）",
                   selector: { text: {} }
                 },
                 {
                   name: "battery_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 }
               ]
@@ -22646,16 +22654,16 @@ class PrismEnergyCard extends HTMLElement {
             {
               type: "expandable",
               name: "",
-              title: "EV",
+              title: "电动车",
               schema: [
                 {
                   name: "ev_label",
-                  label: "Custom label (e.g. Wallbox)",
+                  label: "自定义标签（如 Wallbox）",
                   selector: { text: {} }
                 },
                 {
                   name: "ev_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 }
               ]
@@ -22665,21 +22673,21 @@ class PrismEnergyCard extends HTMLElement {
         {
           type: "expandable",
           name: "",
-          title: "🌤️ Weather & Day/Night Animation",
+          title: "🌤️ 天气与昼夜动画",
           schema: [
             {
               name: "enable_weather_effects",
-              label: "Enable weather effects",
+              label: "启用天气效果",
               selector: { boolean: {} }
             },
             {
               name: "weather_entity",
-              label: "Weather Entity (e.g. weather.home)",
+              label: "天气实体（如 weather.home）",
               selector: { entity: { domain: "weather" } }
             },
             {
               name: "cloud_coverage_entity",
-              label: "Cloud Coverage Sensor (optional, e.g. sensor.openweathermap_cloud_coverage)",
+              label: "云量传感器（可选，如 sensor.openweathermap_cloud_coverage）",
               selector: { entity: { domain: "sensor" } }
             }
           ]
@@ -22687,26 +22695,26 @@ class PrismEnergyCard extends HTMLElement {
         {
           type: "expandable",
           name: "",
-          title: "📊 Maximum Values for Progress Bars",
+          title: "📊 进度条最大值",
           schema: [
             {
               name: "max_solar_power",
-              label: "Max Solar Power (Watts) - e.g. 10000 for 10kW",
+              label: "光伏最大功率（瓦，如 10kW 填 10000）",
               selector: { number: { min: 1000, max: 100000, step: 100, mode: "box", unit_of_measurement: "W" } }
             },
             {
               name: "max_grid_power",
-              label: "Max Grid Power (Watts)",
+              label: "电网最大功率（瓦）",
               selector: { number: { min: 1000, max: 100000, step: 100, mode: "box", unit_of_measurement: "W" } }
             },
             {
               name: "max_consumption",
-              label: "Max Consumption (Watts)",
+              label: "用电最大功率（瓦）",
               selector: { number: { min: 1000, max: 100000, step: 100, mode: "box", unit_of_measurement: "W" } }
             },
             {
               name: "decimals",
-              label: "Decimal places for kW values (0-3)",
+              label: "kW 数值小数位数（0-3）",
               default: 1,
               selector: { number: { min: 0, max: 3, step: 1, mode: "box" } }
             }
@@ -22715,46 +22723,46 @@ class PrismEnergyCard extends HTMLElement {
         {
           type: "expandable",
           name: "",
-          title: "☀️ Solar Modules (optional - for individual display)",
+          title: "☀️ 光伏组件（可选，用于分路显示）",
           schema: [
             {
               name: "solar_module1",
-              label: "Solar Module 1 (Entity)",
+              label: "光伏组件 1（实体）",
               selector: { entity: { domain: "sensor" } }
             },
             {
               name: "solar_module1_name",
-              label: "Module 1 Name (e.g. Roof East)",
+              label: "组件 1 名称（如 东屋顶）",
               selector: { text: {} }
             },
             {
               name: "solar_module2",
-              label: "Solar Module 2 (Entity)",
+              label: "光伏组件 2（实体）",
               selector: { entity: { domain: "sensor" } }
             },
             {
               name: "solar_module2_name",
-              label: "Module 2 Name (e.g. Roof West)",
+              label: "组件 2 名称（如 西屋顶）",
               selector: { text: {} }
             },
             {
               name: "solar_module3",
-              label: "Solar Module 3 (Entity)",
+              label: "光伏组件 3（实体）",
               selector: { entity: { domain: "sensor" } }
             },
             {
               name: "solar_module3_name",
-              label: "Module 3 Name (e.g. Garage)",
+              label: "组件 3 名称（如 车库）",
               selector: { text: {} }
             },
             {
               name: "solar_module4",
-              label: "Solar Module 4 (Entity)",
+              label: "光伏组件 4（实体）",
               selector: { entity: { domain: "sensor" } }
             },
             {
               name: "solar_module4_name",
-              label: "Module 4 Name",
+              label: "组件 4 名称",
               selector: { text: {} }
             }
           ]
@@ -22762,7 +22770,7 @@ class PrismEnergyCard extends HTMLElement {
         {
           type: "expandable",
           name: "",
-          title: "📍 Pill Positions & Size (optional)",
+          title: "📍 胶囊位置与大小（可选）",
           schema: [
             {
               type: "grid",
@@ -22770,17 +22778,17 @@ class PrismEnergyCard extends HTMLElement {
               schema: [
                 {
                   name: "solar_pill_top",
-                  label: "Solar pill top",
+                  label: "光伏胶囊 纵向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "solar_pill_left",
-                  label: "Solar pill left",
+                  label: "光伏胶囊 横向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "solar_pill_scale",
-                  label: "Solar pill size",
+                  label: "光伏胶囊 缩放",
                   selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                 }
               ]
@@ -22791,17 +22799,17 @@ class PrismEnergyCard extends HTMLElement {
               schema: [
                 {
                   name: "grid_pill_top",
-                  label: "Grid pill top",
+                  label: "电网胶囊 纵向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "grid_pill_left",
-                  label: "Grid pill left",
+                  label: "电网胶囊 横向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "grid_pill_scale",
-                  label: "Grid pill size",
+                  label: "电网胶囊 缩放",
                   selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                 }
               ]
@@ -22812,17 +22820,17 @@ class PrismEnergyCard extends HTMLElement {
               schema: [
                 {
                   name: "home_pill_top",
-                  label: "Home pill top",
+                  label: "家庭胶囊 纵向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "home_pill_left",
-                  label: "Home pill left",
+                  label: "家庭胶囊 横向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "home_pill_scale",
-                  label: "Home pill size",
+                  label: "家庭胶囊 缩放",
                   selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                 }
               ]
@@ -22833,17 +22841,17 @@ class PrismEnergyCard extends HTMLElement {
               schema: [
                 {
                   name: "battery_pill_top",
-                  label: "Battery pill top",
+                  label: "电池胶囊 纵向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "battery_pill_left",
-                  label: "Battery pill left",
+                  label: "电池胶囊 横向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "battery_pill_scale",
-                  label: "Battery pill size",
+                  label: "电池胶囊 缩放",
                   selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                 }
               ]
@@ -22854,17 +22862,17 @@ class PrismEnergyCard extends HTMLElement {
               schema: [
                 {
                   name: "ev_pill_top",
-                  label: "Ev pill top",
+                  label: "电动车胶囊 纵向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "ev_pill_left",
-                  label: "Ev pill left",
+                  label: "电动车胶囊 横向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "ev_pill_scale",
-                  label: "Ev pill size",
+                  label: "电动车胶囊 缩放",
                   selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                 }
               ]
@@ -22874,46 +22882,46 @@ class PrismEnergyCard extends HTMLElement {
         {
           type: "expandable",
           name: "",
-          title: "🎯 Custom Pills (optional)",
+          title: "🎯 自定义胶囊（可选）",
           schema: [
             {
               type: "expandable",
               name: "",
-              title: "Custom Pill 1",
+              title: "自定义胶囊 1",
               schema: [
                 {
                   name: "custom_pill_1_entity",
-                  label: "Entity (e.g. sensor.outdoor_temperature)",
+                  label: "实体（如 sensor.outdoor_temperature）",
                   selector: { entity: { domain: "sensor" } }
                 },
                 {
                   name: "custom_pill_1_icon",
-                  label: "Icon",
+                  label: "图标",
                   selector: { icon: {} }
                 },
                 {
                   name: "custom_pill_1_label",
-                  label: "Label (optional, e.g. 'Außen')",
+                  label: "标签（可选，如“阳台”）",
                   selector: { text: {} }
                 },
                 {
                   name: "custom_pill_1_color",
-                  label: "Icon Color",
+                  label: "图标颜色",
                   selector: { color_rgb: {} }
                 },
                 {
                   name: "custom_pill_1_show_label",
-                  label: "Show label",
+                  label: "显示标签",
                   selector: { boolean: {} }
                 },
                 {
                   name: "custom_pill_1_is_consumer",
-                  label: "Treat as consumer (flow animation + consumption total)",
+                  label: "视为用电设备（流动动画并计入用电总量）",
                   selector: { boolean: {} }
                 },
                 {
                   name: "custom_pill_1_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 },
                 {
@@ -22922,17 +22930,17 @@ class PrismEnergyCard extends HTMLElement {
                   schema: [
                     {
                       name: "custom_pill_1_top",
-                      label: "Position top %",
+                      label: "纵向位置 %",
                       selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                     },
                     {
                       name: "custom_pill_1_left",
-                      label: "Position left %",
+                      label: "横向位置 %",
                       selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                     },
                     {
                       name: "custom_pill_1_scale",
-                      label: "Size",
+                      label: "缩放",
                       selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                     }
                   ]
@@ -22942,41 +22950,41 @@ class PrismEnergyCard extends HTMLElement {
             {
               type: "expandable",
               name: "",
-              title: "Custom Pill 2",
+              title: "自定义胶囊 2",
               schema: [
                 {
                   name: "custom_pill_2_entity",
-                  label: "Entity (e.g. sensor.wind_speed)",
+                  label: "实体（如 sensor.wind_speed）",
                   selector: { entity: { domain: "sensor" } }
                 },
                 {
                   name: "custom_pill_2_icon",
-                  label: "Icon",
+                  label: "图标",
                   selector: { icon: {} }
                 },
                 {
                   name: "custom_pill_2_label",
-                  label: "Label (optional)",
+                  label: "标签（可选）",
                   selector: { text: {} }
                 },
                 {
                   name: "custom_pill_2_color",
-                  label: "Icon Color",
+                  label: "图标颜色",
                   selector: { color_rgb: {} }
                 },
                 {
                   name: "custom_pill_2_show_label",
-                  label: "Show label",
+                  label: "显示标签",
                   selector: { boolean: {} }
                 },
                 {
                   name: "custom_pill_2_is_consumer",
-                  label: "Treat as consumer (flow animation + consumption total)",
+                  label: "视为用电设备（流动动画并计入用电总量）",
                   selector: { boolean: {} }
                 },
                 {
                   name: "custom_pill_2_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 },
                 {
@@ -22985,17 +22993,17 @@ class PrismEnergyCard extends HTMLElement {
                   schema: [
                     {
                       name: "custom_pill_2_top",
-                      label: "Position top %",
+                      label: "纵向位置 %",
                       selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                     },
                     {
                       name: "custom_pill_2_left",
-                      label: "Position left %",
+                      label: "横向位置 %",
                       selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                     },
                     {
                       name: "custom_pill_2_scale",
-                      label: "Size",
+                      label: "缩放",
                       selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                     }
                   ]
@@ -23005,41 +23013,41 @@ class PrismEnergyCard extends HTMLElement {
             {
               type: "expandable",
               name: "",
-              title: "Custom Pill 3",
+              title: "自定义胶囊 3",
               schema: [
                 {
                   name: "custom_pill_3_entity",
-                  label: "Entity (e.g. sensor.rain_probability)",
+                  label: "实体（如 sensor.rain_probability）",
                   selector: { entity: { domain: "sensor" } }
                 },
                 {
                   name: "custom_pill_3_icon",
-                  label: "Icon",
+                  label: "图标",
                   selector: { icon: {} }
                 },
                 {
                   name: "custom_pill_3_label",
-                  label: "Label (optional)",
+                  label: "标签（可选）",
                   selector: { text: {} }
                 },
                 {
                   name: "custom_pill_3_color",
-                  label: "Icon Color",
+                  label: "图标颜色",
                   selector: { color_rgb: {} }
                 },
                 {
                   name: "custom_pill_3_show_label",
-                  label: "Show label",
+                  label: "显示标签",
                   selector: { boolean: {} }
                 },
                 {
                   name: "custom_pill_3_is_consumer",
-                  label: "Treat as consumer (flow animation + consumption total)",
+                  label: "视为用电设备（流动动画并计入用电总量）",
                   selector: { boolean: {} }
                 },
                 {
                   name: "custom_pill_3_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 },
                 {
@@ -23048,17 +23056,17 @@ class PrismEnergyCard extends HTMLElement {
                   schema: [
                     {
                       name: "custom_pill_3_top",
-                      label: "Position top %",
+                      label: "纵向位置 %",
                       selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                     },
                     {
                       name: "custom_pill_3_left",
-                      label: "Position left %",
+                      label: "横向位置 %",
                       selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                     },
                     {
                       name: "custom_pill_3_scale",
-                      label: "Size",
+                      label: "缩放",
                       selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                     }
                   ]
@@ -23091,7 +23099,7 @@ class PrismEnergyCard extends HTMLElement {
       ev_label: config.ev_label || "",
       // Decimal places for kW display
       decimals: config.decimals ?? 1,
-      // Tap actions (undefined = default more-info)
+      // 点击动作s (undefined = default more-info)
       solar_tap_action: config.solar_tap_action,
       grid_tap_action: config.grid_tap_action,
       home_tap_action: config.home_tap_action,
@@ -23109,13 +23117,13 @@ class PrismEnergyCard extends HTMLElement {
       cloud_coverage_entity: config.cloud_coverage_entity || "",
       // Solar modules
       solar_module1: config.solar_module1 || "",
-      solar_module1_name: config.solar_module1_name || "Module 1",
+      solar_module1_name: config.solar_module1_name || "组件 1",
       solar_module2: config.solar_module2 || "",
-      solar_module2_name: config.solar_module2_name || "Module 2",
+      solar_module2_name: config.solar_module2_name || "组件 2",
       solar_module3: config.solar_module3 || "",
-      solar_module3_name: config.solar_module3_name || "Module 3",
+      solar_module3_name: config.solar_module3_name || "组件 3",
       solar_module4: config.solar_module4 || "",
-      solar_module4_name: config.solar_module4_name || "Module 4",
+      solar_module4_name: config.solar_module4_name || "组件 4",
       // Pill positions (in percent) - default values match current layout
       solar_pill_top: config.solar_pill_top ?? 22,
       solar_pill_left: config.solar_pill_left ?? 52,
@@ -23343,7 +23351,7 @@ class PrismEnergyCard extends HTMLElement {
       consumers.push({
         id: 'ev',
         entity: this._config.ev_power,
-        label: this._config.ev_label || 'E-Auto',
+        label: this._config.ev_label || '电动车',
         power,
         active: power > 50,
         color: colors.ev,
@@ -23774,25 +23782,25 @@ class PrismEnergyCard extends HTMLElement {
     if (this._config.solar_module1) {
       modules.push({
         entity: this._config.solar_module1,
-        name: this._config.solar_module1_name || "Module 1"
+        name: this._config.solar_module1_name || "组件 1"
       });
     }
     if (this._config.solar_module2) {
       modules.push({
         entity: this._config.solar_module2,
-        name: this._config.solar_module2_name || "Module 2"
+        name: this._config.solar_module2_name || "组件 2"
       });
     }
     if (this._config.solar_module3) {
       modules.push({
         entity: this._config.solar_module3,
-        name: this._config.solar_module3_name || "Module 3"
+        name: this._config.solar_module3_name || "组件 3"
       });
     }
     if (this._config.solar_module4) {
       modules.push({
         entity: this._config.solar_module4,
-        name: this._config.solar_module4_name || "Module 4"
+        name: this._config.solar_module4_name || "组件 4"
       });
     }
 
@@ -23906,24 +23914,15 @@ class PrismEnergyCard extends HTMLElement {
     const lang = this._hass?.language || this._hass?.locale?.language || 'en';
     const isGerman = lang.startsWith('de');
     
-    const labels = isGerman ? {
-      'sunny': 'Sonnig',
-      'clear': 'Klar',
-      'cloudy': 'Bewölkt',
-      'rainy': 'Regen',
-      'snowy': 'Schnee',
-      'foggy': 'Nebel',
-      'stormy': 'Gewitter',
-      'windy': 'Windig'
-    } : {
-      'sunny': 'Sunny',
-      'clear': 'Clear',
-      'cloudy': 'Cloudy',
-      'rainy': 'Rain',
-      'snowy': 'Snow',
-      'foggy': 'Fog',
-      'stormy': 'Storm',
-      'windy': 'Windy'
+    const labels = {
+      'sunny': '晴',
+      'clear': '晴',
+      'cloudy': '多云',
+      'rainy': '雨',
+      'snowy': '雪',
+      'foggy': '雾',
+      'stormy': '雷雨',
+      'windy': '大风'
     };
     
     return labels[weatherData.weatherType] || weatherData.weatherType;
@@ -23934,10 +23933,7 @@ class PrismEnergyCard extends HTMLElement {
     const lang = this._hass?.language || this._hass?.locale?.language || 'en';
     const isGerman = lang.startsWith('de');
     
-    if (isGerman) {
-      return isNight ? 'Nacht' : 'Tag';
-    }
-    return isNight ? 'Night' : 'Day';
+    return isNight ? '夜晚' : '白天';
   }
 
   // Translate UI labels based on HA language (card display only, not editor)
@@ -23947,27 +23943,27 @@ class PrismEnergyCard extends HTMLElement {
     
     const translations = {
       // Pill labels
-      'production': isGerman ? 'Erzeugung' : 'Production',
-      'inactive': isGerman ? 'Inaktiv' : 'Inactive',
-      'export': isGerman ? 'Einspeisung' : 'Export',
-      'import': isGerman ? 'Bezug' : 'Import',
-      'neutral': isGerman ? 'Neutral' : 'Neutral',
-      'consumption': isGerman ? 'Verbrauch' : 'Consumption',
-      'charging': isGerman ? 'Ladung' : 'Charging',
-      'discharging': isGerman ? 'Entladung' : 'Discharging',
-      'standby': isGerman ? 'Standby' : 'Standby',
-      'idle': isGerman ? 'Inaktiv' : 'Idle',
+      'production': '发电',
+      'inactive': '未运行',
+      'export': '馈网',
+      'import': '取电',
+      'neutral': '平衡',
+      'consumption': '用电',
+      'charging': '充电中',
+      'discharging': '放电中',
+      'standby': '待机',
+      'idle': '空闲',
       // Detail headers
-      'grid': isGerman ? 'Netz' : 'Grid',
-      'storage': isGerman ? 'Speicher' : 'Storage',
-      'current': isGerman ? 'Aktuell' : 'Current',
+      'grid': '电网',
+      'storage': '储能',
+      'current': '当前',
       // Detail labels
-      'power': isGerman ? 'Leistung' : 'Power',
-      'autarky': isGerman ? 'Autarkie' : 'Autarky',
+      'power': '功率',
+      'autarky': '自给率',
       // Module defaults
-      'module': isGerman ? 'Modul' : 'Module',
+      'module': '组件',
       // Live indicator
-      'live': 'LIVE'
+      'live': '实时'
     };
     
     return translations[key] || key;
@@ -25023,7 +25019,7 @@ class PrismEnergyCard extends HTMLElement {
           }
         }
 
-        /* Pill Icon Colors */
+        /* Pill 图标颜色s */
         .bg-solar {
           background: rgba(245, 158, 11, 0.15);
           box-shadow: 0 0 8px rgba(245, 158, 11, 0.3);
@@ -25342,7 +25338,7 @@ class PrismEnergyCard extends HTMLElement {
               <h2>${this._config.name}</h2>
               <div class="live-indicator">
                 <div class="dot"></div>
-                <span class="live-text">Live</span>
+                <span class="live-text">实时</span>
                 ${weatherData.enabled ? `
                 <span class="weather-separator">|</span>
                 <span class="weather-status">${this._getDayNightLabel(weatherData.isNight)} • ${this._getWeatherLabel(weatherData)}</span>
@@ -25361,7 +25357,7 @@ class PrismEnergyCard extends HTMLElement {
         <!-- Main Visual -->
         <div class="visual-container ${weatherData.enabled && weatherData.isNight ? 'night-mode' : ''}">
           ${weatherData.enabled ? this._renderWeatherEffects(weatherData) : ''}
-          <img src="${houseImg}" class="house-img ${weatherData.enabled && weatherData.isNight ? 'night-mode' : ''}" alt="Energy Home" />
+          <img src="${houseImg}" class="house-img ${weatherData.enabled && weatherData.isNight ? 'night-mode' : ''}" alt="能源小屋" />
           <div class="bottom-gradient"></div>
 
           <!-- SVG Flows -->
@@ -25476,7 +25472,7 @@ class PrismEnergyCard extends HTMLElement {
         <div class="details-grid ${!hasBattery ? 'no-battery' : ''}">
           <!-- Solar -->
           <div class="detail-col">
-            <div class="detail-header">Solar</div>
+            <div class="detail-header">光伏</div>
             <div class="detail-content">
               ${this._renderSolarDetails(solarPower, colors.solar)}
             </div>
@@ -25529,7 +25525,7 @@ class PrismEnergyCard extends HTMLElement {
                 <span class="detail-val">${this._formatPower(Math.abs(batteryPower))}</span>
               </div>
               <div class="detail-row">
-                <span class="detail-label">SOC</span>
+                <span class="detail-label">电量</span>
                 <span class="detail-val" style="color: ${colors.battery};">${Math.round(batterySoc)}%</span>
               </div>
             </div>
@@ -25556,9 +25552,9 @@ customElements.define('prism-energy', PrismEnergyCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-energy",
-  name: "Prism Energy",
+  name: "Prism 能源",
   preview: true,
-  description: "A glassmorphism energy flow card for OpenEMS/Fenecon systems"
+  description: "玻璃拟态能源流向卡片（适用于 OpenEMS/Fenecon 系统）"
 });
 
 console.info(
@@ -25568,7 +25564,6 @@ console.info(
   'background: #3B82F6; color: white; font-weight: bold; padding: 2px 6px; border-radius: 0 4px 4px 0;'
 );
 
-
 })();
 
 // ============================================
@@ -25576,7 +25571,7 @@ console.info(
 // ============================================
 (function() {
 /**
- * Prism Energy Horizontal Card
+ * Prism 能源（横向） Card
  * A glassmorphism energy flow card for Home Assistant
  * Horizontal layout optimized for tablets with side panel details
  * 
@@ -25600,7 +25595,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
 
   static getStubConfig() {
     return {
-      name: "Energy Monitor",
+      name: "能源监控",
       solar_power: "",
       grid_power: "",
       battery_soc: "",
@@ -25686,17 +25681,17 @@ class PrismEnergyHorizontalCard extends HTMLElement {
       schema: [
         {
           name: "name",
-          label: "Card Name",
+          label: "卡片名称",
           selector: { text: {} }
         },
         {
           name: "image",
-          label: "Image URL (default: prism-energy-home.png)",
+          label: "房屋图片地址（默认：prism-energy-home.png）",
           selector: { text: {} }
         },
         {
           name: "show_details",
-          label: "Show details panel by default",
+          label: "默认显示明细面板",
           selector: { boolean: {} }
         },
         {
@@ -25705,42 +25700,42 @@ class PrismEnergyHorizontalCard extends HTMLElement {
         },
         {
           name: "solar_power",
-          label: "Solar Power (Total)",
+          label: "光伏总功率",
           required: true,
           selector: { entity: { domain: "sensor" } }
         },
         {
           name: "grid_power",
-          label: "Grid Power (positive=import, negative=export)",
+          label: "电网功率（正数=取电，负数=馈网）",
           required: true,
           selector: { entity: { domain: "sensor" } }
         },
         {
           name: "battery_soc",
-          label: "Battery SOC %",
+          label: "电池电量 %",
           required: true,
           selector: { entity: { domain: "sensor" } }
         },
         {
           name: "battery_power",
-          label: "Battery Power (positive=discharge, negative=charge)",
+          label: "电池功率（正数=放电，负数=充电）",
           required: true,
           selector: { entity: { domain: "sensor" } }
         },
         {
           name: "home_consumption",
-          label: "Home Consumption",
+          label: "家庭用电",
           required: true,
           selector: { entity: { domain: "sensor" } }
         },
         {
           name: "ev_power",
-          label: "EV Charging Power (optional)",
+          label: "电动车充电功率（可选）",
           selector: { entity: { domain: "sensor" } }
         },
         {
           name: "autarky",
-          label: "Autarky % (optional)",
+          label: "自给率 %（可选）",
           selector: { entity: { domain: "sensor" } }
         },
         {
@@ -25750,21 +25745,21 @@ class PrismEnergyHorizontalCard extends HTMLElement {
         {
           type: "expandable",
           name: "",
-          title: "🏷️ Labels & Tap Actions",
+          title: "🏷️ 标签与点击动作",
           schema: [
             {
               type: "expandable",
               name: "",
-              title: "Solar",
+              title: "光伏",
               schema: [
                 {
                   name: "solar_label",
-                  label: "Custom label (empty = dynamic status)",
+                  label: "自定义标签（留空=动态状态）",
                   selector: { text: {} }
                 },
                 {
                   name: "solar_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 }
               ]
@@ -25772,16 +25767,16 @@ class PrismEnergyHorizontalCard extends HTMLElement {
             {
               type: "expandable",
               name: "",
-              title: "Grid",
+              title: "电网",
               schema: [
                 {
                   name: "grid_label",
-                  label: "Custom label (empty = dynamic status)",
+                  label: "自定义标签（留空=动态状态）",
                   selector: { text: {} }
                 },
                 {
                   name: "grid_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 }
               ]
@@ -25789,16 +25784,16 @@ class PrismEnergyHorizontalCard extends HTMLElement {
             {
               type: "expandable",
               name: "",
-              title: "Home",
+              title: "家庭",
               schema: [
                 {
                   name: "home_label",
-                  label: "Custom label (empty = dynamic status)",
+                  label: "自定义标签（留空=动态状态）",
                   selector: { text: {} }
                 },
                 {
                   name: "home_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 }
               ]
@@ -25806,16 +25801,16 @@ class PrismEnergyHorizontalCard extends HTMLElement {
             {
               type: "expandable",
               name: "",
-              title: "Battery",
+              title: "电池",
               schema: [
                 {
                   name: "battery_label",
-                  label: "Custom label (empty = dynamic status)",
+                  label: "自定义标签（留空=动态状态）",
                   selector: { text: {} }
                 },
                 {
                   name: "battery_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 }
               ]
@@ -25823,16 +25818,16 @@ class PrismEnergyHorizontalCard extends HTMLElement {
             {
               type: "expandable",
               name: "",
-              title: "EV",
+              title: "电动车",
               schema: [
                 {
                   name: "ev_label",
-                  label: "Custom label (e.g. Wallbox)",
+                  label: "自定义标签（如 Wallbox）",
                   selector: { text: {} }
                 },
                 {
                   name: "ev_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 }
               ]
@@ -25842,21 +25837,21 @@ class PrismEnergyHorizontalCard extends HTMLElement {
         {
           type: "expandable",
           name: "",
-          title: "🌤️ Weather & Day/Night Animation",
+          title: "🌤️ 天气与昼夜动画",
           schema: [
             {
               name: "enable_weather_effects",
-              label: "Enable weather effects",
+              label: "启用天气效果",
               selector: { boolean: {} }
             },
             {
               name: "weather_entity",
-              label: "Weather Entity (e.g. weather.home)",
+              label: "天气实体（如 weather.home）",
               selector: { entity: { domain: "weather" } }
             },
             {
               name: "cloud_coverage_entity",
-              label: "Cloud Coverage Sensor (optional, e.g. sensor.openweathermap_cloud_coverage)",
+              label: "云量传感器（可选，如 sensor.openweathermap_cloud_coverage）",
               selector: { entity: { domain: "sensor" } }
             }
           ]
@@ -25864,26 +25859,26 @@ class PrismEnergyHorizontalCard extends HTMLElement {
         {
           type: "expandable",
           name: "",
-          title: "📊 Maximum Values for Gauges",
+          title: "📊 仪表最大值",
           schema: [
             {
               name: "max_solar_power",
-              label: "Max Solar Power (Watts) - e.g. 10000 for 10kW",
+              label: "光伏最大功率（瓦，如 10kW 填 10000）",
               selector: { number: { min: 1000, max: 100000, step: 100, mode: "box", unit_of_measurement: "W" } }
             },
             {
               name: "max_grid_power",
-              label: "Max Grid Power (Watts)",
+              label: "电网最大功率（瓦）",
               selector: { number: { min: 1000, max: 100000, step: 100, mode: "box", unit_of_measurement: "W" } }
             },
             {
               name: "max_consumption",
-              label: "Max Consumption (Watts)",
+              label: "用电最大功率（瓦）",
               selector: { number: { min: 1000, max: 100000, step: 100, mode: "box", unit_of_measurement: "W" } }
             },
             {
               name: "decimals",
-              label: "Decimal places for kW values (0-3)",
+              label: "kW 数值小数位数（0-3）",
               default: 1,
               selector: { number: { min: 0, max: 3, step: 1, mode: "box" } }
             }
@@ -25892,46 +25887,46 @@ class PrismEnergyHorizontalCard extends HTMLElement {
         {
           type: "expandable",
           name: "",
-          title: "☀️ Solar Modules (optional - for individual display)",
+          title: "☀️ 光伏组件（可选，用于分路显示）",
           schema: [
             {
               name: "solar_module1",
-              label: "Solar Module 1 (Entity)",
+              label: "光伏组件 1（实体）",
               selector: { entity: { domain: "sensor" } }
             },
             {
               name: "solar_module1_name",
-              label: "Module 1 Name (e.g. Roof East)",
+              label: "组件 1 名称（如 东屋顶）",
               selector: { text: {} }
             },
             {
               name: "solar_module2",
-              label: "Solar Module 2 (Entity)",
+              label: "光伏组件 2（实体）",
               selector: { entity: { domain: "sensor" } }
             },
             {
               name: "solar_module2_name",
-              label: "Module 2 Name (e.g. Roof West)",
+              label: "组件 2 名称（如 西屋顶）",
               selector: { text: {} }
             },
             {
               name: "solar_module3",
-              label: "Solar Module 3 (Entity)",
+              label: "光伏组件 3（实体）",
               selector: { entity: { domain: "sensor" } }
             },
             {
               name: "solar_module3_name",
-              label: "Module 3 Name (e.g. Garage)",
+              label: "组件 3 名称（如 车库）",
               selector: { text: {} }
             },
             {
               name: "solar_module4",
-              label: "Solar Module 4 (Entity)",
+              label: "光伏组件 4（实体）",
               selector: { entity: { domain: "sensor" } }
             },
             {
               name: "solar_module4_name",
-              label: "Module 4 Name",
+              label: "组件 4 名称",
               selector: { text: {} }
             }
           ]
@@ -25939,7 +25934,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
         {
           type: "expandable",
           name: "",
-          title: "📍 Pill Positions & Size (optional)",
+          title: "📍 胶囊位置与大小（可选）",
           schema: [
             {
               type: "grid",
@@ -25947,17 +25942,17 @@ class PrismEnergyHorizontalCard extends HTMLElement {
               schema: [
                 {
                   name: "solar_pill_top",
-                  label: "Solar pill top",
+                  label: "光伏胶囊 纵向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "solar_pill_left",
-                  label: "Solar pill left",
+                  label: "光伏胶囊 横向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "solar_pill_scale",
-                  label: "Solar pill size",
+                  label: "光伏胶囊 缩放",
                   selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                 }
               ]
@@ -25968,17 +25963,17 @@ class PrismEnergyHorizontalCard extends HTMLElement {
               schema: [
                 {
                   name: "grid_pill_top",
-                  label: "Grid pill top",
+                  label: "电网胶囊 纵向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "grid_pill_left",
-                  label: "Grid pill left",
+                  label: "电网胶囊 横向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "grid_pill_scale",
-                  label: "Grid pill size",
+                  label: "电网胶囊 缩放",
                   selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                 }
               ]
@@ -25989,17 +25984,17 @@ class PrismEnergyHorizontalCard extends HTMLElement {
               schema: [
                 {
                   name: "home_pill_top",
-                  label: "Home pill top",
+                  label: "家庭胶囊 纵向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "home_pill_left",
-                  label: "Home pill left",
+                  label: "家庭胶囊 横向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "home_pill_scale",
-                  label: "Home pill size",
+                  label: "家庭胶囊 缩放",
                   selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                 }
               ]
@@ -26010,17 +26005,17 @@ class PrismEnergyHorizontalCard extends HTMLElement {
               schema: [
                 {
                   name: "battery_pill_top",
-                  label: "Battery pill top",
+                  label: "电池胶囊 纵向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "battery_pill_left",
-                  label: "Battery pill left",
+                  label: "电池胶囊 横向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "battery_pill_scale",
-                  label: "Battery pill size",
+                  label: "电池胶囊 缩放",
                   selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                 }
               ]
@@ -26031,17 +26026,17 @@ class PrismEnergyHorizontalCard extends HTMLElement {
               schema: [
                 {
                   name: "ev_pill_top",
-                  label: "Ev pill top",
+                  label: "电动车胶囊 纵向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "ev_pill_left",
-                  label: "Ev pill left",
+                  label: "电动车胶囊 横向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "ev_pill_scale",
-                  label: "Ev pill size",
+                  label: "电动车胶囊 缩放",
                   selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                 }
               ]
@@ -26051,46 +26046,46 @@ class PrismEnergyHorizontalCard extends HTMLElement {
         {
           type: "expandable",
           name: "",
-          title: "🎯 Custom Pills (optional)",
+          title: "🎯 自定义胶囊（可选）",
           schema: [
             {
               type: "expandable",
               name: "",
-              title: "Custom Pill 1",
+              title: "自定义胶囊 1",
               schema: [
                 {
                   name: "custom_pill_1_entity",
-                  label: "Entity (e.g. sensor.outdoor_temperature)",
+                  label: "实体（如 sensor.outdoor_temperature）",
                   selector: { entity: { domain: "sensor" } }
                 },
                 {
                   name: "custom_pill_1_icon",
-                  label: "Icon",
+                  label: "图标",
                   selector: { icon: {} }
                 },
                 {
                   name: "custom_pill_1_label",
-                  label: "Label (optional, e.g. 'Außen')",
+                  label: "标签（可选，如“阳台”）",
                   selector: { text: {} }
                 },
                 {
                   name: "custom_pill_1_color",
-                  label: "Icon Color",
+                  label: "图标颜色",
                   selector: { color_rgb: {} }
                 },
                 {
                   name: "custom_pill_1_show_label",
-                  label: "Show label",
+                  label: "显示标签",
                   selector: { boolean: {} }
                 },
                 {
                   name: "custom_pill_1_is_consumer",
-                  label: "Treat as consumer (flow animation + consumption total)",
+                  label: "视为用电设备（流动动画并计入用电总量）",
                   selector: { boolean: {} }
                 },
                 {
                   name: "custom_pill_1_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 },
                 {
@@ -26099,17 +26094,17 @@ class PrismEnergyHorizontalCard extends HTMLElement {
                   schema: [
                     {
                       name: "custom_pill_1_top",
-                      label: "Position top %",
+                      label: "纵向位置 %",
                       selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                     },
                     {
                       name: "custom_pill_1_left",
-                      label: "Position left %",
+                      label: "横向位置 %",
                       selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                     },
                     {
                       name: "custom_pill_1_scale",
-                      label: "Size",
+                      label: "缩放",
                       selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                     }
                   ]
@@ -26119,41 +26114,41 @@ class PrismEnergyHorizontalCard extends HTMLElement {
             {
               type: "expandable",
               name: "",
-              title: "Custom Pill 2",
+              title: "自定义胶囊 2",
               schema: [
                 {
                   name: "custom_pill_2_entity",
-                  label: "Entity (e.g. sensor.wind_speed)",
+                  label: "实体（如 sensor.wind_speed）",
                   selector: { entity: { domain: "sensor" } }
                 },
                 {
                   name: "custom_pill_2_icon",
-                  label: "Icon",
+                  label: "图标",
                   selector: { icon: {} }
                 },
                 {
                   name: "custom_pill_2_label",
-                  label: "Label (optional)",
+                  label: "标签（可选）",
                   selector: { text: {} }
                 },
                 {
                   name: "custom_pill_2_color",
-                  label: "Icon Color",
+                  label: "图标颜色",
                   selector: { color_rgb: {} }
                 },
                 {
                   name: "custom_pill_2_show_label",
-                  label: "Show label",
+                  label: "显示标签",
                   selector: { boolean: {} }
                 },
                 {
                   name: "custom_pill_2_is_consumer",
-                  label: "Treat as consumer (flow animation + consumption total)",
+                  label: "视为用电设备（流动动画并计入用电总量）",
                   selector: { boolean: {} }
                 },
                 {
                   name: "custom_pill_2_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 },
                 {
@@ -26162,17 +26157,17 @@ class PrismEnergyHorizontalCard extends HTMLElement {
                   schema: [
                     {
                       name: "custom_pill_2_top",
-                      label: "Position top %",
+                      label: "纵向位置 %",
                       selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                     },
                     {
                       name: "custom_pill_2_left",
-                      label: "Position left %",
+                      label: "横向位置 %",
                       selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                     },
                     {
                       name: "custom_pill_2_scale",
-                      label: "Size",
+                      label: "缩放",
                       selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                     }
                   ]
@@ -26182,41 +26177,41 @@ class PrismEnergyHorizontalCard extends HTMLElement {
             {
               type: "expandable",
               name: "",
-              title: "Custom Pill 3",
+              title: "自定义胶囊 3",
               schema: [
                 {
                   name: "custom_pill_3_entity",
-                  label: "Entity (e.g. sensor.rain_probability)",
+                  label: "实体（如 sensor.rain_probability）",
                   selector: { entity: { domain: "sensor" } }
                 },
                 {
                   name: "custom_pill_3_icon",
-                  label: "Icon",
+                  label: "图标",
                   selector: { icon: {} }
                 },
                 {
                   name: "custom_pill_3_label",
-                  label: "Label (optional)",
+                  label: "标签（可选）",
                   selector: { text: {} }
                 },
                 {
                   name: "custom_pill_3_color",
-                  label: "Icon Color",
+                  label: "图标颜色",
                   selector: { color_rgb: {} }
                 },
                 {
                   name: "custom_pill_3_show_label",
-                  label: "Show label",
+                  label: "显示标签",
                   selector: { boolean: {} }
                 },
                 {
                   name: "custom_pill_3_is_consumer",
-                  label: "Treat as consumer (flow animation + consumption total)",
+                  label: "视为用电设备（流动动画并计入用电总量）",
                   selector: { boolean: {} }
                 },
                 {
                   name: "custom_pill_3_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 },
                 {
@@ -26225,17 +26220,17 @@ class PrismEnergyHorizontalCard extends HTMLElement {
                   schema: [
                     {
                       name: "custom_pill_3_top",
-                      label: "Position top %",
+                      label: "纵向位置 %",
                       selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                     },
                     {
                       name: "custom_pill_3_left",
-                      label: "Position left %",
+                      label: "横向位置 %",
                       selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                     },
                     {
                       name: "custom_pill_3_scale",
-                      label: "Size",
+                      label: "缩放",
                       selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                     }
                   ]
@@ -26266,7 +26261,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
       ev_label: config.ev_label || "",
       // Decimal places for kW display
       decimals: config.decimals ?? 1,
-      // Tap actions (undefined = default more-info)
+      // 点击动作s (undefined = default more-info)
       solar_tap_action: config.solar_tap_action,
       grid_tap_action: config.grid_tap_action,
       home_tap_action: config.home_tap_action,
@@ -26284,13 +26279,13 @@ class PrismEnergyHorizontalCard extends HTMLElement {
       cloud_coverage_entity: config.cloud_coverage_entity || "",
       // Solar modules
       solar_module1: config.solar_module1 || "",
-      solar_module1_name: config.solar_module1_name || "Module 1",
+      solar_module1_name: config.solar_module1_name || "组件 1",
       solar_module2: config.solar_module2 || "",
-      solar_module2_name: config.solar_module2_name || "Module 2",
+      solar_module2_name: config.solar_module2_name || "组件 2",
       solar_module3: config.solar_module3 || "",
-      solar_module3_name: config.solar_module3_name || "Module 3",
+      solar_module3_name: config.solar_module3_name || "组件 3",
       solar_module4: config.solar_module4 || "",
-      solar_module4_name: config.solar_module4_name || "Module 4",
+      solar_module4_name: config.solar_module4_name || "组件 4",
       // Pill positions (in percent) - default values match current layout
       solar_pill_top: config.solar_pill_top ?? 21,
       solar_pill_left: config.solar_pill_left ?? 55,
@@ -26514,7 +26509,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
       consumers.push({
         id: 'ev',
         entity: this._config.ev_power,
-        label: this._config.ev_label || 'E-Auto',
+        label: this._config.ev_label || '电动车',
         power,
         active: power > 50,
         color: colors.ev,
@@ -26900,7 +26895,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
     const dashOffset = arcLength * (1 - clampedPercentage);
 
     return `
-      <div class="inlet-gauge inlet-gauge-${id}" data-entity="${entityId}" title="Klicken für Historie">
+      <div class="inlet-gauge inlet-gauge-${id}" data-entity="${entityId}" title="点击查看历史">
         <div class="inlet-track"></div>
         <svg viewBox="0 0 100 100">
           <defs>
@@ -26977,12 +26972,9 @@ class PrismEnergyHorizontalCard extends HTMLElement {
     if (!weatherData.enabled) return '';
     const lang = this._hass?.language || this._hass?.locale?.language || 'en';
     const isGerman = lang.startsWith('de');
-    const labels = isGerman ? {
-      'sunny': 'Sonnig', 'clear': 'Klar', 'cloudy': 'Bewölkt', 'rainy': 'Regen',
-      'snowy': 'Schnee', 'foggy': 'Nebel', 'stormy': 'Gewitter', 'windy': 'Windig'
-    } : {
-      'sunny': 'Sunny', 'clear': 'Clear', 'cloudy': 'Cloudy', 'rainy': 'Rain',
-      'snowy': 'Snow', 'foggy': 'Fog', 'stormy': 'Storm', 'windy': 'Windy'
+    const labels = {
+      'sunny': '晴', 'clear': '晴', 'cloudy': '多云', 'rainy': '雨',
+      'snowy': '雪', 'foggy': '雾', 'stormy': '雷雨', 'windy': '大风'
     };
     return labels[weatherData.weatherType] || weatherData.weatherType;
   }
@@ -26991,7 +26983,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
   _getDayNightLabel(isNight) {
     const lang = this._hass?.language || this._hass?.locale?.language || 'en';
     const isGerman = lang.startsWith('de');
-    return isGerman ? (isNight ? 'Nacht' : 'Tag') : (isNight ? 'Night' : 'Day');
+    return isNight ? '夜晚' : '白天';
   }
 
   // Translate UI labels based on HA language (card display only, not editor)
@@ -27001,27 +26993,27 @@ class PrismEnergyHorizontalCard extends HTMLElement {
     
     const translations = {
       // Pill labels
-      'production': isGerman ? 'Erzeugung' : 'Production',
-      'inactive': isGerman ? 'Inaktiv' : 'Inactive',
-      'export': isGerman ? 'Einspeisung' : 'Export',
-      'import': isGerman ? 'Bezug' : 'Import',
-      'neutral': isGerman ? 'Neutral' : 'Neutral',
-      'consumption': isGerman ? 'Verbrauch' : 'Consumption',
-      'charging': isGerman ? 'Ladung' : 'Charging',
-      'discharging': isGerman ? 'Entladung' : 'Discharging',
-      'standby': isGerman ? 'Standby' : 'Standby',
-      'idle': isGerman ? 'Inaktiv' : 'Idle',
+      'production': '发电',
+      'inactive': '未运行',
+      'export': '馈网',
+      'import': '取电',
+      'neutral': '平衡',
+      'consumption': '用电',
+      'charging': '充电中',
+      'discharging': '放电中',
+      'standby': '待机',
+      'idle': '空闲',
       // Detail headers
-      'grid': isGerman ? 'Netz' : 'Grid',
-      'storage': isGerman ? 'Speicher' : 'Storage',
-      'current': isGerman ? 'Aktuell' : 'Current',
+      'grid': '电网',
+      'storage': '储能',
+      'current': '当前',
       // Detail labels
-      'power': isGerman ? 'Leistung' : 'Power',
-      'autarky': isGerman ? 'Autarkie' : 'Autarky',
+      'power': '功率',
+      'autarky': '自给率',
       // Module defaults
-      'module': isGerman ? 'Modul' : 'Module',
+      'module': '组件',
       // Live indicator
-      'live': 'LIVE'
+      'live': '实时'
     };
     
     return translations[key] || key;
@@ -27672,7 +27664,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
           color: rgba(255, 255, 255, 0.4);
         }
 
-        /* Pill Icon Colors */
+        /* Pill 图标颜色s */
         .bg-solar {
           background: rgba(245, 158, 11, 0.15);
           box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
@@ -28017,7 +28009,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
                 <h2>${this._config.name}</h2>
                 <div class="live-indicator">
                   <div class="dot"></div>
-                  <span class="live-text">Live</span>
+                  <span class="live-text">实时</span>
                   ${weatherData.enabled ? `
                   <span class="weather-separator">|</span>
                   <span class="weather-status">${this._getDayNightLabel(weatherData.isNight)} • ${this._getWeatherLabel(weatherData)}</span>
@@ -28026,7 +28018,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
               </div>
             </div>
             ${hasAutarky ? `
-            <div class="autarkie-badge" data-entity="${this._config.autarky}" title="Klicken für Historie">
+            <div class="autarkie-badge" data-entity="${this._config.autarky}" title="点击查看历史">
               <div class="autarkie-icon">
                 <ha-icon icon="mdi:leaf"></ha-icon>
               </div>
@@ -28043,7 +28035,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
             ${weatherData.enabled ? this._renderWeatherEffects(weatherData) : ''}
             <!-- House Wrapper - Pills are positioned relative to this -->
             <div class="house-wrapper">
-              <img src="${houseImg}" class="house-img ${weatherData.enabled && weatherData.isNight ? 'night-mode' : ''}" alt="Energy Home" />
+              <img src="${houseImg}" class="house-img ${weatherData.enabled && weatherData.isNight ? 'night-mode' : ''}" alt="能源小屋" />
 
               <!-- SVG Flows -->
               <svg class="svg-overlay" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -28158,7 +28150,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
         <div class="details-panel">
           <!-- Solar Section -->
           <div class="details-section">
-            <div class="details-title">Solar</div>
+            <div class="details-title">光伏</div>
             ${this._renderInletGauge('solar', this._t('production'), this._formatPower(solarPower), solarPower / this._config.max_solar_power, colors.solar, this._config.solar_power)}
           </div>
           
@@ -28188,7 +28180,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
                   </span>
                 </div>
                 <div class="battery-row">
-                  <span class="battery-label">Status</span>
+                  <span class="battery-label">状态</span>
                   <span class="battery-value ${isBatteryCharging ? 'charging' : isBatteryDischarging ? 'discharging' : 'standby'}">
                     ${isBatteryCharging ? this._t('charging') : isBatteryDischarging ? this._t('discharging') : this._t('standby')}
                   </span>
@@ -28201,7 +28193,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
           ${hasEV ? `
           <!-- EV Section -->
           <div class="details-section">
-            <div class="details-title">${this._config.ev_label || 'E-Auto'}</div>
+            <div class="details-title">${this._config.ev_label || '电动车'}</div>
             <div class="battery-display" data-entity="${this._config.ev_power}" style="cursor: pointer;">
               <div class="battery-icon-container">
                 <ha-icon icon="mdi:car-electric" style="--mdc-icon-size: clamp(40px, 4vw, 56px); color: ${isEvCharging ? colors.ev : 'rgba(255,255,255,0.3)'}; filter: ${isEvCharging ? 'drop-shadow(0 0 10px rgba(236, 72, 153, 0.4))' : 'none'};"></ha-icon>
@@ -28209,7 +28201,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
               <div class="battery-soc" style="color: ${isEvCharging ? colors.ev : 'rgba(255,255,255,0.5)'};">${isEvCharging ? this._formatPower(evPower) : '—'}</div>
               <div class="battery-info">
                 <div class="battery-row">
-                  <span class="battery-label">Status</span>
+                  <span class="battery-label">状态</span>
                   <span class="battery-value" style="color: ${isEvCharging ? colors.ev : 'rgba(255,255,255,0.5)'};">
                     ${isEvCharging ? this._t('charging') : this._t('idle')}
                   </span>
@@ -28230,7 +28222,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
               <div class="battery-soc" style="color: ${c.active ? c.color : 'rgba(255,255,255,0.5)'};">${c.active ? this._formatPower(c.power) : '—'}</div>
               <div class="battery-info">
                 <div class="battery-row">
-                  <span class="battery-label">Status</span>
+                  <span class="battery-label">状态</span>
                   <span class="battery-value" style="color: ${c.active ? c.color : 'rgba(255,255,255,0.5)'};">
                     ${c.active ? this._t('consumption') : this._t('idle')}
                   </span>
@@ -28254,25 +28246,25 @@ class PrismEnergyHorizontalCard extends HTMLElement {
     if (this._config.solar_module1) {
       modules.push({
         entity: this._config.solar_module1,
-        name: this._config.solar_module1_name || "Module 1"
+        name: this._config.solar_module1_name || "组件 1"
       });
     }
     if (this._config.solar_module2) {
       modules.push({
         entity: this._config.solar_module2,
-        name: this._config.solar_module2_name || "Module 2"
+        name: this._config.solar_module2_name || "组件 2"
       });
     }
     if (this._config.solar_module3) {
       modules.push({
         entity: this._config.solar_module3,
-        name: this._config.solar_module3_name || "Module 3"
+        name: this._config.solar_module3_name || "组件 3"
       });
     }
     if (this._config.solar_module4) {
       modules.push({
         entity: this._config.solar_module4,
-        name: this._config.solar_module4_name || "Module 4"
+        name: this._config.solar_module4_name || "组件 4"
       });
     }
 
@@ -28302,9 +28294,9 @@ customElements.define('prism-energy-horizontal', PrismEnergyHorizontalCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-energy-horizontal",
-  name: "Prism Energy Horizontal",
+  name: "Prism 能源（横向）",
   preview: true,
-  description: "A glassmorphism energy flow card optimized for tablets with side panel details"
+  description: "玻璃拟态能源流向卡片（平板优化，带侧边明细面板）"
 });
 
 console.info(
@@ -28382,7 +28374,7 @@ class Prism3DPrinterCard extends HTMLElement {
   static getStubConfig() {
     return {
       printer: '',
-      name: '3D Printer',
+      name: '3D 打印机',
       camera_entity: '',
       image: '/local/community/Prism-Dashboard/images/printer-blank.jpg'
     };
@@ -28408,123 +28400,123 @@ class Prism3DPrinterCard extends HTMLElement {
       schema: [
         {
           name: 'printer',
-          label: 'Printer Device (Moonraker/Klipper)',
+          label: '打印机设备（Moonraker/Klipper）',
           required: true,
           selector: { device: { filter: printerFilterCombinations } }
         },
         {
           name: 'name',
-          label: 'Printer name (optional)',
+          label: '打印机名称（可选）',
           selector: { text: {} }
         },
         {
           name: 'camera_entity',
-          label: 'Camera entity (e.g. camera.printer_webcam)',
+          label: '摄像头实体（如 camera.printer_webcam）',
           selector: { entity: { domain: 'camera' } }
         },
         {
           name: 'light_switch',
-          label: 'Light switch entity (e.g. light.printer_light)',
+          label: '灯光开关实体（如 light.printer_light）',
           selector: { entity: { domain: ['light', 'switch'] } }
         },
         {
           name: 'image',
-          label: 'Printer image path (optional, supports .png, .jpg, .webp)',
+          label: '打印机图片路径（可选，支持 .png、.jpg、.webp）',
           selector: { text: {} }
         },
         {
           name: 'show_cover_image',
-          label: 'Show 3D model preview (Thumbnail) with print progress',
+          label: '在打印机图片上显示 3D 模型预览（缩略图）与打印进度',
           selector: { boolean: {} }
         },
         {
           name: 'cover_image_entity',
-          label: 'Cover image/thumbnail entity (optional - auto-detected if not set)',
+          label: '封面/缩略图实体（可选，留空自动识别）',
           selector: { entity: { domain: ['camera', 'image'] } }
         },
         {
           name: 'custom_humidity',
-          label: 'Custom humidity sensor (optional)',
+          label: '自定义湿度传感器（可选）',
           selector: { entity: { domain: 'sensor', device_class: 'humidity' } }
         },
         {
           name: 'custom_temperature',
-          label: 'Custom temperature sensor (optional)',
+          label: '自定义温度传感器（可选）',
           selector: { entity: { domain: 'sensor', device_class: 'temperature' } }
         },
         {
           name: 'power_switch',
-          label: 'Power switch (optional)',
+          label: '电源开关（可选）',
           selector: { entity: { domain: 'switch' } }
         },
         {
           name: 'power_switch_icon',
-          label: 'Power switch icon (default: mdi:power)',
+          label: '电源开关图标（默认 mdi:power）',
           selector: { icon: {} }
         },
         // Display Options section - toggle visibility of chips/overlays
         {
           type: 'expandable',
           name: '',
-          title: 'Display Options',
+          title: '显示选项',
           schema: [
             {
               name: 'show_model_fan',
-              label: 'Show Model/Part Fan',
+              label: '显示模型风扇',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_aux_fan',
-              label: 'Show Aux Fan',
+              label: '显示辅助风扇',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_case_fan',
-              label: 'Show Case/Enclosure Fan',
+              label: '显示腔体风扇',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_nozzle_temp',
-              label: 'Show Nozzle Temperature',
+              label: '显示喷嘴温度',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_bed_temp',
-              label: 'Show Bed Temperature',
+              label: '显示热床温度',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_chamber_temp',
-              label: 'Show Chamber Temperature',
+              label: '显示腔体温度',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_humidity',
-              label: 'Show Humidity (if configured)',
+              label: '显示湿度（已配置时）',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_custom_temp',
-              label: 'Show Custom Temperature (if configured)',
+              label: '显示自定义温度（已配置时）',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_layer_info',
-              label: 'Show Layer Information',
+              label: '显示层数信息',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_time_info',
-              label: 'Show Time Left / ETA',
+              label: '显示剩余时间 / 预计完成时间',
               default: true,
               selector: { boolean: {} }
             }
@@ -28534,37 +28526,37 @@ class Prism3DPrinterCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Spoolman Integration',
+          title: 'Spoolman 耗材管理',
           schema: [
             {
               name: 'enable_spoolman',
-              label: 'Enable Spoolman spool selection (for printers without AMS/CFS)',
+              label: '启用 Spoolman 料盘选择（适用于无 AMS/CFS 的打印机）',
               selector: { boolean: {} }
             },
             {
               name: 'active_spool_id_entity',
-              label: 'Active Spool ID Entity (Moonraker spool_id sensor for auto-sync)',
+              label: '当前料盘 ID 实体（Moonraker spool_id 传感器，用于自动同步）',
               selector: { entity: { domain: 'sensor' } }
             },
             {
               name: 'filament_usage_entity',
-              label: 'Filament Usage Entity (Used Material Length)',
+              label: '耗材用量实体（已用材料长度）',
               selector: { entity: { domain: 'sensor' } }
             },
             {
               name: 'enable_spoolman_tracking',
-              label: 'Auto-track filament usage to Spoolman after print completes',
+              label: '打印完成后自动将耗材用量回写 Spoolman',
               selector: { boolean: {} }
             },
             {
               name: 'spool_view',
-              label: 'Spool Display Style (Side = circular, Front = AMS-style vertical)',
+              label: '料盘显示样式（侧面＝圆形，正面＝AMS 竖条）',
               default: 'side',
               selector: {
                 select: {
                   options: [
-                    { value: 'side', label: 'Side (Circular - Default)' },
-                    { value: 'front', label: 'Front (AMS-Style)' }
+                    { value: 'side', label: '侧面（圆形，默认）' },
+                    { value: 'front', label: '正面（AMS 竖条）' }
                   ]
                 }
               }
@@ -28575,56 +28567,56 @@ class Prism3DPrinterCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Multi-Printer Camera View',
+          title: '多机位摄像头视图',
           schema: [
             {
               name: 'multi_printer_enabled',
-              label: 'Enable Multi-Printer View (show multiple printers in camera popup)',
+              label: '启用多机位视图（在摄像头弹窗中显示多台打印机）',
               selector: { boolean: {} }
             },
             {
               name: 'multi_printer_2',
-              label: 'Printer 2 (optional)',
+              label: '打印机 2（可选）',
               selector: { device: { filter: printerFilterCombinations } }
             },
             {
               name: 'multi_camera_2',
-              label: 'Printer 2 Camera (auto-detected if not set)',
+              label: '打印机 2 摄像头（留空自动识别）',
               selector: { entity: { domain: 'camera' } }
             },
             {
               name: 'multi_name_2',
-              label: 'Printer 2 Name (optional)',
+              label: '打印机 2 名称（可选）',
               selector: { text: {} }
             },
             {
               name: 'multi_printer_3',
-              label: 'Printer 3 (optional)',
+              label: '打印机 3（可选）',
               selector: { device: { filter: printerFilterCombinations } }
             },
             {
               name: 'multi_camera_3',
-              label: 'Printer 3 Camera (auto-detected if not set)',
+              label: '打印机 3 摄像头（留空自动识别）',
               selector: { entity: { domain: 'camera' } }
             },
             {
               name: 'multi_name_3',
-              label: 'Printer 3 Name (optional)',
+              label: '打印机 3 名称（可选）',
               selector: { text: {} }
             },
             {
               name: 'multi_printer_4',
-              label: 'Printer 4 (optional)',
+              label: '打印机 4（可选）',
               selector: { device: { filter: printerFilterCombinations } }
             },
             {
               name: 'multi_camera_4',
-              label: 'Printer 4 Camera (auto-detected if not set)',
+              label: '打印机 4 摄像头（留空自动识别）',
               selector: { entity: { domain: 'camera' } }
             },
             {
               name: 'multi_name_4',
-              label: 'Printer 4 Name (optional)',
+              label: '打印机 4 名称（可选）',
               selector: { text: {} }
             }
           ]
@@ -28911,7 +28903,7 @@ class Prism3DPrinterCard extends HTMLElement {
   getPrinterDataForDevice(deviceId, customCameraEntity, customName) {
     if (!this._hass || !deviceId) {
       return {
-        name: customName || 'Unknown Printer',
+        name: customName || '未知打印机',
         progress: 0,
         stateStr: 'unavailable',
         isPrinting: false,
@@ -29089,7 +29081,7 @@ class Prism3DPrinterCard extends HTMLElement {
 
     // Device name
     const device = this._hass.devices?.[deviceId];
-    const name = customName || device?.name || '3D Printer';
+    const name = customName || device?.name || '3D 打印机';
 
     return {
       deviceId,
@@ -29229,7 +29221,7 @@ class Prism3DPrinterCard extends HTMLElement {
     updateText('.title', data.name);
     
     // Update status
-    updateText('.status-text', data.stateStr);
+    updateText('.status-text', this._stateLabel(data.stateStr));
     
     // Update printer icon state
     const printerIcon = this.shadowRoot.querySelector('.printer-icon');
@@ -29318,11 +29310,11 @@ class Prism3DPrinterCard extends HTMLElement {
         if (data.isPowerOn) {
           powerBtn.classList.remove('off');
           powerBtn.classList.add('on');
-          powerBtn.title = 'Power Off';
+          powerBtn.title = '关闭电源';
         } else {
           powerBtn.classList.remove('on');
           powerBtn.classList.add('off');
-          powerBtn.title = 'Power On';
+          powerBtn.title = '打开电源';
         }
       }
     }
@@ -29403,13 +29395,13 @@ class Prism3DPrinterCard extends HTMLElement {
         // Update type text (side view)
         const spoolmanType = spoolmanSlot.querySelector('.spoolman-type');
         if (spoolmanType) {
-          spoolmanType.textContent = spoolData?.type || 'Select';
+          spoolmanType.textContent = spoolData?.type || '未选择';
         }
         
         // Update front view labels
         const frontLabelType = spoolmanSlot.querySelector('.spool-front-label-type');
         if (frontLabelType) {
-          frontLabelType.textContent = spoolData?.type || 'Select';
+          frontLabelType.textContent = spoolData?.type || '未选择';
         }
         
         const frontLabelWeight = spoolmanSlot.querySelector('.spool-front-label-weight');
@@ -29583,11 +29575,11 @@ class Prism3DPrinterCard extends HTMLElement {
       if (newState === 'on') {
         powerBtn.classList.remove('off');
         powerBtn.classList.add('on');
-        powerBtn.title = 'Power Off';
+        powerBtn.title = '关闭电源';
       } else {
         powerBtn.classList.remove('on');
         powerBtn.classList.add('off');
-        powerBtn.title = 'Power On';
+        powerBtn.title = '打开电源';
       }
     }
   }
@@ -29823,7 +29815,7 @@ class Prism3DPrinterCard extends HTMLElement {
     // Get printer name for title
     const deviceId = this.config.printer;
     const device = this._hass.devices?.[deviceId];
-    const printerName = this.config.name || device?.name || '3D Printer';
+    const printerName = this.config.name || device?.name || '3D 打印机';
     
     // Get printer data for info panel
     const data = this.getPrinterData();
@@ -30399,12 +30391,12 @@ class Prism3DPrinterCard extends HTMLElement {
               <div class="prism-info-header-icon">
                 <ha-icon icon="mdi:printer-3d-nozzle" style="width:12px;height:12px;"></ha-icon>
               </div>
-              <span class="prism-info-header-text">Print Info</span>
+              <span class="prism-info-header-text">打印信息</span>
             </div>
             <div class="prism-info-content">
               <div class="prism-info-progress">
                 <div class="prism-info-progress-header">
-                  <span class="prism-info-progress-label">Progress</span>
+                  <span class="prism-info-progress-label">进度</span>
                   <span class="prism-info-progress-value" data-field="progress">${Math.round(data.progress)}%</span>
                 </div>
                 <div class="prism-info-progress-bar">
@@ -30417,7 +30409,7 @@ class Prism3DPrinterCard extends HTMLElement {
                   <ha-icon icon="mdi:clock-outline" style="width:14px;height:14px;"></ha-icon>
                 </div>
                 <div class="prism-info-stat-data">
-                  <div class="prism-info-stat-label">Time Left</div>
+                  <div class="prism-info-stat-label">剩余时间</div>
                   <div class="prism-info-stat-value" data-field="time">${data.printTimeLeft}</div>
                 </div>
               </div>
@@ -30427,7 +30419,7 @@ class Prism3DPrinterCard extends HTMLElement {
                   <ha-icon icon="mdi:layers-triple" style="width:14px;height:14px;"></ha-icon>
                 </div>
                 <div class="prism-info-stat-data">
-                  <div class="prism-info-stat-label">Layer</div>
+                  <div class="prism-info-stat-label">层数</div>
                   <div class="prism-info-stat-value" data-field="layer">${data.currentLayer} <span class="target">/ ${data.totalLayers}</span></div>
                 </div>
               </div>
@@ -30437,7 +30429,7 @@ class Prism3DPrinterCard extends HTMLElement {
                   <ha-icon icon="mdi:printer-3d-nozzle-heat" style="width:14px;height:14px;"></ha-icon>
                 </div>
                 <div class="prism-info-stat-data">
-                  <div class="prism-info-stat-label">Nozzle</div>
+                  <div class="prism-info-stat-label">喷嘴</div>
                   <div class="prism-info-stat-value" data-field="nozzle">${Math.round(data.nozzleTemp)}° <span class="target">/ ${Math.round(data.targetNozzleTemp)}°</span></div>
                 </div>
               </div>
@@ -30447,7 +30439,7 @@ class Prism3DPrinterCard extends HTMLElement {
                   <ha-icon icon="mdi:radiator" style="width:14px;height:14px;"></ha-icon>
                 </div>
                 <div class="prism-info-stat-data">
-                  <div class="prism-info-stat-label">Bed</div>
+                  <div class="prism-info-stat-label">热床</div>
                   <div class="prism-info-stat-value" data-field="bed">${Math.round(data.bedTemp)}° <span class="target">/ ${Math.round(data.targetBedTemp)}°</span></div>
                 </div>
               </div>
@@ -30457,19 +30449,19 @@ class Prism3DPrinterCard extends HTMLElement {
                   <ha-icon icon="mdi:thermometer" style="width:14px;height:14px;"></ha-icon>
                 </div>
                 <div class="prism-info-stat-data">
-                  <div class="prism-info-stat-label">Chamber</div>
+                  <div class="prism-info-stat-label">腔体</div>
                   <div class="prism-info-stat-value" data-field="chamber">${Math.round(data.chamberTemp)}°</div>
                 </div>
               </div>
               
               <div class="prism-info-status">
                 <div class="prism-info-status-dot"></div>
-                <span class="prism-info-status-text" data-field="status">${data.stateStr}</span>
+                <span class="prism-info-status-text" data-field="status">${this._stateLabel(data.stateStr)}</span>
               </div>
               
-              <button class="prism-info-stop-btn" title="Stop Print">
+              <button class="prism-info-stop-btn" title="停止打印">
                 <ha-icon icon="mdi:stop-circle" style="width:16px;height:16px;"></ha-icon>
-                <span>Stop Print</span>
+                <span>停止打印</span>
               </button>
             </div>
           </div>
@@ -30479,12 +30471,12 @@ class Prism3DPrinterCard extends HTMLElement {
             <div class="prism-camera-entity">${entityId}</div>
             <button class="prism-camera-toggle-info active">
               <ha-icon icon="mdi:information" style="width:10px;height:10px;"></ha-icon>
-              <span>Info</span>
+              <span>信息</span>
             </button>
           </div>
           <div class="prism-camera-resize-hint">
             <ha-icon icon="mdi:resize-bottom-right" style="width:12px;height:12px;"></ha-icon>
-            <span>Resize</span>
+            <span>缩放</span>
           </div>
         </div>
         <div class="prism-camera-resize-handle"></div>
@@ -30540,7 +30532,7 @@ class Prism3DPrinterCard extends HTMLElement {
       
       if (stopEntity) {
         // Confirm before stopping
-        if (confirm('Are you sure you want to stop the print?')) {
+        if (confirm('确定要停止当前打印吗？')) {
           try {
             // Determine the domain from entity_id
             const domain = stopEntity.split('.')[0];
@@ -30558,7 +30550,7 @@ class Prism3DPrinterCard extends HTMLElement {
           }
         }
       } else {
-        alert('Stop entity not found. Please check your Moonraker/Klipper integration.');
+        alert('未找到停止打印实体，请检查 Moonraker/Klipper 集成。');
       }
     };
     
@@ -30705,7 +30697,7 @@ class Prism3DPrinterCard extends HTMLElement {
       
       // Update status
       const statusText = overlay.querySelector('[data-field="status"]');
-      if (statusText) statusText.textContent = newData.stateStr;
+      if (statusText) statusText.textContent = this._stateLabel(newData.stateStr);
     }, 2000);
     
     console.log('Prism 3DPrinter: Camera popup opened:', entityId);
@@ -31342,8 +31334,8 @@ class Prism3DPrinterCard extends HTMLElement {
             <div class="prism-multi-title-icon">
               <ha-icon icon="mdi:view-grid"></ha-icon>
             </div>
-            <span>Multi-Printer View</span>
-            <span class="prism-multi-badge">${printerCount} Printers</span>
+            <span>多机位视图</span>
+            <span class="prism-multi-badge">${printerCount} 台打印机</span>
           </div>
           <button class="prism-multi-close">
             <ha-icon icon="mdi:close"></ha-icon>
@@ -31360,12 +31352,12 @@ class Prism3DPrinterCard extends HTMLElement {
                   <span>${printer.name}</span>
                 </div>
                 <div class="prism-multi-cell-actions">
-                  <button class="prism-multi-light-btn" data-light-idx="${idx}" data-device-id="${printer.deviceId}" title="Toggle Light">
+                  <button class="prism-multi-light-btn" data-light-idx="${idx}" data-device-id="${printer.deviceId}" title="开关灯光">
                     <ha-icon icon="mdi:lightbulb-outline"></ha-icon>
                   </button>
                   <div class="prism-multi-cell-status ${printer.isPrinting ? 'printing' : printer.isPaused ? 'paused' : 'idle'}">
                     <div class="prism-multi-status-dot"></div>
-                    <span data-field="status-${idx}">${printer.stateStr}</span>
+                    <span data-field="status-${idx}">${this._stateLabel(printer.stateStr)}</span>
                   </div>
                 </div>
               </div>
@@ -31373,7 +31365,7 @@ class Prism3DPrinterCard extends HTMLElement {
               <div class="prism-multi-info-panel">
                 <div class="prism-multi-progress-section">
                   <div class="prism-multi-progress-header">
-                    <span class="prism-multi-progress-label">Progress</span>
+                    <span class="prism-multi-progress-label">进度</span>
                     <span class="prism-multi-progress-value" data-field="progress-${idx}">${Math.round(printer.progress)}%</span>
                   </div>
                   <div class="prism-multi-progress-bar">
@@ -31382,19 +31374,19 @@ class Prism3DPrinterCard extends HTMLElement {
                 </div>
                 <div class="prism-multi-stats">
                   <div class="prism-multi-stat">
-                    <span class="prism-multi-stat-label">Time Left</span>
+                    <span class="prism-multi-stat-label">剩余时间</span>
                     <span class="prism-multi-stat-value" data-field="time-${idx}">${printer.printTimeLeft}</span>
                   </div>
                   <div class="prism-multi-stat">
-                    <span class="prism-multi-stat-label">Layer</span>
+                    <span class="prism-multi-stat-label">层数</span>
                     <span class="prism-multi-stat-value" data-field="layer-${idx}">${printer.currentLayer} <span class="target">/ ${printer.totalLayers}</span></span>
                   </div>
                   <div class="prism-multi-stat">
-                    <span class="prism-multi-stat-label">Nozzle</span>
+                    <span class="prism-multi-stat-label">喷嘴</span>
                     <span class="prism-multi-stat-value" data-field="nozzle-${idx}">${Math.round(printer.nozzleTemp)}° <span class="target">/ ${Math.round(printer.targetNozzleTemp)}°</span></span>
                   </div>
                   <div class="prism-multi-stat">
-                    <span class="prism-multi-stat-label">Bed</span>
+                    <span class="prism-multi-stat-label">热床</span>
                     <span class="prism-multi-stat-value" data-field="bed-${idx}">${Math.round(printer.bedTemp)}° <span class="target">/ ${Math.round(printer.targetBedTemp)}°</span></span>
                   </div>
                 </div>
@@ -31406,11 +31398,11 @@ class Prism3DPrinterCard extends HTMLElement {
           <div class="prism-multi-footer-left">
             <button class="prism-multi-toggle-info active">
               <ha-icon icon="mdi:information"></ha-icon>
-              <span>Info</span>
+              <span>信息</span>
             </button>
           </div>
           <div class="prism-multi-resize-hint">
-            <span>Drag corner to resize</span>
+            <span>拖动右下角调整大小</span>
           </div>
         </div>
         <div class="prism-multi-resize-handle"></div>
@@ -31637,7 +31629,7 @@ class Prism3DPrinterCard extends HTMLElement {
         
         // Update status
         const statusText = overlay.querySelector(`[data-field="status-${idx}"]`);
-        if (statusText) statusText.textContent = newData.stateStr;
+        if (statusText) statusText.textContent = this._stateLabel(newData.stateStr);
         
         // Update status badge class
         const cell = overlay.querySelector(`[data-printer-idx="${idx}"]`);
@@ -31846,7 +31838,7 @@ class Prism3DPrinterCard extends HTMLElement {
         <div class="spoolman-select-header">
           <div class="spoolman-select-title">
             <ha-icon icon="mdi:selection-ellipse"></ha-icon>
-            <span>Select Spool</span>
+            <span>选择料盘</span>
           </div>
           <button class="spoolman-select-close">
             <ha-icon icon="mdi:close"></ha-icon>
@@ -31856,7 +31848,7 @@ class Prism3DPrinterCard extends HTMLElement {
           ${spools.length === 0 ? `
             <div class="spoolman-no-spools">
               <ha-icon icon="mdi:alert-circle-outline"></ha-icon>
-              <span>No active spools found in Spoolman</span>
+              <span>Spoolman 中没有可用料盘</span>
             </div>
           ` : spools.map(spool => `
             <div class="spoolman-select-item ${spool.entityId === selectedEntityId ? 'selected' : ''}"
@@ -32252,7 +32244,7 @@ class Prism3DPrinterCard extends HTMLElement {
     // Get printer name from device
     const deviceId = this.config.printer;
     const device = this._hass.devices?.[deviceId];
-    const name = this.config.name || device?.name || '3D Printer';
+    const name = this.config.name || device?.name || '3D 打印机';
     
     // Camera: Use configured camera_entity or auto-detected from camera domain
     let resolvedCameraEntity = this.config.camera_entity || cameraEntityAuto;
@@ -32360,7 +32352,7 @@ class Prism3DPrinterCard extends HTMLElement {
       caseFanSpeed: 40,
       currentLayer: 12,
       totalLayers: 28,
-      name: this.config?.name || '3D Printer',
+      name: this.config?.name || '3D 打印机',
       cameraEntity: null,
       cameraImage: null,
       printerImg: this.config?.image || '/local/community/Prism-Dashboard/images/printer-blank.jpg',
@@ -33705,18 +33697,18 @@ class Prism3DPrinterCard extends HTMLElement {
                     <h2 class="title">${data.name}</h2>
                     <div class="status-row">
                         <div class="status-dot"></div>
-                        <span class="status-text">${data.stateStr}</span>
+                        <span class="status-text">${this._stateLabel(data.stateStr)}</span>
                     </div>
                 </div>
             </div>
             <div class="header-right">
                 ${data.lightEntity ? `
-                <button class="header-icon-btn btn-light ${data.isLightOn ? 'active' : ''}" title="Light">
+                <button class="header-icon-btn btn-light ${data.isLightOn ? 'active' : ''}" title="灯光">
                     <ha-icon icon="mdi:lightbulb${data.isLightOn ? '' : '-outline'}"></ha-icon>
                 </button>
                 ` : ''}
                 ${data.cameraEntity ? `
-                <button class="header-icon-btn btn-camera ${this.showCamera ? 'active' : ''}" title="Toggle Camera">
+                <button class="header-icon-btn btn-camera ${this.showCamera ? 'active' : ''}" title="切换摄像头">
                     <ha-icon icon="mdi:camera${this.showCamera ? '' : '-outline'}"></ha-icon>
                 </button>
                 ` : ''}
@@ -33749,7 +33741,7 @@ class Prism3DPrinterCard extends HTMLElement {
                             <div class="spool-front-ao-corners"></div>
                             <!-- Labels inside filament -->
                             <div class="spool-front-label">
-                                <span class="spool-front-label-type">${data.spoolmanData?.type || 'Select'}</span>
+                                <span class="spool-front-label-type">${data.spoolmanData?.type || '未选择'}</span>
                                 ${data.spoolmanData ? `<span class="spool-front-label-weight">${Math.round(data.spoolmanData.remaining)}g</span>` : ''}
                             </div>
                         </div>
@@ -33757,7 +33749,7 @@ class Prism3DPrinterCard extends HTMLElement {
                     </div>
                 </div>
                 <div class="spoolman-info">
-                    <div class="spoolman-type">${data.spoolmanData?.type || 'Select'}</div>
+                    <div class="spoolman-type">${data.spoolmanData?.type || '未选择'}</div>
                 </div>
                 ` : `
                 <!-- Side View (circular spool - default) -->
@@ -33767,7 +33759,7 @@ class Prism3DPrinterCard extends HTMLElement {
                     ${data.spoolmanData ? `<div class="remaining-badge">${Math.round(data.spoolmanData.remaining)}g</div>` : ''}
                 </div>
                 <div class="spoolman-info">
-                    <div class="spoolman-type">${data.spoolmanData?.type || 'Select'}</div>
+                    <div class="spoolman-type">${data.spoolmanData?.type || '未选择'}</div>
                 </div>
                 `}
             </div>
@@ -33777,7 +33769,7 @@ class Prism3DPrinterCard extends HTMLElement {
         <div class="main-visual ${!data.isLightOn ? 'light-off' : ''}">
             ${data.powerSwitch ? `
             <div class="power-btn-container">
-                <button class="power-corner-btn btn-power ${data.isPowerOn ? 'on' : 'off'}" title="Power ${data.isPowerOn ? 'Off' : 'On'}">
+                <button class="power-corner-btn btn-power ${data.isPowerOn ? 'on' : 'off'}" title="${data.isPowerOn ? '关闭电源' : '打开电源'}">
                     <span class="power-icon"><ha-icon icon="${data.powerSwitchIcon}"></ha-icon></span>
                 </button>
             </div>
@@ -33794,8 +33786,8 @@ class Prism3DPrinterCard extends HTMLElement {
                 ${data.showCoverImage ? `
                 <div class="cover-image-container">
                     <div class="cover-image-wrapper ${data.isPrinting ? 'printing' : ''} ${data.isPaused ? 'paused' : ''} ${data.isIdle ? 'idle' : ''}">
-                        <img src="${data.coverImageUrl}" class="cover-image" alt="3D Model Ghost" />
-                        <img src="${data.coverImageUrl}" class="cover-image-progress" style="--progress-height: ${data.progress}%;" alt="3D Model" />
+                        <img src="${data.coverImageUrl}" class="cover-image" alt="3D 模型（半透明）" />
+                        <img src="${data.coverImageUrl}" class="cover-image-progress" style="--progress-height: ${data.progress}%;" alt="3D 模型" />
                         <div class="cover-progress-badge">${Math.round(data.progress)}%</div>
                     </div>
                 </div>
@@ -33807,7 +33799,7 @@ class Prism3DPrinterCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:fan"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value" data-field="model-fan">${Math.round(data.modelFanSpeed)}%</span>
-                            <span class="pill-label">Model</span>
+                            <span class="pill-label">模型</span>
                         </div>
                     </div>
                     ` : ''}
@@ -33816,7 +33808,7 @@ class Prism3DPrinterCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:weather-windy"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value" data-field="aux-fan">${Math.round(data.auxFanSpeed)}%</span>
-                            <span class="pill-label">Aux</span>
+                            <span class="pill-label">辅助</span>
                         </div>
                     </div>
                     ` : ''}
@@ -33825,7 +33817,7 @@ class Prism3DPrinterCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:fan-alert"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value" data-field="case-fan">${Math.round(data.caseFanSpeed)}%</span>
-                            <span class="pill-label">Case</span>
+                            <span class="pill-label">腔体</span>
                         </div>
                     </div>
                     ` : ''}
@@ -33834,7 +33826,7 @@ class Prism3DPrinterCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:water-percent" style="color: #60a5fa;"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value" data-field="humidity">${Math.round(data.humidity)}%</span>
-                            <span class="pill-label">Humid</span>
+                            <span class="pill-label">湿度</span>
                         </div>
                     </div>
                     ` : ''}
@@ -33864,7 +33856,7 @@ class Prism3DPrinterCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:thermometer" style="color: #4ade80;"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value" data-field="chamber-temp">${Math.round(data.chamberTemp)}°</span>
-                            <span class="pill-label">Box</span>
+                            <span class="pill-label">腔温</span>
                         </div>
                     </div>
                     ` : ''}
@@ -33873,7 +33865,7 @@ class Prism3DPrinterCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:thermometer-lines" style="color: #a78bfa;"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value" data-field="custom-temp">${Math.round(data.customTemp)}°</span>
-                            <span class="pill-label">Custom</span>
+                            <span class="pill-label">自定义</span>
                         </div>
                     </div>
                     ` : ''}
@@ -33885,13 +33877,13 @@ class Prism3DPrinterCard extends HTMLElement {
         <div class="stats-row">
             ${this.config.show_time_info !== false ? `
             <div class="stat-group">
-                <span class="stat-label">Time Left</span>
+                <span class="stat-label">剩余时间</span>
                 <span class="stat-val">${data.printTimeLeft}</span>
             </div>
             ` : '<div class="stat-group"></div>'}
             ${this.config.show_layer_info !== false ? `
             <div class="stat-group" style="align-items: flex-end;">
-                <span class="stat-label">Layer</span>
+                <span class="stat-label">层数</span>
                 <span class="stat-val">${data.isIdle ? '--' : data.currentLayer} <span style="font-size: 0.875rem; opacity: 0.4;">/ ${data.isIdle ? '--' : data.totalLayers}</span></span>
             </div>
             ` : '<div class="stat-group"></div>'}
@@ -33903,15 +33895,15 @@ class Prism3DPrinterCard extends HTMLElement {
         </div>
 
         <div class="controls">
-            <button class="btn btn-secondary btn-home" ${data.isIdle ? '' : 'disabled'} title="Home All Axes">
+            <button class="btn btn-secondary btn-home" ${data.isIdle ? '' : 'disabled'} title="全部轴归零">
                 <ha-icon icon="mdi:home"></ha-icon>
             </button>
-            <button class="btn btn-secondary btn-stop" ${data.isIdle ? 'disabled' : ''} title="Stop Print">
+            <button class="btn btn-secondary btn-stop" ${data.isIdle ? 'disabled' : ''} title="停止打印">
                 <ha-icon icon="mdi:stop"></ha-icon>
             </button>
             <button class="btn btn-primary btn-pause ${data.isPrinting ? 'printing' : ''}" ${data.isIdle ? 'disabled' : ''}>
                 <ha-icon icon="${data.isPaused ? 'mdi:play' : 'mdi:pause'}"></ha-icon>
-                ${data.isPaused ? 'Resume Print' : data.isPrinting ? 'Pause Print' : 'Control'}
+                ${data.isPaused ? '继续打印' : data.isPrinting ? '暂停打印' : '控制'}
             </button>
         </div>
 
@@ -33919,6 +33911,27 @@ class Prism3DPrinterCard extends HTMLElement {
     `;
 
     this.setupListeners();
+  }
+
+  // Map printer status values to Chinese display labels
+  _stateLabel(raw) {
+    if (raw === null || raw === undefined || raw === '') return '--';
+    const s = String(raw).trim();
+    const key = s.toLowerCase();
+    const map = {
+      'idle': '空闲', 'printing': '打印中', 'print': '打印中', 'prepare': '准备中',
+      'preparing': '准备中', 'heating': '加热中', 'homing': '回零中',
+      'paused': '已暂停', 'pause': '已暂停', 'pausiert': '已暂停',
+      'finished': '已完成', 'finish': '已完成', 'complete': '已完成', 'completed': '已完成',
+      'stopped': '已停止', 'stop': '已停止', 'cancelled': '已取消', 'canceled': '已取消',
+      'error': '故障', 'failed': '失败', 'failure': '失败', 'standby': '待机', 'ready': '就绪',
+      'busy': '忙碌中', 'offline': '离线', 'unavailable': '不可用', 'unknown': '未知',
+      'druckt': '打印中', 'kalibrierung': '校准中', 'calibrating': '校准中',
+      'scanning': '扫描中', 'leveling': '调平中', 'cooling': '冷却中', 'waiting': '等待中'
+    };
+    if (map[key]) return map[key];
+    if (key === 'idle') return '空闲';
+    return s.charAt(0).toUpperCase() + s.slice(1);
   }
 
   getCardSize() {
@@ -33931,11 +33944,10 @@ customElements.define('prism-3dprinter', Prism3DPrinterCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: 'prism-3dprinter',
-  name: 'Prism 3D Printer',
+  name: 'Prism 3D 打印机',
   preview: true,
-  description: '3D Printer card for Moonraker/Klipper printers (Voron, Prusa, RatRig, etc.)'
+  description: '适用于 Moonraker/Klipper 打印机（Voron、Prusa、RatRig 等）的 3D 打印机卡片（中文界面）'
 });
-
 
 })();
 
@@ -41006,7 +41018,7 @@ const SUPPORTED_PRINTER_MODELS = [
   // Creality Hi - supported by ha_creality_ws
   'Creality Hi',
   // Generic Creality
-  'Creality Printer', 'Creality',
+  '创想三维打印机', 'Creality',
   // Moonraker/Klipper (for rooted Creality printers)
   '3D Printer', 'Printer', 'FDM Printer'
 ];
@@ -41054,7 +41066,7 @@ class PrismCrealityCard extends HTMLElement {
   static getStubConfig() {
     return {
       printer: '',
-      name: 'Creality Printer',
+      name: '创想三维打印机',
       camera_entity: ''
     };
   }
@@ -41096,123 +41108,123 @@ class PrismCrealityCard extends HTMLElement {
       schema: [
         {
           name: 'printer',
-          label: 'Printer Device (ha_creality_ws or Moonraker)',
+          label: '打印机设备（ha_creality_ws 或 Moonraker）',
           required: true,
           selector: { device: { filter: printerFilterCombinations } }
         },
         {
           name: 'name',
-          label: 'Printer name (optional)',
+          label: '打印机名称（可选）',
           selector: { text: {} }
         },
         {
           name: 'camera_entity',
-          label: 'Camera entity (e.g. camera.creality_k1_se_camera)',
+          label: '摄像头实体（如 camera.creality_k1_se_camera）',
           selector: { entity: { domain: 'camera' } }
         },
         {
           name: 'light_switch',
-          label: 'Light switch entity (e.g. switch.creality_light)',
+          label: '灯光开关实体（如 switch.creality_light）',
           selector: { entity: { domain: ['light', 'switch'] } }
         },
         {
           name: 'image',
-          label: 'Printer image path (optional, supports .png, .jpg, .webp)',
+          label: '打印机图片路径（可选，支持 .png、.jpg、.webp）',
           selector: { text: {} }
         },
         {
           name: 'show_cover_image',
-          label: 'Show 3D model preview (Thumbnail) with print progress',
+          label: '在打印机图片上显示 3D 模型预览（缩略图）与打印进度',
           selector: { boolean: {} }
         },
         {
           name: 'cover_image_entity',
-          label: 'Cover image/thumbnail entity (optional - auto-detected if not set)',
+          label: '封面/缩略图实体（可选，留空自动识别）',
           selector: { entity: { domain: ['camera', 'image'] } }
         },
         {
           name: 'custom_humidity',
-          label: 'Custom humidity sensor (optional)',
+          label: '自定义湿度传感器（可选）',
           selector: { entity: { domain: 'sensor', device_class: 'humidity' } }
         },
         {
           name: 'custom_temperature',
-          label: 'Custom temperature sensor (optional)',
+          label: '自定义温度传感器（可选）',
           selector: { entity: { domain: 'sensor', device_class: 'temperature' } }
         },
         {
           name: 'power_switch',
-          label: 'Power switch (optional)',
+          label: '电源开关（可选）',
           selector: { entity: { domain: 'switch' } }
         },
         {
           name: 'power_switch_icon',
-          label: 'Power switch icon (default: mdi:power)',
+          label: '电源开关图标（默认 mdi:power）',
           selector: { icon: {} }
         },
         // Display Options section - toggle visibility of chips/overlays
         {
           type: 'expandable',
           name: '',
-          title: 'Display Options',
+          title: '显示选项',
           schema: [
             {
               name: 'show_model_fan',
-              label: 'Show Model/Part Fan',
+              label: '显示模型风扇',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_aux_fan',
-              label: 'Show Side Fan',
+              label: '显示侧向风扇',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_case_fan',
-              label: 'Show Case/Enclosure Fan',
+              label: '显示腔体风扇',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_nozzle_temp',
-              label: 'Show Nozzle Temperature',
+              label: '显示喷嘴温度',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_bed_temp',
-              label: 'Show Bed Temperature',
+              label: '显示热床温度',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_chamber_temp',
-              label: 'Show Chamber Temperature',
+              label: '显示腔体温度',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_humidity',
-              label: 'Show Humidity (if configured)',
+              label: '显示湿度（已配置时）',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_custom_temp',
-              label: 'Show Custom Temperature (if configured)',
+              label: '显示自定义温度（已配置时）',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_layer_info',
-              label: 'Show Layer Information',
+              label: '显示层数信息',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_time_info',
-              label: 'Show Time Left / ETA',
+              label: '显示剩余时间 / 预计完成时间',
               default: true,
               selector: { boolean: {} }
             }
@@ -41222,35 +41234,35 @@ class PrismCrealityCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'CFS (Creality Filament System)',
+          title: 'CFS 耗材系统（Creality Filament System）',
           schema: [
             {
               name: 'show_cfs',
-              label: 'Show CFS filament slots (auto-detected from ha_creality_ws)',
+              label: '显示 CFS 耗材料槽（从 ha_creality_ws 自动识别）',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_cfs_info',
-              label: 'Show CFS Temperature & Humidity',
+              label: '显示 CFS 温度与湿度',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_external_spool',
-              label: 'Show External Spool (if available)',
+              label: '显示外部料盘（如有）',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'spool_view',
-              label: 'Spool Display Style (Side = circular, Front = AMS-style vertical)',
+              label: '料盘显示样式（侧面＝圆形，正面＝AMS 竖条）',
               default: 'side',
               selector: { 
                 select: { 
                   options: [
-                    { value: 'side', label: 'Side (Circular - Default)' },
-                    { value: 'front', label: 'Front (AMS-Style)' }
+                    { value: 'side', label: '侧面（圆形，默认）' },
+                    { value: 'front', label: '正面（AMS 竖条）' }
                   ]
                 } 
               }
@@ -41261,37 +41273,37 @@ class PrismCrealityCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Spoolman Integration',
+          title: 'Spoolman 耗材管理',
           schema: [
             {
               name: 'enable_spoolman',
-              label: 'Enable Spoolman spool selection (for printers without CFS)',
+              label: '启用 Spoolman 料盘选择（适用于无 CFS 的打印机）',
               selector: { boolean: {} }
             },
             {
               name: 'active_spool_id_entity',
-              label: 'Active Spool ID Entity (Moonraker spool_id sensor for auto-sync)',
+              label: '当前料盘 ID 实体（Moonraker spool_id 传感器，用于自动同步）',
               selector: { entity: { domain: 'sensor' } }
             },
             {
               name: 'filament_usage_entity',
-              label: 'Filament Usage Entity (Used Material Length)',
+              label: '耗材用量实体（已用材料长度）',
               selector: { entity: { domain: 'sensor' } }
             },
             {
               name: 'enable_spoolman_tracking',
-              label: 'Auto-track filament usage to Spoolman after print completes',
+              label: '打印完成后自动将耗材用量回写 Spoolman',
               selector: { boolean: {} }
             },
             {
               name: 'spool_view',
-              label: 'Spool Display Style (Side = circular, Front = AMS-style vertical)',
+              label: '料盘显示样式（侧面＝圆形，正面＝AMS 竖条）',
               default: 'side',
               selector: { 
                 select: { 
                   options: [
-                    { value: 'side', label: 'Side (Circular - Default)' },
-                    { value: 'front', label: 'Front (AMS-Style)' }
+                    { value: 'side', label: '侧面（圆形，默认）' },
+                    { value: 'front', label: '正面（AMS 竖条）' }
                   ]
                 } 
               }
@@ -41302,56 +41314,56 @@ class PrismCrealityCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Multi-Printer Camera View',
+          title: '多机位摄像头视图',
           schema: [
             {
               name: 'multi_printer_enabled',
-              label: 'Enable Multi-Printer View (show multiple printers in camera popup)',
+              label: '启用多机位视图（在摄像头弹窗中显示多台打印机）',
               selector: { boolean: {} }
             },
             {
               name: 'multi_printer_2',
-              label: 'Printer 2 (optional)',
+              label: '打印机 2（可选）',
               selector: { device: { filter: printerFilterCombinations } }
             },
             {
               name: 'multi_camera_2',
-              label: 'Printer 2 Camera (auto-detected if not set)',
+              label: '打印机 2 摄像头（留空自动识别）',
               selector: { entity: { domain: 'camera' } }
             },
             {
               name: 'multi_name_2',
-              label: 'Printer 2 Name (optional)',
+              label: '打印机 2 名称（可选）',
               selector: { text: {} }
             },
             {
               name: 'multi_printer_3',
-              label: 'Printer 3 (optional)',
+              label: '打印机 3（可选）',
               selector: { device: { filter: printerFilterCombinations } }
             },
             {
               name: 'multi_camera_3',
-              label: 'Printer 3 Camera (auto-detected if not set)',
+              label: '打印机 3 摄像头（留空自动识别）',
               selector: { entity: { domain: 'camera' } }
             },
             {
               name: 'multi_name_3',
-              label: 'Printer 3 Name (optional)',
+              label: '打印机 3 名称（可选）',
               selector: { text: {} }
             },
             {
               name: 'multi_printer_4',
-              label: 'Printer 4 (optional)',
+              label: '打印机 4（可选）',
               selector: { device: { filter: printerFilterCombinations } }
             },
             {
               name: 'multi_camera_4',
-              label: 'Printer 4 Camera (auto-detected if not set)',
+              label: '打印机 4 摄像头（留空自动识别）',
               selector: { entity: { domain: 'camera' } }
             },
             {
               name: 'multi_name_4',
-              label: 'Printer 4 Name (optional)',
+              label: '打印机 4 名称（可选）',
               selector: { text: {} }
             }
           ]
@@ -41360,16 +41372,16 @@ class PrismCrealityCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Notifications',
+          title: '通知',
           schema: [
             {
               name: 'enable_notifications',
-              label: 'Enable status change notifications',
+              label: '启用状态变化通知',
               selector: { boolean: {} }
             },
             {
               name: 'notification_target',
-              label: 'Notification target (select devices)',
+              label: '通知目标（选择设备）',
               selector: { 
                 target: {
                   device: {
@@ -41380,27 +41392,27 @@ class PrismCrealityCard extends HTMLElement {
             },
             {
               name: 'notify_on_complete',
-              label: 'Notify when print completes',
+              label: '打印完成时通知',
               selector: { boolean: {} }
             },
             {
               name: 'notify_on_pause',
-              label: 'Notify when print pauses',
+              label: '打印暂停时通知',
               selector: { boolean: {} }
             },
             {
               name: 'notify_on_failed',
-              label: 'Notify when print fails',
+              label: '打印失败时通知',
               selector: { boolean: {} }
             },
             {
               name: 'notify_on_filament_change',
-              label: 'Notify on filament change',
+              label: '换料时通知',
               selector: { boolean: {} }
             },
             {
               name: 'notification_url',
-              label: 'Dashboard URL (opens on tap, e.g. /lovelace/printers)',
+              label: '仪表盘链接（点击通知打开，如 /lovelace/printers）',
               selector: { text: {} }
             }
           ]
@@ -41687,7 +41699,7 @@ class PrismCrealityCard extends HTMLElement {
   getPrinterDataForDevice(deviceId, customCameraEntity, customName) {
     if (!this._hass || !deviceId) {
       return {
-        name: customName || 'Unknown Printer',
+        name: customName || '未知打印机',
         progress: 0,
         stateStr: 'unavailable',
         isPrinting: false,
@@ -41875,7 +41887,7 @@ class PrismCrealityCard extends HTMLElement {
 
     // Device name
     const device = this._hass.devices?.[deviceId];
-    const name = customName || device?.name || 'Creality Printer';
+    const name = customName || device?.name || '创想三维打印机';
 
     return {
       deviceId,
@@ -42032,7 +42044,7 @@ class PrismCrealityCard extends HTMLElement {
     updateText('.title', data.name);
     
     // Update status
-    updateText('.status-text', data.stateStr);
+    updateText('.status-text', this._stateLabel(data.stateStr));
     
     // Update printer icon state
     const printerIcon = this.shadowRoot.querySelector('.printer-icon');
@@ -42121,11 +42133,11 @@ class PrismCrealityCard extends HTMLElement {
         if (data.isPowerOn) {
           powerBtn.classList.remove('off');
           powerBtn.classList.add('on');
-          powerBtn.title = 'Power Off';
+          powerBtn.title = '关闭电源';
         } else {
           powerBtn.classList.remove('on');
           powerBtn.classList.add('off');
-          powerBtn.title = 'Power On';
+          powerBtn.title = '打开电源';
         }
       }
     }
@@ -42206,13 +42218,13 @@ class PrismCrealityCard extends HTMLElement {
         // Update type text (side view)
         const cfsType = spoolmanSlot.querySelector('.cfs-type');
         if (cfsType) {
-          cfsType.textContent = spoolData?.type || 'Select';
+          cfsType.textContent = spoolData?.type || '未选择';
         }
         
         // Update front view labels
         const frontLabelType = spoolmanSlot.querySelector('.spool-front-label-type');
         if (frontLabelType) {
-          frontLabelType.textContent = spoolData?.type || 'Select';
+          frontLabelType.textContent = spoolData?.type || '未选择';
         }
         
         const frontLabelWeight = spoolmanSlot.querySelector('.spool-front-label-weight');
@@ -42420,7 +42432,7 @@ class PrismCrealityCard extends HTMLElement {
     if (colorEl) colorEl.style.backgroundColor = color;
     if (nameEl) nameEl.textContent = fullName;
     if (typeEl) typeEl.textContent = filamentType || type;
-    if (remainingEl) remainingEl.textContent = remaining >= 0 ? `${remaining}%` : 'Unknown';
+    if (remainingEl) remainingEl.textContent = remaining >= 0 ? `${remaining}%` : '未知';
     if (slotEl) slotEl.textContent = slotDisplay;
     
     // Show popup
@@ -42548,7 +42560,7 @@ class PrismCrealityCard extends HTMLElement {
           spools.push({
             entityId,
             id: attrs.id,
-            name: attrs.filament_name || attrs.friendly_name || 'Unknown Spool',
+            name: attrs.filament_name || attrs.friendly_name || '未知料盘',
             type: attrs.filament_material || 'PLA',
             color: attrs.filament_color_hex ? `#${attrs.filament_color_hex}` : '#666666',
             remaining: remaining,
@@ -42600,7 +42612,7 @@ class PrismCrealityCard extends HTMLElement {
     return {
       entityId,
       id: attrs.id,
-      name: attrs.filament_name || attrs.friendly_name || 'Unknown',
+      name: attrs.filament_name || attrs.friendly_name || '未知',
       type: attrs.filament_material || 'PLA',
       color: attrs.filament_color_hex ? `#${attrs.filament_color_hex}` : '#666666',
       remaining: remaining,
@@ -42626,7 +42638,7 @@ class PrismCrealityCard extends HTMLElement {
         <div class="spoolman-select-header">
           <div class="spoolman-select-title">
             <ha-icon icon="mdi:selection-ellipse"></ha-icon>
-            <span>Select Spool</span>
+            <span>选择料盘</span>
           </div>
           <button class="spoolman-select-close">
             <ha-icon icon="mdi:close"></ha-icon>
@@ -42636,7 +42648,7 @@ class PrismCrealityCard extends HTMLElement {
           ${spools.length === 0 ? `
             <div class="spoolman-no-spools">
               <ha-icon icon="mdi:alert-circle-outline"></ha-icon>
-              <span>No active spools found in Spoolman</span>
+              <span>Spoolman 中没有可用料盘</span>
             </div>
           ` : spools.map(spool => `
             <div class="spoolman-select-item ${spool.entityId === selectedEntityId ? 'selected' : ''}"
@@ -42863,7 +42875,7 @@ class PrismCrealityCard extends HTMLElement {
       return;
     }
     
-    const printerName = this.config.name || 'Creality Printer';
+    const printerName = this.config.name || '创想三维打印机';
     
     // Build click URL - opens dashboard when notification is tapped
     const clickUrl = this.config.notification_url || '/lovelace';
@@ -42911,15 +42923,15 @@ class PrismCrealityCard extends HTMLElement {
     
     const oldStatus = this._lastPrintStatus.toLowerCase();
     const newStatus = currentStatus.toLowerCase();
-    const name = printerName || this.config.name || 'Printer';
+    const name = printerName || this.config.name || '打印机';
     
     // Notify on completion
     if (this.config.notify_on_complete && 
         (newStatus === 'finish' || newStatus === 'finished' || newStatus === 'complete' || 
          newStatus === 'completed' || newStatus === 'idle' && oldStatus === 'printing')) {
       this.sendNotification(
-        `${name} has finished printing! 🎉`,
-        'Print Complete',
+        `${name} 打印完成！🎉`,
+        '打印完成',
         { priority: 'high', notification_icon: 'mdi:printer-3d-nozzle-check' }
       );
     }
@@ -42928,8 +42940,8 @@ class PrismCrealityCard extends HTMLElement {
     else if (this.config.notify_on_pause && 
              (newStatus === 'pause' || newStatus === 'paused' || newStatus === 'paused_user')) {
       this.sendNotification(
-        `${name} has paused printing. ⏸️`,
-        'Print Paused',
+        `${name} 已暂停打印。⏸️`,
+        '打印已暂停',
         { priority: 'default', notification_icon: 'mdi:pause-circle' }
       );
     }
@@ -42938,20 +42950,20 @@ class PrismCrealityCard extends HTMLElement {
     else if (this.config.notify_on_failed && 
              (newStatus === 'failed' || newStatus === 'error' || newStatus === 'cancelled')) {
       this.sendNotification(
-        `${name} print failed! ❌`,
-        'Print Failed',
+        `${name} 打印失败！❌`,
+        '打印失败',
         { priority: 'high', notification_icon: 'mdi:alert-circle' }
       );
     }
     
-    // Notify on filament change
+    // 换料时通知
     else if (this.config.notify_on_filament_change && 
              (newStatus === 'changing_filament' || newStatus === 'filament_loading' || 
               newStatus === 'filament_unloading' || newStatus === 'paused_filament_runout' ||
               newStatus === 'filament_runout')) {
       this.sendNotification(
-        `${name} requires filament change. 🔄`,
-        'Filament Change',
+        `${name} 需要更换耗材。🔄`,
+        '需要换料',
         { priority: 'high', notification_icon: 'mdi:swap-vertical' }
       );
     }
@@ -42978,11 +42990,11 @@ class PrismCrealityCard extends HTMLElement {
       if (newState === 'on') {
         powerBtn.classList.remove('off');
         powerBtn.classList.add('on');
-        powerBtn.title = 'Power Off';
+        powerBtn.title = '关闭电源';
       } else {
         powerBtn.classList.remove('on');
         powerBtn.classList.add('off');
-        powerBtn.title = 'Power On';
+        powerBtn.title = '打开电源';
       }
     }
   }
@@ -43220,7 +43232,7 @@ class PrismCrealityCard extends HTMLElement {
     // Get printer name for title
     const deviceId = this.config.printer;
     const device = this._hass.devices?.[deviceId];
-    const printerName = this.config.name || device?.name || 'Creality Printer';
+    const printerName = this.config.name || device?.name || '创想三维打印机';
     
     // Get printer data for info panel
     const data = this.getPrinterData();
@@ -43796,12 +43808,12 @@ class PrismCrealityCard extends HTMLElement {
               <div class="prism-info-header-icon">
                 <ha-icon icon="mdi:printer-3d-nozzle" style="width:12px;height:12px;"></ha-icon>
               </div>
-              <span class="prism-info-header-text">Print Info</span>
+              <span class="prism-info-header-text">打印信息</span>
             </div>
             <div class="prism-info-content">
               <div class="prism-info-progress">
                 <div class="prism-info-progress-header">
-                  <span class="prism-info-progress-label">Progress</span>
+                  <span class="prism-info-progress-label">进度</span>
                   <span class="prism-info-progress-value" data-field="progress">${Math.round(data.progress)}%</span>
                 </div>
                 <div class="prism-info-progress-bar">
@@ -43814,7 +43826,7 @@ class PrismCrealityCard extends HTMLElement {
                   <ha-icon icon="mdi:clock-outline" style="width:14px;height:14px;"></ha-icon>
                 </div>
                 <div class="prism-info-stat-data">
-                  <div class="prism-info-stat-label">Time Left</div>
+                  <div class="prism-info-stat-label">剩余时间</div>
                   <div class="prism-info-stat-value" data-field="time">${data.printTimeLeft}</div>
                 </div>
               </div>
@@ -43824,7 +43836,7 @@ class PrismCrealityCard extends HTMLElement {
                   <ha-icon icon="mdi:layers-triple" style="width:14px;height:14px;"></ha-icon>
                 </div>
                 <div class="prism-info-stat-data">
-                  <div class="prism-info-stat-label">Layer</div>
+                  <div class="prism-info-stat-label">层数</div>
                   <div class="prism-info-stat-value" data-field="layer">${data.currentLayer} <span class="target">/ ${data.totalLayers}</span></div>
                 </div>
               </div>
@@ -43834,7 +43846,7 @@ class PrismCrealityCard extends HTMLElement {
                   <ha-icon icon="mdi:printer-3d-nozzle-heat" style="width:14px;height:14px;"></ha-icon>
                 </div>
                 <div class="prism-info-stat-data">
-                  <div class="prism-info-stat-label">Nozzle</div>
+                  <div class="prism-info-stat-label">喷嘴</div>
                   <div class="prism-info-stat-value" data-field="nozzle">${Math.round(data.nozzleTemp)}° <span class="target">/ ${Math.round(data.targetNozzleTemp)}°</span></div>
                 </div>
               </div>
@@ -43844,7 +43856,7 @@ class PrismCrealityCard extends HTMLElement {
                   <ha-icon icon="mdi:radiator" style="width:14px;height:14px;"></ha-icon>
                 </div>
                 <div class="prism-info-stat-data">
-                  <div class="prism-info-stat-label">Bed</div>
+                  <div class="prism-info-stat-label">热床</div>
                   <div class="prism-info-stat-value" data-field="bed">${Math.round(data.bedTemp)}° <span class="target">/ ${Math.round(data.targetBedTemp)}°</span></div>
                 </div>
               </div>
@@ -43854,19 +43866,19 @@ class PrismCrealityCard extends HTMLElement {
                   <ha-icon icon="mdi:thermometer" style="width:14px;height:14px;"></ha-icon>
                 </div>
                 <div class="prism-info-stat-data">
-                  <div class="prism-info-stat-label">Chamber</div>
+                  <div class="prism-info-stat-label">腔体</div>
                   <div class="prism-info-stat-value" data-field="chamber">${Math.round(data.chamberTemp)}°</div>
                 </div>
               </div>
               
               <div class="prism-info-status">
                 <div class="prism-info-status-dot"></div>
-                <span class="prism-info-status-text" data-field="status">${data.stateStr}</span>
+                <span class="prism-info-status-text" data-field="status">${this._stateLabel(data.stateStr)}</span>
               </div>
               
-              <button class="prism-info-stop-btn" title="Stop Print">
+              <button class="prism-info-stop-btn" title="停止打印">
                 <ha-icon icon="mdi:stop-circle" style="width:16px;height:16px;"></ha-icon>
-                <span>Stop Print</span>
+                <span>停止打印</span>
               </button>
             </div>
           </div>
@@ -43876,12 +43888,12 @@ class PrismCrealityCard extends HTMLElement {
             <div class="prism-camera-entity">${entityId}</div>
             <button class="prism-camera-toggle-info active">
               <ha-icon icon="mdi:information" style="width:10px;height:10px;"></ha-icon>
-              <span>Info</span>
+              <span>信息</span>
             </button>
           </div>
           <div class="prism-camera-resize-hint">
             <ha-icon icon="mdi:resize-bottom-right" style="width:12px;height:12px;"></ha-icon>
-            <span>Resize</span>
+            <span>缩放</span>
           </div>
         </div>
         <div class="prism-camera-resize-handle"></div>
@@ -43937,7 +43949,7 @@ class PrismCrealityCard extends HTMLElement {
       
       if (stopEntity) {
         // Confirm before stopping
-        if (confirm('Are you sure you want to stop the print?')) {
+        if (confirm('确定要停止当前打印吗？')) {
           try {
             // Determine the domain from entity_id
             const domain = stopEntity.split('.')[0];
@@ -43955,7 +43967,7 @@ class PrismCrealityCard extends HTMLElement {
           }
         }
       } else {
-        alert('Stop entity not found. Please check your Creality integration.');
+        alert('未找到停止打印实体，请检查创想三维集成。');
       }
     };
     
@@ -44102,7 +44114,7 @@ class PrismCrealityCard extends HTMLElement {
       
       // Update status
       const statusText = overlay.querySelector('[data-field="status"]');
-      if (statusText) statusText.textContent = newData.stateStr;
+      if (statusText) statusText.textContent = this._stateLabel(newData.stateStr);
     }, 2000);
     
     console.log('Prism Creality: Camera popup opened:', entityId);
@@ -44739,8 +44751,8 @@ class PrismCrealityCard extends HTMLElement {
             <div class="prism-multi-title-icon">
               <ha-icon icon="mdi:view-grid"></ha-icon>
             </div>
-            <span>Multi-Printer View</span>
-            <span class="prism-multi-badge">${printerCount} Printers</span>
+            <span>多机位视图</span>
+            <span class="prism-multi-badge">${printerCount} 台打印机</span>
           </div>
           <button class="prism-multi-close">
             <ha-icon icon="mdi:close"></ha-icon>
@@ -44757,12 +44769,12 @@ class PrismCrealityCard extends HTMLElement {
                   <span>${printer.name}</span>
                 </div>
                 <div class="prism-multi-cell-actions">
-                  <button class="prism-multi-light-btn" data-light-idx="${idx}" data-device-id="${printer.deviceId}" title="Toggle Light">
+                  <button class="prism-multi-light-btn" data-light-idx="${idx}" data-device-id="${printer.deviceId}" title="开关灯光">
                     <ha-icon icon="mdi:lightbulb-outline"></ha-icon>
                   </button>
                   <div class="prism-multi-cell-status ${printer.isPrinting ? 'printing' : printer.isPaused ? 'paused' : 'idle'}">
                     <div class="prism-multi-status-dot"></div>
-                    <span data-field="status-${idx}">${printer.stateStr}</span>
+                    <span data-field="status-${idx}">${this._stateLabel(printer.stateStr)}</span>
                   </div>
                 </div>
               </div>
@@ -44770,7 +44782,7 @@ class PrismCrealityCard extends HTMLElement {
               <div class="prism-multi-info-panel">
                 <div class="prism-multi-progress-section">
                   <div class="prism-multi-progress-header">
-                    <span class="prism-multi-progress-label">Progress</span>
+                    <span class="prism-multi-progress-label">进度</span>
                     <span class="prism-multi-progress-value" data-field="progress-${idx}">${Math.round(printer.progress)}%</span>
                   </div>
                   <div class="prism-multi-progress-bar">
@@ -44779,19 +44791,19 @@ class PrismCrealityCard extends HTMLElement {
                 </div>
                 <div class="prism-multi-stats">
                   <div class="prism-multi-stat">
-                    <span class="prism-multi-stat-label">Time Left</span>
+                    <span class="prism-multi-stat-label">剩余时间</span>
                     <span class="prism-multi-stat-value" data-field="time-${idx}">${printer.printTimeLeft}</span>
                   </div>
                   <div class="prism-multi-stat">
-                    <span class="prism-multi-stat-label">Layer</span>
+                    <span class="prism-multi-stat-label">层数</span>
                     <span class="prism-multi-stat-value" data-field="layer-${idx}">${printer.currentLayer} <span class="target">/ ${printer.totalLayers}</span></span>
                   </div>
                   <div class="prism-multi-stat">
-                    <span class="prism-multi-stat-label">Nozzle</span>
+                    <span class="prism-multi-stat-label">喷嘴</span>
                     <span class="prism-multi-stat-value" data-field="nozzle-${idx}">${Math.round(printer.nozzleTemp)}° <span class="target">/ ${Math.round(printer.targetNozzleTemp)}°</span></span>
                   </div>
                   <div class="prism-multi-stat">
-                    <span class="prism-multi-stat-label">Bed</span>
+                    <span class="prism-multi-stat-label">热床</span>
                     <span class="prism-multi-stat-value" data-field="bed-${idx}">${Math.round(printer.bedTemp)}° <span class="target">/ ${Math.round(printer.targetBedTemp)}°</span></span>
                   </div>
                 </div>
@@ -44803,11 +44815,11 @@ class PrismCrealityCard extends HTMLElement {
           <div class="prism-multi-footer-left">
             <button class="prism-multi-toggle-info active">
               <ha-icon icon="mdi:information"></ha-icon>
-              <span>Info</span>
+              <span>信息</span>
             </button>
           </div>
           <div class="prism-multi-resize-hint">
-            <span>Drag corner to resize</span>
+            <span>拖动右下角调整大小</span>
           </div>
         </div>
         <div class="prism-multi-resize-handle"></div>
@@ -45034,7 +45046,7 @@ class PrismCrealityCard extends HTMLElement {
         
         // Update status
         const statusText = overlay.querySelector(`[data-field="status-${idx}"]`);
-        if (statusText) statusText.textContent = newData.stateStr;
+        if (statusText) statusText.textContent = this._stateLabel(newData.stateStr);
         
         // Update status badge class
         const cell = overlay.querySelector(`[data-printer-idx="${idx}"]`);
@@ -45347,7 +45359,7 @@ class PrismCrealityCard extends HTMLElement {
     // Get printer name from device
     const deviceId = this.config.printer;
     const device = this._hass.devices?.[deviceId];
-    const name = this.config.name || device?.name || 'Creality Printer';
+    const name = this.config.name || device?.name || '创想三维打印机';
     
     // Camera: Use configured camera_entity or auto-detected from camera domain
     let resolvedCameraEntity = this.config.camera_entity || cameraEntityAuto;
@@ -45642,7 +45654,7 @@ class PrismCrealityCard extends HTMLElement {
       caseFanSpeed: 40,
       currentLayer: 12,
       totalLayers: 28,
-      name: this.config?.name || 'Creality Printer',
+      name: this.config?.name || '创想三维打印机',
       cameraEntity: null,
       cameraImage: null,
       printerImg: this._getPrinterImage(),
@@ -47212,18 +47224,18 @@ class PrismCrealityCard extends HTMLElement {
                     <h2 class="title">${data.name}</h2>
                     <div class="status-row">
                         <div class="status-dot"></div>
-                        <span class="status-text">${data.stateStr}</span>
+                        <span class="status-text">${this._stateLabel(data.stateStr)}</span>
                     </div>
                 </div>
             </div>
             <div class="header-right">
                 ${data.lightEntity ? `
-                <button class="header-icon-btn btn-light ${data.isLightOn ? 'active' : ''}" title="Light">
+                <button class="header-icon-btn btn-light ${data.isLightOn ? 'active' : ''}" title="灯光">
                     <ha-icon icon="mdi:lightbulb${data.isLightOn ? '' : '-outline'}"></ha-icon>
                 </button>
                 ` : ''}
                 ${data.cameraEntity ? `
-                <button class="header-icon-btn btn-camera ${this.showCamera ? 'active' : ''}" title="Toggle Camera">
+                <button class="header-icon-btn btn-camera ${this.showCamera ? 'active' : ''}" title="切换摄像头">
                     <ha-icon icon="mdi:camera${this.showCamera ? '' : '-outline'}"></ha-icon>
                 </button>
                 ` : ''}
@@ -47314,8 +47326,8 @@ class PrismCrealityCard extends HTMLElement {
                 <div class="filament-popup-header">
                     <div class="filament-popup-color"></div>
                     <div class="filament-popup-title">
-                        <div class="filament-popup-name">Filament</div>
-                        <div class="filament-popup-type">Type</div>
+                        <div class="filament-popup-name">耗材</div>
+                        <div class="filament-popup-type">类型</div>
                     </div>
                     <button class="filament-popup-close">
                         <ha-icon icon="mdi:close"></ha-icon>
@@ -47323,11 +47335,11 @@ class PrismCrealityCard extends HTMLElement {
                 </div>
                 <div class="filament-popup-body">
                     <div class="filament-popup-stat">
-                        <span class="filament-popup-stat-label">Remaining</span>
+                        <span class="filament-popup-stat-label">剩余</span>
                         <span class="filament-popup-stat-value filament-stat-remaining">?%</span>
                     </div>
                     <div class="filament-popup-stat">
-                        <span class="filament-popup-stat-label">Position</span>
+                        <span class="filament-popup-stat-label">位置</span>
                         <span class="filament-popup-stat-value filament-stat-slot">--</span>
                     </div>
                 </div>
@@ -47361,7 +47373,7 @@ class PrismCrealityCard extends HTMLElement {
                             <div class="spool-front-ao-corners"></div>
                             <!-- Labels inside filament -->
                             <div class="spool-front-label">
-                                <span class="spool-front-label-type">${data.spoolmanData?.type || 'Select'}</span>
+                                <span class="spool-front-label-type">${data.spoolmanData?.type || '未选择'}</span>
                                 ${data.spoolmanData ? `<span class="spool-front-label-weight">${Math.round(data.spoolmanData.remaining)}g</span>` : ''}
                             </div>
                         </div>
@@ -47369,7 +47381,7 @@ class PrismCrealityCard extends HTMLElement {
                     </div>
                 </div>
                 <div class="cfs-info">
-                    <div class="cfs-type">${data.spoolmanData?.type || 'Select'}</div>
+                    <div class="cfs-type">${data.spoolmanData?.type || '未选择'}</div>
                 </div>
                 ` : `
                 <!-- Side View (circular spool - default) -->
@@ -47379,7 +47391,7 @@ class PrismCrealityCard extends HTMLElement {
                     ${data.spoolmanData ? `<div class="remaining-badge">${Math.round(data.spoolmanData.remaining)}g</div>` : ''}
                 </div>
                 <div class="cfs-info">
-                    <div class="cfs-type">${data.spoolmanData?.type || 'Select'}</div>
+                    <div class="cfs-type">${data.spoolmanData?.type || '未选择'}</div>
                 </div>
                 `}
             </div>
@@ -47389,7 +47401,7 @@ class PrismCrealityCard extends HTMLElement {
         <div class="main-visual ${!data.isLightOn ? 'light-off' : ''}">
             ${data.powerSwitch ? `
             <div class="power-btn-container">
-                <button class="power-corner-btn btn-power ${data.isPowerOn ? 'on' : 'off'}" title="Power ${data.isPowerOn ? 'Off' : 'On'}">
+                <button class="power-corner-btn btn-power ${data.isPowerOn ? 'on' : 'off'}" title="${data.isPowerOn ? '关闭电源' : '打开电源'}">
                     <span class="power-icon"><ha-icon icon="${data.powerSwitchIcon}"></ha-icon></span>
                 </button>
             </div>
@@ -47406,8 +47418,8 @@ class PrismCrealityCard extends HTMLElement {
                 ${data.showCoverImage ? `
                 <div class="cover-image-container">
                     <div class="cover-image-wrapper ${data.isPrinting ? 'printing' : ''} ${data.isPaused ? 'paused' : ''} ${data.isIdle ? 'idle' : ''}">
-                        <img src="${data.coverImageUrl}" class="cover-image" alt="3D Model Ghost" />
-                        <img src="${data.coverImageUrl}" class="cover-image-progress" style="--progress-height: ${data.progress}%;" alt="3D Model" />
+                        <img src="${data.coverImageUrl}" class="cover-image" alt="3D 模型（半透明）" />
+                        <img src="${data.coverImageUrl}" class="cover-image-progress" style="--progress-height: ${data.progress}%;" alt="3D 模型" />
                         <div class="cover-progress-badge">${Math.round(data.progress)}%</div>
                     </div>
                 </div>
@@ -47419,7 +47431,7 @@ class PrismCrealityCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:fan"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value" data-field="model-fan">${Math.round(data.modelFanSpeed)}%</span>
-                            <span class="pill-label">Model</span>
+                            <span class="pill-label">模型</span>
                         </div>
                     </div>
                     ` : ''}
@@ -47428,7 +47440,7 @@ class PrismCrealityCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:weather-windy"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value" data-field="aux-fan">${Math.round(data.auxFanSpeed)}%</span>
-                            <span class="pill-label">Side</span>
+                            <span class="pill-label">侧向</span>
                         </div>
                     </div>
                     ` : ''}
@@ -47437,7 +47449,7 @@ class PrismCrealityCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:fan-alert"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value" data-field="case-fan">${Math.round(data.caseFanSpeed)}%</span>
-                            <span class="pill-label">Case</span>
+                            <span class="pill-label">腔体</span>
                         </div>
                     </div>
                     ` : ''}
@@ -47446,7 +47458,7 @@ class PrismCrealityCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:water-percent" style="color: #60a5fa;"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value" data-field="humidity">${Math.round(data.humidity)}%</span>
-                            <span class="pill-label">Humid</span>
+                            <span class="pill-label">湿度</span>
                         </div>
                     </div>
                     ` : ''}
@@ -47476,7 +47488,7 @@ class PrismCrealityCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:thermometer" style="color: #4ade80;"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value" data-field="chamber-temp">${Math.round(data.chamberTemp)}°</span>
-                            <span class="pill-label">Box</span>
+                            <span class="pill-label">腔温</span>
                         </div>
                     </div>
                     ` : ''}
@@ -47485,7 +47497,7 @@ class PrismCrealityCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:thermometer-lines" style="color: #a78bfa;"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value" data-field="custom-temp">${Math.round(data.customTemp)}°</span>
-                            <span class="pill-label">Custom</span>
+                            <span class="pill-label">自定义</span>
                         </div>
                     </div>
                     ` : ''}
@@ -47497,13 +47509,13 @@ class PrismCrealityCard extends HTMLElement {
         <div class="stats-row">
             ${this.config.show_time_info !== false ? `
             <div class="stat-group">
-                <span class="stat-label">Time Left</span>
+                <span class="stat-label">剩余时间</span>
                 <span class="stat-val">${data.printTimeLeft}</span>
             </div>
             ` : '<div class="stat-group"></div>'}
             ${this.config.show_layer_info !== false ? `
             <div class="stat-group" style="align-items: flex-end;">
-                <span class="stat-label">Layer</span>
+                <span class="stat-label">层数</span>
                 <span class="stat-val">${data.isIdle ? '--' : data.currentLayer} <span style="font-size: 0.875rem; opacity: 0.4;">/ ${data.isIdle ? '--' : data.totalLayers}</span></span>
             </div>
             ` : '<div class="stat-group"></div>'}
@@ -47515,15 +47527,15 @@ class PrismCrealityCard extends HTMLElement {
         </div>
 
         <div class="controls">
-            <button class="btn btn-secondary btn-home" ${data.isIdle ? '' : 'disabled'} title="Home All Axes">
+            <button class="btn btn-secondary btn-home" ${data.isIdle ? '' : 'disabled'} title="全部轴归零">
                 <ha-icon icon="mdi:home"></ha-icon>
             </button>
-            <button class="btn btn-secondary btn-stop" ${data.isIdle ? 'disabled' : ''} title="Stop Print">
+            <button class="btn btn-secondary btn-stop" ${data.isIdle ? 'disabled' : ''} title="停止打印">
                 <ha-icon icon="mdi:stop"></ha-icon>
             </button>
             <button class="btn btn-primary btn-pause ${data.isPrinting ? 'printing' : ''}" ${data.isIdle ? 'disabled' : ''}>
                 <ha-icon icon="${data.isPaused ? 'mdi:play' : 'mdi:pause'}"></ha-icon>
-                ${data.isPaused ? 'Resume Print' : data.isPrinting ? 'Pause Print' : 'Control'}
+                ${data.isPaused ? '继续打印' : data.isPrinting ? '暂停打印' : '控制'}
             </button>
         </div>
 
@@ -47531,6 +47543,27 @@ class PrismCrealityCard extends HTMLElement {
     `;
 
     this.setupListeners();
+  }
+
+  // Map printer status values to Chinese display labels
+  _stateLabel(raw) {
+    if (raw === null || raw === undefined || raw === '') return '--';
+    const s = String(raw).trim();
+    const key = s.toLowerCase();
+    const map = {
+      'idle': '空闲', 'printing': '打印中', 'print': '打印中', 'prepare': '准备中',
+      'preparing': '准备中', 'heating': '加热中', 'homing': '回零中',
+      'paused': '已暂停', 'pause': '已暂停', 'pausiert': '已暂停',
+      'finished': '已完成', 'finish': '已完成', 'complete': '已完成', 'completed': '已完成',
+      'stopped': '已停止', 'stop': '已停止', 'cancelled': '已取消', 'canceled': '已取消',
+      'error': '故障', 'failed': '失败', 'failure': '失败', 'standby': '待机', 'ready': '就绪',
+      'busy': '忙碌中', 'offline': '离线', 'unavailable': '不可用', 'unknown': '未知',
+      'druckt': '打印中', 'kalibrierung': '校准中', 'calibrating': '校准中',
+      'scanning': '扫描中', 'leveling': '调平中', 'cooling': '冷却中', 'waiting': '等待中'
+    };
+    if (map[key]) return map[key];
+    if (key === 'idle') return '空闲';
+    return s.charAt(0).toUpperCase() + s.slice(1);
   }
 
   getCardSize() {
@@ -47543,11 +47576,10 @@ customElements.define('prism-creality', PrismCrealityCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: 'prism-creality',
-  name: 'Prism Creality',
+  name: 'Prism 创想三维',
   preview: true,
-  description: 'Creality 3D Printer card for K1, K1C, K2, Ender 3 V3 (ha_creality_ws + Moonraker)'
+  description: '创想三维 3D 打印机卡片，支持 K1、K1C、K2、Ender 3 V3（ha_creality_ws + Moonraker，中文界面）'
 });
-
 
 })();
 
@@ -47567,7 +47599,7 @@ class PrismRoomCard extends HTMLElement {
 
   static getStubConfig() {
     return {
-      name: "Room",
+      name: "房间",
       icon: "mdi:sofa",
       show_icon: true,
       icon_size: 42,
@@ -47614,7 +47646,7 @@ class PrismRoomCard extends HTMLElement {
         },
         {
           name: "hide_card_background",
-          label: "Hide card background (show only icons and text)",
+          label: "隐藏卡片背景（仅显示图标与文字）",
           selector: { boolean: {} }
         },
         {
@@ -47627,12 +47659,12 @@ class PrismRoomCard extends HTMLElement {
         },
         {
           name: "show_climate_placeholder",
-          label: "Show placeholder for temperature/humidity (consistent card height)",
+          label: "为温湿度保留占位（统一卡片高度）",
           selector: { boolean: {} }
         },
         {
           name: "show_status_placeholder",
-          label: "Show placeholder for status icons (consistent card height)",
+          label: "为状态图标保留占位（统一卡片高度）",
           selector: { boolean: {} }
         },
         {
@@ -47643,11 +47675,11 @@ class PrismRoomCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Lights',
+          title: '灯光',
           schema: [
             {
               name: "light_entities",
-              label: "Light entities (all lights in this group will show as 1 icon)",
+              label: "灯光实体（同一组的所有灯只显示为一个图标）",
               selector: { entity: { multiple: true, domain: "light" } }
             }
           ]
@@ -47655,11 +47687,11 @@ class PrismRoomCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Climate/Heating',
+          title: '温控/供暖',
           schema: [
             {
               name: "climate_entities",
-              label: "Climate entities",
+              label: "温控实体",
               selector: { entity: { multiple: true, domain: "climate" } }
             }
           ]
@@ -47667,11 +47699,11 @@ class PrismRoomCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Motion Sensors',
+          title: '人体传感器',
           schema: [
             {
               name: "motion_entities",
-              label: "Motion sensor entities",
+              label: "人体传感器实体",
               selector: { entity: { multiple: true, domain: "binary_sensor" } }
             }
           ]
@@ -47679,11 +47711,11 @@ class PrismRoomCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Media Players',
+          title: '媒体播放器',
           schema: [
             {
               name: "media_entities",
-              label: "Media player entities",
+              label: "媒体播放器实体",
               selector: { entity: { multiple: true, domain: "media_player" } }
             }
           ]
@@ -47691,11 +47723,11 @@ class PrismRoomCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Covers/Blinds',
+          title: '窗帘/百叶',
           schema: [
             {
               name: "cover_entities",
-              label: "Cover entities",
+              label: "窗帘实体",
               selector: { entity: { multiple: true, domain: "cover" } }
             }
           ]
@@ -47703,11 +47735,11 @@ class PrismRoomCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Switches',
+          title: '开关',
           schema: [
             {
               name: "switch_entities",
-              label: "Switch entities",
+              label: "开关实体",
               selector: { entity: { multiple: true, domain: "switch" } }
             }
           ]
@@ -47715,11 +47747,11 @@ class PrismRoomCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Fans',
+          title: '风扇',
           schema: [
             {
               name: "fan_entities",
-              label: "Fan entities",
+              label: "风扇实体",
               selector: { entity: { multiple: true, domain: "fan" } }
             }
           ]
@@ -47727,16 +47759,16 @@ class PrismRoomCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Other Entities',
+          title: '其他实体',
           schema: [
             {
               name: "other_entities",
-              label: "Other entities (scenes, scripts, etc.)",
+              label: "其他实体（场景、脚本等）",
               selector: { entity: { multiple: true } }
             },
             {
               name: "other_entities_icon",
-              label: "Icon for Other entities (shown in status bar)",
+              label: "其他实体图标（显示在状态栏）",
               selector: { icon: {} }
             }
           ]
@@ -47747,7 +47779,7 @@ class PrismRoomCard extends HTMLElement {
 
   setConfig(config) {
     if (!config.name) {
-      throw new Error('Please define a name');
+      throw new Error('请配置名称');
     }
     this._config = { 
       ...config,
@@ -48197,53 +48229,53 @@ class PrismRoomCard extends HTMLElement {
     
     const translations = {
       // States
-      'on': isGerman ? 'An' : 'On',
-      'off': isGerman ? 'Aus' : 'Off',
-      'open': isGerman ? 'Offen' : 'Open',
-      'closed': isGerman ? 'Geschlossen' : 'Closed',
-      'locked': isGerman ? 'Verriegelt' : 'Locked',
-      'unlocked': isGerman ? 'Entriegelt' : 'Unlocked',
-      'heat': isGerman ? 'Heizen' : 'Heating',
-      'cool': isGerman ? 'Kühlen' : 'Cooling',
-      'auto': isGerman ? 'Auto' : 'Auto',
-      'playing': isGerman ? 'Spielt' : 'Playing',
-      'paused': isGerman ? 'Pausiert' : 'Paused',
-      'idle': isGerman ? 'Leerlauf' : 'Idle',
-      'unavailable': isGerman ? 'Nicht verfügbar' : 'Unavailable',
-      'unknown': isGerman ? 'Unbekannt' : 'Unknown',
+      'on': '开启',
+      'off': '关闭',
+      'open': '打开',
+      'closed': '关闭',
+      'locked': '已上锁',
+      'unlocked': '已解锁',
+      'heat': '供暖中',
+      'cool': '制冷中',
+      'auto': '自动',
+      'playing': '播放中',
+      'paused': '已暂停',
+      'idle': '空闲',
+      'unavailable': '不可用',
+      'unknown': '未知',
       // Status icons
-      'heating_on': isGerman ? 'Heizung' : 'Heating',
-      'heating_off': isGerman ? 'Heizung aus' : 'Heating off',
-      'light_on': isGerman ? 'an' : 'on',
-      'lights_on': isGerman ? 'er an' : 's on',
-      'light_off': isGerman ? 'Licht aus' : 'Light off',
-      'motion_detected': isGerman ? 'Bewegung erkannt' : 'Motion detected',
-      'no_motion': isGerman ? 'Keine Bewegung' : 'No motion',
-      'playback_active': isGerman ? 'Wiedergabe aktiv' : 'Playback active',
-      'no_playback': isGerman ? 'Keine Wiedergabe' : 'No playback',
+      'heating_on': '路正在供暖',
+      'heating_off': '供暖已关闭',
+      'light_on': '亮着',
+      'lights_on': '亮着',
+      'light_off': '灯光已关闭',
+      'motion_detected': '处检测到移动',
+      'no_motion': '未检测到移动',
+      'playback_active': '个媒体正在播放',
+      'no_playback': '无媒体播放',
       // Popup
-      'devices': isGerman ? 'Geräte' : 'Devices',
-      'no_entities': isGerman ? 'Keine Entitäten konfiguriert' : 'No entities configured',
-      'room': isGerman ? 'Raum' : 'Room',
-      'light': isGerman ? 'Licht' : 'Light',
+      'devices': '设备',
+      'no_entities': '未配置实体',
+      'room': '房间',
+      'light': '盏灯',
       // Group names
-      'Lights': isGerman ? 'Lichter' : 'Lights',
-      'Climate': isGerman ? 'Heizungen' : 'Climate',
-      'Motion Sensors': isGerman ? 'Bewegungsmelder' : 'Motion Sensors',
-      'Media Players': isGerman ? 'Mediaplayer' : 'Media Players',
-      'Covers': isGerman ? 'Rollläden' : 'Covers',
-      'Switches': isGerman ? 'Schalter' : 'Switches',
-      'Fans': isGerman ? 'Ventilatoren' : 'Fans',
-      'Other': isGerman ? 'Sonstige' : 'Other',
+      'Lights': '灯光',
+      'Climate': '温控',
+      'Motion Sensors': '人体传感器',
+      'Media Players': '媒体播放器',
+      'Covers': '窗帘',
+      'Switches': '开关',
+      'Fans': '风扇',
+      'Other': '其他',
       // Status messages
-      'covers_open': isGerman ? 'offen' : 'open',
-      'covers_closed': isGerman ? 'geschlossen' : 'closed',
-      'switches_on': isGerman ? 'an' : 'on',
-      'switches_off': isGerman ? 'aus' : 'off',
-      'fans_on': isGerman ? 'an' : 'on',
-      'fans_off': isGerman ? 'aus' : 'off',
-      'other_active': isGerman ? 'aktiv' : 'active',
-      'other_inactive': isGerman ? 'inaktiv' : 'inactive'
+      'covers_open': '扇已打开',
+      'covers_closed': '窗帘已关闭',
+      'switches_on': '个开关开启',
+      'switches_off': '开关全部关闭',
+      'fans_on': '台风扇运行中',
+      'fans_off': '风扇已关闭',
+      'other_active': '个设备运行中',
+      'other_inactive': '其他设备均关闭'
     };
     
     return translations[key] || key;
@@ -49359,9 +49391,9 @@ customElements.define('prism-room', PrismRoomCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-room",
-  name: "Prism Room",
+  name: "Prism 房间",
   preview: true,
-  description: "A room overview card with temperature, humidity, and entity status icons. Click to open popup with all entities."
+  description: "房间概览卡片：显示温度、湿度与各实体状态图标，点击打开包含全部实体的弹窗。"
 });
 
 })();
@@ -49371,7 +49403,7 @@ window.customCards.push({
 // ============================================
 (function() {
 /**
- * Prism Navigation Card
+ * Prism 导航栏 Card
  * A centered navigation bar for dashboard views with glassmorphism styling
  * Uses external DOM injection to avoid grid layout issues
  */
@@ -49389,10 +49421,10 @@ class PrismNavigationCard extends HTMLElement {
 
   static getStubConfig() {
     return {
-      tab_1_name: "Home",
+      tab_1_name: "首页",
       tab_1_path: "home",
       tab_1_icon: "mdi:home",
-      tab_2_name: "Rooms",
+      tab_2_name: "房间",
       tab_2_path: "rooms",
       tab_2_icon: "",
       active_color: "#2196f3",
@@ -49410,130 +49442,130 @@ class PrismNavigationCard extends HTMLElement {
       schema: [
         {
           name: "sticky_position",
-          label: "Fixed position at top (recommended for grid layouts)",
+          label: "固定在顶部（推荐用于网格布局）",
           selector: { boolean: {} }
         },
         {
           name: "top_offset",
-          label: "Top Offset (px) - Distance from top when sticky",
+          label: "顶部偏移（px）－吸顶时距顶部的距离",
           selector: { number: { min: 0, max: 200, step: 1, unit_of_measurement: "px", mode: "slider" } }
         },
         {
           name: "sidebar_width",
-          label: "Sidebar Width (px) - Navigation centers in remaining space",
+          label: "侧边栏宽度（px）－导航在剩余空间中居中",
           selector: { number: { min: 0, max: 500, step: 10, unit_of_measurement: "px", mode: "slider" } }
         },
         {
           name: "sidebar_gap",
-          label: "Sidebar Gap (px) - Grid gap between sidebar and content",
+          label: "侧边栏间距（px）－侧边栏与内容区的网格间距",
           selector: { number: { min: 0, max: 100, step: 1, unit_of_measurement: "px", mode: "slider" } }
         },
         {
           name: "sidebar_breakpoint",
-          label: "Sidebar Breakpoint (px) - Screen width where sidebar disappears",
+          label: "侧边栏断点（px）－屏幕小于此宽度时隐藏侧边栏",
           selector: { number: { min: 0, max: 1600, step: 50, unit_of_measurement: "px", mode: "slider" } }
         },
         {
           name: "active_color",
-          label: "Active Tab Color",
+          label: "选中标签颜色",
           selector: { color_rgb: {} }
         },
         {
           name: "show_icons",
-          label: "Show Icons next to Text",
+          label: "在文字旁显示图标",
           selector: { boolean: {} }
         },
         {
           name: "icon_only",
-          label: "Icon Only Mode (hide text, show only icons)",
+          label: "仅图标模式（隐藏文字，只显示图标）",
           selector: { boolean: {} }
         },
         // Tab 1
         {
           type: 'expandable',
           name: '',
-          title: '📍 Tab 1',
+          title: '📍 标签 1',
           schema: [
-            { name: "tab_1_name", label: "Name (displayed text)", selector: { text: {} } },
-            { name: "tab_1_path", label: "Path (view path, e.g. 'erdgeschoss')", selector: { text: {} } },
-            { name: "tab_1_icon", label: "Icon (optional, e.g. mdi:home)", selector: { icon: {} } }
+            { name: "tab_1_name", label: "名称（显示的文字）", selector: { text: {} } },
+            { name: "tab_1_path", label: "路径（视图路径，如 'home'）", selector: { text: {} } },
+            { name: "tab_1_icon", label: "图标（可选，如 mdi:home）", selector: { icon: {} } }
           ]
         },
         // Tab 2
         {
           type: 'expandable',
           name: '',
-          title: '📍 Tab 2',
+          title: '📍 标签 2',
           schema: [
-            { name: "tab_2_name", label: "Name", selector: { text: {} } },
-            { name: "tab_2_path", label: "Path", selector: { text: {} } },
-            { name: "tab_2_icon", label: "Icon", selector: { icon: {} } }
+            { name: "tab_2_name", label: "名称", selector: { text: {} } },
+            { name: "tab_2_path", label: "路径", selector: { text: {} } },
+            { name: "tab_2_icon", label: "图标", selector: { icon: {} } }
           ]
         },
         // Tab 3
         {
           type: 'expandable',
           name: '',
-          title: '📍 Tab 3',
+          title: '📍 标签 3',
           schema: [
-            { name: "tab_3_name", label: "Name", selector: { text: {} } },
-            { name: "tab_3_path", label: "Path", selector: { text: {} } },
-            { name: "tab_3_icon", label: "Icon", selector: { icon: {} } }
+            { name: "tab_3_name", label: "名称", selector: { text: {} } },
+            { name: "tab_3_path", label: "路径", selector: { text: {} } },
+            { name: "tab_3_icon", label: "图标", selector: { icon: {} } }
           ]
         },
         // Tab 4
         {
           type: 'expandable',
           name: '',
-          title: '📍 Tab 4',
+          title: '📍 标签 4',
           schema: [
-            { name: "tab_4_name", label: "Name", selector: { text: {} } },
-            { name: "tab_4_path", label: "Path", selector: { text: {} } },
-            { name: "tab_4_icon", label: "Icon", selector: { icon: {} } }
+            { name: "tab_4_name", label: "名称", selector: { text: {} } },
+            { name: "tab_4_path", label: "路径", selector: { text: {} } },
+            { name: "tab_4_icon", label: "图标", selector: { icon: {} } }
           ]
         },
         // Tab 5
         {
           type: 'expandable',
           name: '',
-          title: '📍 Tab 5',
+          title: '📍 标签 5',
           schema: [
-            { name: "tab_5_name", label: "Name", selector: { text: {} } },
-            { name: "tab_5_path", label: "Path", selector: { text: {} } },
-            { name: "tab_5_icon", label: "Icon", selector: { icon: {} } }
+            { name: "tab_5_name", label: "名称", selector: { text: {} } },
+            { name: "tab_5_path", label: "路径", selector: { text: {} } },
+            { name: "tab_5_icon", label: "图标", selector: { icon: {} } }
           ]
         },
         // Tab 6
         {
           type: 'expandable',
           name: '',
-          title: '📍 Tab 6',
+          title: '📍 标签 6',
           schema: [
-            { name: "tab_6_name", label: "Name", selector: { text: {} } },
-            { name: "tab_6_path", label: "Path", selector: { text: {} } },
-            { name: "tab_6_icon", label: "Icon", selector: { icon: {} } }
+            { name: "tab_6_name", label: "名称", selector: { text: {} } },
+            { name: "tab_6_path", label: "路径", selector: { text: {} } },
+            { name: "tab_6_icon", label: "图标", selector: { icon: {} } }
           ]
         },
         // Tab 7
         {
           type: 'expandable',
           name: '',
-          title: '📍 Tab 7',
+          title: '📍 标签 7',
           schema: [
-            { name: "tab_7_name", label: "Name", selector: { text: {} } },
-            { name: "tab_7_path", label: "Path", selector: { text: {} } },
-            { name: "tab_7_icon", label: "Icon", selector: { icon: {} } }
+            { name: "tab_7_name", label: "名称", selector: { text: {} } },
+            { name: "tab_7_path", label: "路径", selector: { text: {} } },
+            { name: "tab_7_icon", label: "图标", selector: { icon: {} } }
           ]
         },
         // Tab 8
         {
           type: 'expandable',
           name: '',
-          title: '📍 Tab 8',
+          title: '📍 标签 8',
           schema: [
-            { name: "tab_8_name", label: "Name", selector: { text: {} } },
-            { name: "tab_8_path", label: "Path", selector: { text: {} } },
-            { name: "tab_8_icon", label: "Icon", selector: { icon: {} } }
+            { name: "tab_8_name", label: "名称", selector: { text: {} } },
+            { name: "tab_8_path", label: "路径", selector: { text: {} } },
+            { name: "tab_8_icon", label: "图标", selector: { icon: {} } }
           ]
         }
       ]
@@ -49554,7 +49586,7 @@ class PrismNavigationCard extends HTMLElement {
         
         if (name || path) {
           tabs.push({
-            name: name || path || `Tab ${i}`,
+            name: name || path || `标签 ${i}`,
             path: path || name?.toLowerCase().replace(/[^a-z0-9]/g, '-') || `tab-${i}`,
             icon: icon || ''
           });
@@ -49563,7 +49595,7 @@ class PrismNavigationCard extends HTMLElement {
     }
     
     if (tabs.length === 0) {
-      throw new Error('Please define at least one tab (set Tab 1 Name and Path)');
+      throw new Error('请至少配置一个标签页（设置 Tab 1 的名称和路径）');
     }
     
     this._config = { 
@@ -50193,7 +50225,7 @@ class PrismNavigationCard extends HTMLElement {
         <div class="edit-placeholder">
           <ha-icon icon="mdi:navigation"></ha-icon>
           <div class="edit-info">
-            <span class="edit-title">Prism Navigation</span>
+            <span class="edit-title">Prism 导航栏</span>
             <span class="edit-subtitle">Klicke hier zum Bearbeiten • ${this._config.tabs?.length || 0} Tabs konfiguriert</span>
           </div>
         </div>
@@ -50343,9 +50375,9 @@ customElements.define('prism-navigation', PrismNavigationCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-navigation",
-  name: "Prism Navigation",
+  name: "Prism 导航栏",
   preview: true,
-  description: "A centered navigation bar for switching between dashboard views with glassmorphism styling"
+  description: "居中的仪表盘视图切换导航栏（玻璃拟态风格）"
 });
 
 })();
@@ -54853,7 +54885,7 @@ class PrismSpacerCard extends HTMLElement {
       schema: [
         {
           name: "height",
-          label: "Height (px)",
+          label: "高度（px）",
           selector: { number: { min: 0, max: 500, step: 5, unit_of_measurement: "px", mode: "slider" } }
         }
       ]
@@ -54900,9 +54932,9 @@ customElements.define('prism-spacer', PrismSpacerCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-spacer",
-  name: "Prism Spacer",
+  name: "Prism 占位间隔",
   preview: true,
-  description: "An invisible spacer card with configurable height - perfect for creating space below navigation"
+  description: "可设置高度的透明间隔卡片－适合在导航栏下方留出空白"
 });
 
 })();

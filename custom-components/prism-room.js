@@ -10,7 +10,7 @@ class PrismRoomCard extends HTMLElement {
 
   static getStubConfig() {
     return {
-      name: "Room",
+      name: "房间",
       icon: "mdi:sofa",
       show_icon: true,
       icon_size: 42,
@@ -57,7 +57,7 @@ class PrismRoomCard extends HTMLElement {
         },
         {
           name: "hide_card_background",
-          label: "Hide card background (show only icons and text)",
+          label: "隐藏卡片背景（仅显示图标与文字）",
           selector: { boolean: {} }
         },
         {
@@ -70,12 +70,12 @@ class PrismRoomCard extends HTMLElement {
         },
         {
           name: "show_climate_placeholder",
-          label: "Show placeholder for temperature/humidity (consistent card height)",
+          label: "为温湿度保留占位（统一卡片高度）",
           selector: { boolean: {} }
         },
         {
           name: "show_status_placeholder",
-          label: "Show placeholder for status icons (consistent card height)",
+          label: "为状态图标保留占位（统一卡片高度）",
           selector: { boolean: {} }
         },
         {
@@ -86,11 +86,11 @@ class PrismRoomCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Lights',
+          title: '灯光',
           schema: [
             {
               name: "light_entities",
-              label: "Light entities (all lights in this group will show as 1 icon)",
+              label: "灯光实体（同一组的所有灯只显示为一个图标）",
               selector: { entity: { multiple: true, domain: "light" } }
             }
           ]
@@ -98,11 +98,11 @@ class PrismRoomCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Climate/Heating',
+          title: '温控/供暖',
           schema: [
             {
               name: "climate_entities",
-              label: "Climate entities",
+              label: "温控实体",
               selector: { entity: { multiple: true, domain: "climate" } }
             }
           ]
@@ -110,11 +110,11 @@ class PrismRoomCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Motion Sensors',
+          title: '人体传感器',
           schema: [
             {
               name: "motion_entities",
-              label: "Motion sensor entities",
+              label: "人体传感器实体",
               selector: { entity: { multiple: true, domain: "binary_sensor" } }
             }
           ]
@@ -122,11 +122,11 @@ class PrismRoomCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Media Players',
+          title: '媒体播放器',
           schema: [
             {
               name: "media_entities",
-              label: "Media player entities",
+              label: "媒体播放器实体",
               selector: { entity: { multiple: true, domain: "media_player" } }
             }
           ]
@@ -134,11 +134,11 @@ class PrismRoomCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Covers/Blinds',
+          title: '窗帘/百叶',
           schema: [
             {
               name: "cover_entities",
-              label: "Cover entities",
+              label: "窗帘实体",
               selector: { entity: { multiple: true, domain: "cover" } }
             }
           ]
@@ -146,11 +146,11 @@ class PrismRoomCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Switches',
+          title: '开关',
           schema: [
             {
               name: "switch_entities",
-              label: "Switch entities",
+              label: "开关实体",
               selector: { entity: { multiple: true, domain: "switch" } }
             }
           ]
@@ -158,11 +158,11 @@ class PrismRoomCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Fans',
+          title: '风扇',
           schema: [
             {
               name: "fan_entities",
-              label: "Fan entities",
+              label: "风扇实体",
               selector: { entity: { multiple: true, domain: "fan" } }
             }
           ]
@@ -170,16 +170,16 @@ class PrismRoomCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Other Entities',
+          title: '其他实体',
           schema: [
             {
               name: "other_entities",
-              label: "Other entities (scenes, scripts, etc.)",
+              label: "其他实体（场景、脚本等）",
               selector: { entity: { multiple: true } }
             },
             {
               name: "other_entities_icon",
-              label: "Icon for Other entities (shown in status bar)",
+              label: "其他实体图标（显示在状态栏）",
               selector: { icon: {} }
             }
           ]
@@ -190,7 +190,7 @@ class PrismRoomCard extends HTMLElement {
 
   setConfig(config) {
     if (!config.name) {
-      throw new Error('Please define a name');
+      throw new Error('请配置名称');
     }
     this._config = { 
       ...config,
@@ -640,53 +640,53 @@ class PrismRoomCard extends HTMLElement {
     
     const translations = {
       // States
-      'on': isGerman ? 'An' : 'On',
-      'off': isGerman ? 'Aus' : 'Off',
-      'open': isGerman ? 'Offen' : 'Open',
-      'closed': isGerman ? 'Geschlossen' : 'Closed',
-      'locked': isGerman ? 'Verriegelt' : 'Locked',
-      'unlocked': isGerman ? 'Entriegelt' : 'Unlocked',
-      'heat': isGerman ? 'Heizen' : 'Heating',
-      'cool': isGerman ? 'Kühlen' : 'Cooling',
-      'auto': isGerman ? 'Auto' : 'Auto',
-      'playing': isGerman ? 'Spielt' : 'Playing',
-      'paused': isGerman ? 'Pausiert' : 'Paused',
-      'idle': isGerman ? 'Leerlauf' : 'Idle',
-      'unavailable': isGerman ? 'Nicht verfügbar' : 'Unavailable',
-      'unknown': isGerman ? 'Unbekannt' : 'Unknown',
+      'on': '开启',
+      'off': '关闭',
+      'open': '打开',
+      'closed': '关闭',
+      'locked': '已上锁',
+      'unlocked': '已解锁',
+      'heat': '供暖中',
+      'cool': '制冷中',
+      'auto': '自动',
+      'playing': '播放中',
+      'paused': '已暂停',
+      'idle': '空闲',
+      'unavailable': '不可用',
+      'unknown': '未知',
       // Status icons
-      'heating_on': isGerman ? 'Heizung' : 'Heating',
-      'heating_off': isGerman ? 'Heizung aus' : 'Heating off',
-      'light_on': isGerman ? 'an' : 'on',
-      'lights_on': isGerman ? 'er an' : 's on',
-      'light_off': isGerman ? 'Licht aus' : 'Light off',
-      'motion_detected': isGerman ? 'Bewegung erkannt' : 'Motion detected',
-      'no_motion': isGerman ? 'Keine Bewegung' : 'No motion',
-      'playback_active': isGerman ? 'Wiedergabe aktiv' : 'Playback active',
-      'no_playback': isGerman ? 'Keine Wiedergabe' : 'No playback',
+      'heating_on': '路正在供暖',
+      'heating_off': '供暖已关闭',
+      'light_on': '亮着',
+      'lights_on': '亮着',
+      'light_off': '灯光已关闭',
+      'motion_detected': '处检测到移动',
+      'no_motion': '未检测到移动',
+      'playback_active': '个媒体正在播放',
+      'no_playback': '无媒体播放',
       // Popup
-      'devices': isGerman ? 'Geräte' : 'Devices',
-      'no_entities': isGerman ? 'Keine Entitäten konfiguriert' : 'No entities configured',
-      'room': isGerman ? 'Raum' : 'Room',
-      'light': isGerman ? 'Licht' : 'Light',
+      'devices': '设备',
+      'no_entities': '未配置实体',
+      'room': '房间',
+      'light': '盏灯',
       // Group names
-      'Lights': isGerman ? 'Lichter' : 'Lights',
-      'Climate': isGerman ? 'Heizungen' : 'Climate',
-      'Motion Sensors': isGerman ? 'Bewegungsmelder' : 'Motion Sensors',
-      'Media Players': isGerman ? 'Mediaplayer' : 'Media Players',
-      'Covers': isGerman ? 'Rollläden' : 'Covers',
-      'Switches': isGerman ? 'Schalter' : 'Switches',
-      'Fans': isGerman ? 'Ventilatoren' : 'Fans',
-      'Other': isGerman ? 'Sonstige' : 'Other',
+      'Lights': '灯光',
+      'Climate': '温控',
+      'Motion Sensors': '人体传感器',
+      'Media Players': '媒体播放器',
+      'Covers': '窗帘',
+      'Switches': '开关',
+      'Fans': '风扇',
+      'Other': '其他',
       // Status messages
-      'covers_open': isGerman ? 'offen' : 'open',
-      'covers_closed': isGerman ? 'geschlossen' : 'closed',
-      'switches_on': isGerman ? 'an' : 'on',
-      'switches_off': isGerman ? 'aus' : 'off',
-      'fans_on': isGerman ? 'an' : 'on',
-      'fans_off': isGerman ? 'aus' : 'off',
-      'other_active': isGerman ? 'aktiv' : 'active',
-      'other_inactive': isGerman ? 'inaktiv' : 'inactive'
+      'covers_open': '扇已打开',
+      'covers_closed': '窗帘已关闭',
+      'switches_on': '个开关开启',
+      'switches_off': '开关全部关闭',
+      'fans_on': '台风扇运行中',
+      'fans_off': '风扇已关闭',
+      'other_active': '个设备运行中',
+      'other_inactive': '其他设备均关闭'
     };
     
     return translations[key] || key;
@@ -1802,7 +1802,7 @@ customElements.define('prism-room', PrismRoomCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-room",
-  name: "Prism Room",
+  name: "Prism 房间",
   preview: true,
-  description: "A room overview card with temperature, humidity, and entity status icons. Click to open popup with all entities."
+  description: "房间概览卡片：显示温度、湿度与各实体状态图标，点击打开包含全部实体的弹窗。"
 });

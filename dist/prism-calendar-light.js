@@ -23,7 +23,7 @@ class PrismCalendarLightCard extends HTMLElement {
         {
           name: "",
           type: "expandable",
-          title: "Kalender 1 (Hauptkalender)",
+          title: "日历 1（主日历）",
           icon: "mdi:calendar",
           schema: [
             {
@@ -40,7 +40,7 @@ class PrismCalendarLightCard extends HTMLElement {
         {
           name: "",
           type: "expandable",
-          title: "Kalender 2 (Optional)",
+          title: "日历 2（可选）",
           icon: "mdi:calendar-plus",
           schema: [
             {
@@ -56,7 +56,7 @@ class PrismCalendarLightCard extends HTMLElement {
         {
           name: "",
           type: "expandable",
-          title: "Kalender 3 (Optional)",
+          title: "日历 3（可选）",
           icon: "mdi:calendar-plus",
           schema: [
             {
@@ -72,7 +72,7 @@ class PrismCalendarLightCard extends HTMLElement {
         {
           name: "",
           type: "expandable",
-          title: "Allgemeine Einstellungen",
+          title: "常规设置",
           icon: "mdi:cog",
           schema: [
             {
@@ -93,7 +93,7 @@ class PrismCalendarLightCard extends HTMLElement {
     // Support both old (entity) and new (entity_1) config formats
     const entity1 = config.entity_1 || config.entity;
     if (!entity1) {
-      throw new Error('Please define at least one calendar entity (entity_1)');
+      throw new Error('请至少配置一个日历实体（entity_1）');
     }
     
     // Create a copy to avoid modifying read-only config object
@@ -177,7 +177,7 @@ class PrismCalendarLightCard extends HTMLElement {
               `calendars/${cal.entity}?start=${encodeURIComponent(startDate)}&end=${encodeURIComponent(endDate)}`
             );
           } catch (apiError) {
-            console.debug(`Prism Calendar Light: callApi failed for ${cal.entity}, trying WebSocket...`, apiError);
+            console.debug(`Prism 日历（浅色）: callApi failed for ${cal.entity}, trying WebSocket...`, apiError);
             
             // Method 2: Fallback to WebSocket
             try {
@@ -189,7 +189,7 @@ class PrismCalendarLightCard extends HTMLElement {
               });
               eventsArray = wsResult?.events || wsResult || [];
             } catch (wsError) {
-              console.warn(`Prism Calendar Light: WebSocket also failed for ${cal.entity}:`, wsError);
+              console.warn(`Prism 日历（浅色）: WebSocket also failed for ${cal.entity}:`, wsError);
               return [];
             }
           }
@@ -211,7 +211,7 @@ class PrismCalendarLightCard extends HTMLElement {
           }
           return [];
         } catch (error) {
-          console.warn(`Prism Calendar Light: Error fetching ${cal.entity}:`, error);
+          console.warn(`Prism 日历（浅色）: Error fetching ${cal.entity}:`, error);
           return [];
         }
       });
@@ -234,7 +234,7 @@ class PrismCalendarLightCard extends HTMLElement {
       
       // Fallback to entity attributes if no events found via API
       if (this._events.length === 0 && this.config.entity_1) {
-        console.debug('Prism Calendar Light: No events from API, trying entity attributes fallback...');
+        console.debug('Prism 日历（浅色）: No events from API, trying entity attributes fallback...');
         const entity = this._hass.states[this.config.entity_1];
         if (entity && entity.attributes) {
           const attr = entity.attributes;
@@ -246,13 +246,13 @@ class PrismCalendarLightCard extends HTMLElement {
               calendarEntity: this.config.entity_1,
               calendarColor: this.config.color_1
             }];
-            console.debug('Prism Calendar Light: Using entity attribute fallback (1 event)');
+            console.debug('Prism 日历（浅色）: Using entity attribute fallback (1 event)');
           }
         }
       }
       
     } catch (error) {
-      console.warn('Prism Calendar Light: Could not fetch calendar events:', error);
+      console.warn('Prism 日历（浅色）: Could not fetch calendar events:', error);
       this._events = [];
     }
     
@@ -276,17 +276,17 @@ class PrismCalendarLightCard extends HTMLElement {
     const isGerman = lang.startsWith('de');
     
     const translations = {
-      'loading': isGerman ? 'Lade Termine...' : 'Loading events...',
-      'no_events': isGerman ? 'Keine kommenden Termine' : 'No upcoming events',
-      'no_more_events': isGerman ? 'Keine weiteren Termine' : 'No more events',
-      'all_day': isGerman ? 'Ganztägig' : 'All day',
-      'today': isGerman ? 'Heute' : 'Today',
-      'tomorrow': isGerman ? 'Morgen' : 'Tomorrow',
-      'all_day_suffix': isGerman ? '(ganztägig)' : '(all day)',
-      'calendar': isGerman ? 'Kalender' : 'Calendar',
-      'events': isGerman ? 'Termine' : 'Events',
-      'next_event': isGerman ? 'Nächstes Event' : 'Next Event',
-      'untitled': isGerman ? 'Unbenannt' : 'Untitled'
+      'loading': '正在加载日程…',
+      'no_events': '暂无日程',
+      'no_more_events': '没有更多日程',
+      'all_day': '全天',
+      'today': '今天',
+      'tomorrow': '明天',
+      'all_day_suffix': '（全天）',
+      'calendar': '日历',
+      'events': '日程',
+      'next_event': '下一个日程',
+      'untitled': '未命名'
     };
     
     return translations[key] || key;
@@ -295,6 +295,7 @@ class PrismCalendarLightCard extends HTMLElement {
   // Get locale for date/time formatting
   _getLocale() {
     const lang = this._hass?.language || this._hass?.locale?.language || 'en';
+    if (lang.startsWith('zh')) return 'zh-CN';
     return lang.startsWith('de') ? 'de-DE' : 'en-US';
   }
 
@@ -536,7 +537,7 @@ customElements.define('prism-calendar-light', PrismCalendarLightCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-calendar-light",
-  name: "Prism Calendar Light",
+  name: "Prism 日历（浅色）",
   preview: true,
-  description: "A custom calendar card supporting up to 3 calendars with individual colors"
+  description: "自定义日历卡片，最多支持 3 个日历并分别设置颜色"
 });

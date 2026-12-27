@@ -8,7 +8,7 @@ class PrismVacuumLightCard extends HTMLElement {
     static getStubConfig() {
       return { 
         entity: "vacuum.example", 
-        name: "Vacuum"
+        name: "扫地机"
       }
     }
 
@@ -38,7 +38,7 @@ class PrismVacuumLightCard extends HTMLElement {
   
     setConfig(config) {
       if (!config.entity) {
-        throw new Error('Please define an entity');
+        throw new Error('请配置实体');
       }
       this.config = {
         show_status: true,
@@ -174,24 +174,24 @@ class PrismVacuumLightCard extends HTMLElement {
     // Get display label for speed (shorter labels for UI)
     getSpeedLabel(speed) {
       const labels = {
-        'silent': 'Silent',
-        'quiet': 'Silent',
-        'balanced': 'Std',
-        'standard': 'Std',
-        'medium': 'Med',
-        'turbo': 'Turbo',
-        'max': 'Max',
-        'max+': 'Max+',
-        'off': 'Off',
-        'strong': 'Strong',
-        'min': 'Min',
-        'low': 'Low',
-        'high': 'High',
-        'auto': 'Auto',
-        'gentle': 'Gentle',
-        'normal': 'Normal',
-        'power': 'Power',
-        'mop': 'Mop'
+        'silent': '静音',
+        'quiet': '静音',
+        'balanced': '标准',
+        'standard': '标准',
+        'medium': '中',
+        'turbo': '强劲',
+        'max': '最大',
+        'max+': '最大+',
+        'off': '关闭',
+        'strong': '强力',
+        'min': '最小',
+        'low': '低',
+        'high': '高',
+        'auto': '自动',
+        'gentle': '轻柔',
+        'normal': '标准',
+        'power': '强力',
+        'mop': '拖地'
       };
       
       const lowerSpeed = speed.toLowerCase();
@@ -228,18 +228,18 @@ class PrismVacuumLightCard extends HTMLElement {
       
       const translations = {
         // Status texts
-        'cleaning': isGerman ? 'Reinigt' : 'Cleaning',
-        'docked': isGerman ? 'Angedockt' : 'Docked',
-        'idle': isGerman ? 'Bereit' : 'Idle',
-        'paused': isGerman ? 'Pausiert' : 'Paused',
-        'returning': isGerman ? 'Fährt zurück' : 'Returning',
-        'error': isGerman ? 'Fehler' : 'Error',
-        'off': isGerman ? 'Aus' : 'Off',
-        'unavailable': isGerman ? 'Nicht verfügbar' : 'Unavailable',
+        'cleaning': '清扫中',
+        'docked': '已回充',
+        'idle': '空闲',
+        'paused': '已暂停',
+        'returning': '回充中',
+        'error': '故障',
+        'off': '关闭',
+        'unavailable': '不可用',
         // UI labels
-        'vacuum': isGerman ? 'Staubsauger' : 'Vacuum',
-        'fan_speed': isGerman ? 'Saugstärke' : 'Fan Speed',
-        'home': isGerman ? 'Basis' : 'Home'
+        'vacuum': '扫地机',
+        'fan_speed': '吸力',
+        'home': '基站'
       };
       
       return translations[key] || key;
@@ -290,7 +290,7 @@ class PrismVacuumLightCard extends HTMLElement {
       const attr = this._entity ? this._entity.attributes : {};
       const state = this._entity ? this._entity.state : 'idle';
       const battery = attr.battery_level !== undefined ? attr.battery_level : 85;
-      const name = this.config.name || (this._entity ? attr.friendly_name : null) || 'Vacuum';
+      const name = this.config.name || (this._entity ? attr.friendly_name : null) || '扫地机';
       const fanSpeed = attr.fan_speed || 'Standard';
       const isCharging = attr.status === 'charging' || state === 'docked';
       
@@ -726,7 +726,7 @@ class PrismVacuumLightCard extends HTMLElement {
           <div class="vacuum-inlet">
               ${showMap ? `
               <div class="map-container">
-                  <img class="map-image" src="${mapUrl}" alt="Vacuum Map" />
+                  <img class="map-image" src="${mapUrl}" alt="扫地机地图" />
                   <div class="map-overlay"></div>
               </div>
               ` : `
@@ -779,7 +779,7 @@ class PrismVacuumLightCard extends HTMLElement {
   window.customCards = window.customCards || [];
   window.customCards.push({
     type: "prism-vacuum-light",
-    name: "Prism Vacuum Light",
+    name: "Prism 扫地机（浅色）",
     preview: true,
-    description: "A robot vacuum card with inlet styling and animation (light theme)"
+    description: "扫地机卡片：进出水口风格与动画（浅色主题）"
   });

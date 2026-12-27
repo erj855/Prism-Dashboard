@@ -1,5 +1,5 @@
 /**
- * Prism Energy Horizontal Card
+ * Prism 能源（横向） Card
  * A glassmorphism energy flow card for Home Assistant
  * Horizontal layout optimized for tablets with side panel details
  * 
@@ -23,7 +23,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
 
   static getStubConfig() {
     return {
-      name: "Energy Monitor",
+      name: "能源监控",
       solar_power: "",
       grid_power: "",
       battery_soc: "",
@@ -109,17 +109,17 @@ class PrismEnergyHorizontalCard extends HTMLElement {
       schema: [
         {
           name: "name",
-          label: "Card Name",
+          label: "卡片名称",
           selector: { text: {} }
         },
         {
           name: "image",
-          label: "Image URL (default: prism-energy-home.png)",
+          label: "房屋图片地址（默认：prism-energy-home.png）",
           selector: { text: {} }
         },
         {
           name: "show_details",
-          label: "Show details panel by default",
+          label: "默认显示明细面板",
           selector: { boolean: {} }
         },
         {
@@ -128,42 +128,42 @@ class PrismEnergyHorizontalCard extends HTMLElement {
         },
         {
           name: "solar_power",
-          label: "Solar Power (Total)",
+          label: "光伏总功率",
           required: true,
           selector: { entity: { domain: "sensor" } }
         },
         {
           name: "grid_power",
-          label: "Grid Power (positive=import, negative=export)",
+          label: "电网功率（正数=取电，负数=馈网）",
           required: true,
           selector: { entity: { domain: "sensor" } }
         },
         {
           name: "battery_soc",
-          label: "Battery SOC %",
+          label: "电池电量 %",
           required: true,
           selector: { entity: { domain: "sensor" } }
         },
         {
           name: "battery_power",
-          label: "Battery Power (positive=discharge, negative=charge)",
+          label: "电池功率（正数=放电，负数=充电）",
           required: true,
           selector: { entity: { domain: "sensor" } }
         },
         {
           name: "home_consumption",
-          label: "Home Consumption",
+          label: "家庭用电",
           required: true,
           selector: { entity: { domain: "sensor" } }
         },
         {
           name: "ev_power",
-          label: "EV Charging Power (optional)",
+          label: "电动车充电功率（可选）",
           selector: { entity: { domain: "sensor" } }
         },
         {
           name: "autarky",
-          label: "Autarky % (optional)",
+          label: "自给率 %（可选）",
           selector: { entity: { domain: "sensor" } }
         },
         {
@@ -173,21 +173,21 @@ class PrismEnergyHorizontalCard extends HTMLElement {
         {
           type: "expandable",
           name: "",
-          title: "🏷️ Labels & Tap Actions",
+          title: "🏷️ 标签与点击动作",
           schema: [
             {
               type: "expandable",
               name: "",
-              title: "Solar",
+              title: "光伏",
               schema: [
                 {
                   name: "solar_label",
-                  label: "Custom label (empty = dynamic status)",
+                  label: "自定义标签（留空=动态状态）",
                   selector: { text: {} }
                 },
                 {
                   name: "solar_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 }
               ]
@@ -195,16 +195,16 @@ class PrismEnergyHorizontalCard extends HTMLElement {
             {
               type: "expandable",
               name: "",
-              title: "Grid",
+              title: "电网",
               schema: [
                 {
                   name: "grid_label",
-                  label: "Custom label (empty = dynamic status)",
+                  label: "自定义标签（留空=动态状态）",
                   selector: { text: {} }
                 },
                 {
                   name: "grid_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 }
               ]
@@ -212,16 +212,16 @@ class PrismEnergyHorizontalCard extends HTMLElement {
             {
               type: "expandable",
               name: "",
-              title: "Home",
+              title: "家庭",
               schema: [
                 {
                   name: "home_label",
-                  label: "Custom label (empty = dynamic status)",
+                  label: "自定义标签（留空=动态状态）",
                   selector: { text: {} }
                 },
                 {
                   name: "home_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 }
               ]
@@ -229,16 +229,16 @@ class PrismEnergyHorizontalCard extends HTMLElement {
             {
               type: "expandable",
               name: "",
-              title: "Battery",
+              title: "电池",
               schema: [
                 {
                   name: "battery_label",
-                  label: "Custom label (empty = dynamic status)",
+                  label: "自定义标签（留空=动态状态）",
                   selector: { text: {} }
                 },
                 {
                   name: "battery_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 }
               ]
@@ -246,16 +246,16 @@ class PrismEnergyHorizontalCard extends HTMLElement {
             {
               type: "expandable",
               name: "",
-              title: "EV",
+              title: "电动车",
               schema: [
                 {
                   name: "ev_label",
-                  label: "Custom label (e.g. Wallbox)",
+                  label: "自定义标签（如 Wallbox）",
                   selector: { text: {} }
                 },
                 {
                   name: "ev_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 }
               ]
@@ -265,21 +265,21 @@ class PrismEnergyHorizontalCard extends HTMLElement {
         {
           type: "expandable",
           name: "",
-          title: "🌤️ Weather & Day/Night Animation",
+          title: "🌤️ 天气与昼夜动画",
           schema: [
             {
               name: "enable_weather_effects",
-              label: "Enable weather effects",
+              label: "启用天气效果",
               selector: { boolean: {} }
             },
             {
               name: "weather_entity",
-              label: "Weather Entity (e.g. weather.home)",
+              label: "天气实体（如 weather.home）",
               selector: { entity: { domain: "weather" } }
             },
             {
               name: "cloud_coverage_entity",
-              label: "Cloud Coverage Sensor (optional, e.g. sensor.openweathermap_cloud_coverage)",
+              label: "云量传感器（可选，如 sensor.openweathermap_cloud_coverage）",
               selector: { entity: { domain: "sensor" } }
             }
           ]
@@ -287,26 +287,26 @@ class PrismEnergyHorizontalCard extends HTMLElement {
         {
           type: "expandable",
           name: "",
-          title: "📊 Maximum Values for Gauges",
+          title: "📊 仪表最大值",
           schema: [
             {
               name: "max_solar_power",
-              label: "Max Solar Power (Watts) - e.g. 10000 for 10kW",
+              label: "光伏最大功率（瓦，如 10kW 填 10000）",
               selector: { number: { min: 1000, max: 100000, step: 100, mode: "box", unit_of_measurement: "W" } }
             },
             {
               name: "max_grid_power",
-              label: "Max Grid Power (Watts)",
+              label: "电网最大功率（瓦）",
               selector: { number: { min: 1000, max: 100000, step: 100, mode: "box", unit_of_measurement: "W" } }
             },
             {
               name: "max_consumption",
-              label: "Max Consumption (Watts)",
+              label: "用电最大功率（瓦）",
               selector: { number: { min: 1000, max: 100000, step: 100, mode: "box", unit_of_measurement: "W" } }
             },
             {
               name: "decimals",
-              label: "Decimal places for kW values (0-3)",
+              label: "kW 数值小数位数（0-3）",
               default: 1,
               selector: { number: { min: 0, max: 3, step: 1, mode: "box" } }
             }
@@ -315,46 +315,46 @@ class PrismEnergyHorizontalCard extends HTMLElement {
         {
           type: "expandable",
           name: "",
-          title: "☀️ Solar Modules (optional - for individual display)",
+          title: "☀️ 光伏组件（可选，用于分路显示）",
           schema: [
             {
               name: "solar_module1",
-              label: "Solar Module 1 (Entity)",
+              label: "光伏组件 1（实体）",
               selector: { entity: { domain: "sensor" } }
             },
             {
               name: "solar_module1_name",
-              label: "Module 1 Name (e.g. Roof East)",
+              label: "组件 1 名称（如 东屋顶）",
               selector: { text: {} }
             },
             {
               name: "solar_module2",
-              label: "Solar Module 2 (Entity)",
+              label: "光伏组件 2（实体）",
               selector: { entity: { domain: "sensor" } }
             },
             {
               name: "solar_module2_name",
-              label: "Module 2 Name (e.g. Roof West)",
+              label: "组件 2 名称（如 西屋顶）",
               selector: { text: {} }
             },
             {
               name: "solar_module3",
-              label: "Solar Module 3 (Entity)",
+              label: "光伏组件 3（实体）",
               selector: { entity: { domain: "sensor" } }
             },
             {
               name: "solar_module3_name",
-              label: "Module 3 Name (e.g. Garage)",
+              label: "组件 3 名称（如 车库）",
               selector: { text: {} }
             },
             {
               name: "solar_module4",
-              label: "Solar Module 4 (Entity)",
+              label: "光伏组件 4（实体）",
               selector: { entity: { domain: "sensor" } }
             },
             {
               name: "solar_module4_name",
-              label: "Module 4 Name",
+              label: "组件 4 名称",
               selector: { text: {} }
             }
           ]
@@ -362,7 +362,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
         {
           type: "expandable",
           name: "",
-          title: "📍 Pill Positions & Size (optional)",
+          title: "📍 胶囊位置与大小（可选）",
           schema: [
             {
               type: "grid",
@@ -370,17 +370,17 @@ class PrismEnergyHorizontalCard extends HTMLElement {
               schema: [
                 {
                   name: "solar_pill_top",
-                  label: "Solar pill top",
+                  label: "光伏胶囊 纵向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "solar_pill_left",
-                  label: "Solar pill left",
+                  label: "光伏胶囊 横向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "solar_pill_scale",
-                  label: "Solar pill size",
+                  label: "光伏胶囊 缩放",
                   selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                 }
               ]
@@ -391,17 +391,17 @@ class PrismEnergyHorizontalCard extends HTMLElement {
               schema: [
                 {
                   name: "grid_pill_top",
-                  label: "Grid pill top",
+                  label: "电网胶囊 纵向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "grid_pill_left",
-                  label: "Grid pill left",
+                  label: "电网胶囊 横向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "grid_pill_scale",
-                  label: "Grid pill size",
+                  label: "电网胶囊 缩放",
                   selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                 }
               ]
@@ -412,17 +412,17 @@ class PrismEnergyHorizontalCard extends HTMLElement {
               schema: [
                 {
                   name: "home_pill_top",
-                  label: "Home pill top",
+                  label: "家庭胶囊 纵向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "home_pill_left",
-                  label: "Home pill left",
+                  label: "家庭胶囊 横向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "home_pill_scale",
-                  label: "Home pill size",
+                  label: "家庭胶囊 缩放",
                   selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                 }
               ]
@@ -433,17 +433,17 @@ class PrismEnergyHorizontalCard extends HTMLElement {
               schema: [
                 {
                   name: "battery_pill_top",
-                  label: "Battery pill top",
+                  label: "电池胶囊 纵向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "battery_pill_left",
-                  label: "Battery pill left",
+                  label: "电池胶囊 横向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "battery_pill_scale",
-                  label: "Battery pill size",
+                  label: "电池胶囊 缩放",
                   selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                 }
               ]
@@ -454,17 +454,17 @@ class PrismEnergyHorizontalCard extends HTMLElement {
               schema: [
                 {
                   name: "ev_pill_top",
-                  label: "Ev pill top",
+                  label: "电动车胶囊 纵向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "ev_pill_left",
-                  label: "Ev pill left",
+                  label: "电动车胶囊 横向位置 %",
                   selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                 },
                 {
                   name: "ev_pill_scale",
-                  label: "Ev pill size",
+                  label: "电动车胶囊 缩放",
                   selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                 }
               ]
@@ -474,46 +474,46 @@ class PrismEnergyHorizontalCard extends HTMLElement {
         {
           type: "expandable",
           name: "",
-          title: "🎯 Custom Pills (optional)",
+          title: "🎯 自定义胶囊（可选）",
           schema: [
             {
               type: "expandable",
               name: "",
-              title: "Custom Pill 1",
+              title: "自定义胶囊 1",
               schema: [
                 {
                   name: "custom_pill_1_entity",
-                  label: "Entity (e.g. sensor.outdoor_temperature)",
+                  label: "实体（如 sensor.outdoor_temperature）",
                   selector: { entity: { domain: "sensor" } }
                 },
                 {
                   name: "custom_pill_1_icon",
-                  label: "Icon",
+                  label: "图标",
                   selector: { icon: {} }
                 },
                 {
                   name: "custom_pill_1_label",
-                  label: "Label (optional, e.g. 'Außen')",
+                  label: "标签（可选，如“阳台”）",
                   selector: { text: {} }
                 },
                 {
                   name: "custom_pill_1_color",
-                  label: "Icon Color",
+                  label: "图标颜色",
                   selector: { color_rgb: {} }
                 },
                 {
                   name: "custom_pill_1_show_label",
-                  label: "Show label",
+                  label: "显示标签",
                   selector: { boolean: {} }
                 },
                 {
                   name: "custom_pill_1_is_consumer",
-                  label: "Treat as consumer (flow animation + consumption total)",
+                  label: "视为用电设备（流动动画并计入用电总量）",
                   selector: { boolean: {} }
                 },
                 {
                   name: "custom_pill_1_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 },
                 {
@@ -522,17 +522,17 @@ class PrismEnergyHorizontalCard extends HTMLElement {
                   schema: [
                     {
                       name: "custom_pill_1_top",
-                      label: "Position top %",
+                      label: "纵向位置 %",
                       selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                     },
                     {
                       name: "custom_pill_1_left",
-                      label: "Position left %",
+                      label: "横向位置 %",
                       selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                     },
                     {
                       name: "custom_pill_1_scale",
-                      label: "Size",
+                      label: "缩放",
                       selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                     }
                   ]
@@ -542,41 +542,41 @@ class PrismEnergyHorizontalCard extends HTMLElement {
             {
               type: "expandable",
               name: "",
-              title: "Custom Pill 2",
+              title: "自定义胶囊 2",
               schema: [
                 {
                   name: "custom_pill_2_entity",
-                  label: "Entity (e.g. sensor.wind_speed)",
+                  label: "实体（如 sensor.wind_speed）",
                   selector: { entity: { domain: "sensor" } }
                 },
                 {
                   name: "custom_pill_2_icon",
-                  label: "Icon",
+                  label: "图标",
                   selector: { icon: {} }
                 },
                 {
                   name: "custom_pill_2_label",
-                  label: "Label (optional)",
+                  label: "标签（可选）",
                   selector: { text: {} }
                 },
                 {
                   name: "custom_pill_2_color",
-                  label: "Icon Color",
+                  label: "图标颜色",
                   selector: { color_rgb: {} }
                 },
                 {
                   name: "custom_pill_2_show_label",
-                  label: "Show label",
+                  label: "显示标签",
                   selector: { boolean: {} }
                 },
                 {
                   name: "custom_pill_2_is_consumer",
-                  label: "Treat as consumer (flow animation + consumption total)",
+                  label: "视为用电设备（流动动画并计入用电总量）",
                   selector: { boolean: {} }
                 },
                 {
                   name: "custom_pill_2_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 },
                 {
@@ -585,17 +585,17 @@ class PrismEnergyHorizontalCard extends HTMLElement {
                   schema: [
                     {
                       name: "custom_pill_2_top",
-                      label: "Position top %",
+                      label: "纵向位置 %",
                       selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                     },
                     {
                       name: "custom_pill_2_left",
-                      label: "Position left %",
+                      label: "横向位置 %",
                       selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                     },
                     {
                       name: "custom_pill_2_scale",
-                      label: "Size",
+                      label: "缩放",
                       selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                     }
                   ]
@@ -605,41 +605,41 @@ class PrismEnergyHorizontalCard extends HTMLElement {
             {
               type: "expandable",
               name: "",
-              title: "Custom Pill 3",
+              title: "自定义胶囊 3",
               schema: [
                 {
                   name: "custom_pill_3_entity",
-                  label: "Entity (e.g. sensor.rain_probability)",
+                  label: "实体（如 sensor.rain_probability）",
                   selector: { entity: { domain: "sensor" } }
                 },
                 {
                   name: "custom_pill_3_icon",
-                  label: "Icon",
+                  label: "图标",
                   selector: { icon: {} }
                 },
                 {
                   name: "custom_pill_3_label",
-                  label: "Label (optional)",
+                  label: "标签（可选）",
                   selector: { text: {} }
                 },
                 {
                   name: "custom_pill_3_color",
-                  label: "Icon Color",
+                  label: "图标颜色",
                   selector: { color_rgb: {} }
                 },
                 {
                   name: "custom_pill_3_show_label",
-                  label: "Show label",
+                  label: "显示标签",
                   selector: { boolean: {} }
                 },
                 {
                   name: "custom_pill_3_is_consumer",
-                  label: "Treat as consumer (flow animation + consumption total)",
+                  label: "视为用电设备（流动动画并计入用电总量）",
                   selector: { boolean: {} }
                 },
                 {
                   name: "custom_pill_3_tap_action",
-                  label: "Tap action",
+                  label: "点击动作",
                   selector: { ui_action: {} }
                 },
                 {
@@ -648,17 +648,17 @@ class PrismEnergyHorizontalCard extends HTMLElement {
                   schema: [
                     {
                       name: "custom_pill_3_top",
-                      label: "Position top %",
+                      label: "纵向位置 %",
                       selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                     },
                     {
                       name: "custom_pill_3_left",
-                      label: "Position left %",
+                      label: "横向位置 %",
                       selector: { number: { min: 0, max: 100, step: 1, mode: "box" } }
                     },
                     {
                       name: "custom_pill_3_scale",
-                      label: "Size",
+                      label: "缩放",
                       selector: { number: { min: 0.5, max: 2.0, step: 0.1, mode: "box" } }
                     }
                   ]
@@ -689,7 +689,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
       ev_label: config.ev_label || "",
       // Decimal places for kW display
       decimals: config.decimals ?? 1,
-      // Tap actions (undefined = default more-info)
+      // 点击动作s (undefined = default more-info)
       solar_tap_action: config.solar_tap_action,
       grid_tap_action: config.grid_tap_action,
       home_tap_action: config.home_tap_action,
@@ -707,13 +707,13 @@ class PrismEnergyHorizontalCard extends HTMLElement {
       cloud_coverage_entity: config.cloud_coverage_entity || "",
       // Solar modules
       solar_module1: config.solar_module1 || "",
-      solar_module1_name: config.solar_module1_name || "Module 1",
+      solar_module1_name: config.solar_module1_name || "组件 1",
       solar_module2: config.solar_module2 || "",
-      solar_module2_name: config.solar_module2_name || "Module 2",
+      solar_module2_name: config.solar_module2_name || "组件 2",
       solar_module3: config.solar_module3 || "",
-      solar_module3_name: config.solar_module3_name || "Module 3",
+      solar_module3_name: config.solar_module3_name || "组件 3",
       solar_module4: config.solar_module4 || "",
-      solar_module4_name: config.solar_module4_name || "Module 4",
+      solar_module4_name: config.solar_module4_name || "组件 4",
       // Pill positions (in percent) - default values match current layout
       solar_pill_top: config.solar_pill_top ?? 21,
       solar_pill_left: config.solar_pill_left ?? 55,
@@ -937,7 +937,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
       consumers.push({
         id: 'ev',
         entity: this._config.ev_power,
-        label: this._config.ev_label || 'E-Auto',
+        label: this._config.ev_label || '电动车',
         power,
         active: power > 50,
         color: colors.ev,
@@ -1323,7 +1323,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
     const dashOffset = arcLength * (1 - clampedPercentage);
 
     return `
-      <div class="inlet-gauge inlet-gauge-${id}" data-entity="${entityId}" title="Klicken für Historie">
+      <div class="inlet-gauge inlet-gauge-${id}" data-entity="${entityId}" title="点击查看历史">
         <div class="inlet-track"></div>
         <svg viewBox="0 0 100 100">
           <defs>
@@ -1400,12 +1400,9 @@ class PrismEnergyHorizontalCard extends HTMLElement {
     if (!weatherData.enabled) return '';
     const lang = this._hass?.language || this._hass?.locale?.language || 'en';
     const isGerman = lang.startsWith('de');
-    const labels = isGerman ? {
-      'sunny': 'Sonnig', 'clear': 'Klar', 'cloudy': 'Bewölkt', 'rainy': 'Regen',
-      'snowy': 'Schnee', 'foggy': 'Nebel', 'stormy': 'Gewitter', 'windy': 'Windig'
-    } : {
-      'sunny': 'Sunny', 'clear': 'Clear', 'cloudy': 'Cloudy', 'rainy': 'Rain',
-      'snowy': 'Snow', 'foggy': 'Fog', 'stormy': 'Storm', 'windy': 'Windy'
+    const labels = {
+      'sunny': '晴', 'clear': '晴', 'cloudy': '多云', 'rainy': '雨',
+      'snowy': '雪', 'foggy': '雾', 'stormy': '雷雨', 'windy': '大风'
     };
     return labels[weatherData.weatherType] || weatherData.weatherType;
   }
@@ -1414,7 +1411,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
   _getDayNightLabel(isNight) {
     const lang = this._hass?.language || this._hass?.locale?.language || 'en';
     const isGerman = lang.startsWith('de');
-    return isGerman ? (isNight ? 'Nacht' : 'Tag') : (isNight ? 'Night' : 'Day');
+    return isNight ? '夜晚' : '白天';
   }
 
   // Translate UI labels based on HA language (card display only, not editor)
@@ -1424,27 +1421,27 @@ class PrismEnergyHorizontalCard extends HTMLElement {
     
     const translations = {
       // Pill labels
-      'production': isGerman ? 'Erzeugung' : 'Production',
-      'inactive': isGerman ? 'Inaktiv' : 'Inactive',
-      'export': isGerman ? 'Einspeisung' : 'Export',
-      'import': isGerman ? 'Bezug' : 'Import',
-      'neutral': isGerman ? 'Neutral' : 'Neutral',
-      'consumption': isGerman ? 'Verbrauch' : 'Consumption',
-      'charging': isGerman ? 'Ladung' : 'Charging',
-      'discharging': isGerman ? 'Entladung' : 'Discharging',
-      'standby': isGerman ? 'Standby' : 'Standby',
-      'idle': isGerman ? 'Inaktiv' : 'Idle',
+      'production': '发电',
+      'inactive': '未运行',
+      'export': '馈网',
+      'import': '取电',
+      'neutral': '平衡',
+      'consumption': '用电',
+      'charging': '充电中',
+      'discharging': '放电中',
+      'standby': '待机',
+      'idle': '空闲',
       // Detail headers
-      'grid': isGerman ? 'Netz' : 'Grid',
-      'storage': isGerman ? 'Speicher' : 'Storage',
-      'current': isGerman ? 'Aktuell' : 'Current',
+      'grid': '电网',
+      'storage': '储能',
+      'current': '当前',
       // Detail labels
-      'power': isGerman ? 'Leistung' : 'Power',
-      'autarky': isGerman ? 'Autarkie' : 'Autarky',
+      'power': '功率',
+      'autarky': '自给率',
       // Module defaults
-      'module': isGerman ? 'Modul' : 'Module',
+      'module': '组件',
       // Live indicator
-      'live': 'LIVE'
+      'live': '实时'
     };
     
     return translations[key] || key;
@@ -2095,7 +2092,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
           color: rgba(255, 255, 255, 0.4);
         }
 
-        /* Pill Icon Colors */
+        /* Pill 图标颜色s */
         .bg-solar {
           background: rgba(245, 158, 11, 0.15);
           box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
@@ -2440,7 +2437,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
                 <h2>${this._config.name}</h2>
                 <div class="live-indicator">
                   <div class="dot"></div>
-                  <span class="live-text">Live</span>
+                  <span class="live-text">实时</span>
                   ${weatherData.enabled ? `
                   <span class="weather-separator">|</span>
                   <span class="weather-status">${this._getDayNightLabel(weatherData.isNight)} • ${this._getWeatherLabel(weatherData)}</span>
@@ -2449,7 +2446,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
               </div>
             </div>
             ${hasAutarky ? `
-            <div class="autarkie-badge" data-entity="${this._config.autarky}" title="Klicken für Historie">
+            <div class="autarkie-badge" data-entity="${this._config.autarky}" title="点击查看历史">
               <div class="autarkie-icon">
                 <ha-icon icon="mdi:leaf"></ha-icon>
               </div>
@@ -2466,7 +2463,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
             ${weatherData.enabled ? this._renderWeatherEffects(weatherData) : ''}
             <!-- House Wrapper - Pills are positioned relative to this -->
             <div class="house-wrapper">
-              <img src="${houseImg}" class="house-img ${weatherData.enabled && weatherData.isNight ? 'night-mode' : ''}" alt="Energy Home" />
+              <img src="${houseImg}" class="house-img ${weatherData.enabled && weatherData.isNight ? 'night-mode' : ''}" alt="能源小屋" />
 
               <!-- SVG Flows -->
               <svg class="svg-overlay" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -2581,7 +2578,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
         <div class="details-panel">
           <!-- Solar Section -->
           <div class="details-section">
-            <div class="details-title">Solar</div>
+            <div class="details-title">光伏</div>
             ${this._renderInletGauge('solar', this._t('production'), this._formatPower(solarPower), solarPower / this._config.max_solar_power, colors.solar, this._config.solar_power)}
           </div>
           
@@ -2611,7 +2608,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
                   </span>
                 </div>
                 <div class="battery-row">
-                  <span class="battery-label">Status</span>
+                  <span class="battery-label">状态</span>
                   <span class="battery-value ${isBatteryCharging ? 'charging' : isBatteryDischarging ? 'discharging' : 'standby'}">
                     ${isBatteryCharging ? this._t('charging') : isBatteryDischarging ? this._t('discharging') : this._t('standby')}
                   </span>
@@ -2624,7 +2621,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
           ${hasEV ? `
           <!-- EV Section -->
           <div class="details-section">
-            <div class="details-title">${this._config.ev_label || 'E-Auto'}</div>
+            <div class="details-title">${this._config.ev_label || '电动车'}</div>
             <div class="battery-display" data-entity="${this._config.ev_power}" style="cursor: pointer;">
               <div class="battery-icon-container">
                 <ha-icon icon="mdi:car-electric" style="--mdc-icon-size: clamp(40px, 4vw, 56px); color: ${isEvCharging ? colors.ev : 'rgba(255,255,255,0.3)'}; filter: ${isEvCharging ? 'drop-shadow(0 0 10px rgba(236, 72, 153, 0.4))' : 'none'};"></ha-icon>
@@ -2632,7 +2629,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
               <div class="battery-soc" style="color: ${isEvCharging ? colors.ev : 'rgba(255,255,255,0.5)'};">${isEvCharging ? this._formatPower(evPower) : '—'}</div>
               <div class="battery-info">
                 <div class="battery-row">
-                  <span class="battery-label">Status</span>
+                  <span class="battery-label">状态</span>
                   <span class="battery-value" style="color: ${isEvCharging ? colors.ev : 'rgba(255,255,255,0.5)'};">
                     ${isEvCharging ? this._t('charging') : this._t('idle')}
                   </span>
@@ -2653,7 +2650,7 @@ class PrismEnergyHorizontalCard extends HTMLElement {
               <div class="battery-soc" style="color: ${c.active ? c.color : 'rgba(255,255,255,0.5)'};">${c.active ? this._formatPower(c.power) : '—'}</div>
               <div class="battery-info">
                 <div class="battery-row">
-                  <span class="battery-label">Status</span>
+                  <span class="battery-label">状态</span>
                   <span class="battery-value" style="color: ${c.active ? c.color : 'rgba(255,255,255,0.5)'};">
                     ${c.active ? this._t('consumption') : this._t('idle')}
                   </span>
@@ -2677,25 +2674,25 @@ class PrismEnergyHorizontalCard extends HTMLElement {
     if (this._config.solar_module1) {
       modules.push({
         entity: this._config.solar_module1,
-        name: this._config.solar_module1_name || "Module 1"
+        name: this._config.solar_module1_name || "组件 1"
       });
     }
     if (this._config.solar_module2) {
       modules.push({
         entity: this._config.solar_module2,
-        name: this._config.solar_module2_name || "Module 2"
+        name: this._config.solar_module2_name || "组件 2"
       });
     }
     if (this._config.solar_module3) {
       modules.push({
         entity: this._config.solar_module3,
-        name: this._config.solar_module3_name || "Module 3"
+        name: this._config.solar_module3_name || "组件 3"
       });
     }
     if (this._config.solar_module4) {
       modules.push({
         entity: this._config.solar_module4,
-        name: this._config.solar_module4_name || "Module 4"
+        name: this._config.solar_module4_name || "组件 4"
       });
     }
 
@@ -2725,9 +2722,9 @@ customElements.define('prism-energy-horizontal', PrismEnergyHorizontalCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-energy-horizontal",
-  name: "Prism Energy Horizontal",
+  name: "Prism 能源（横向）",
   preview: true,
-  description: "A glassmorphism energy flow card optimized for tablets with side panel details"
+  description: "玻璃拟态能源流向卡片（平板优化，带侧边明细面板）"
 });
 
 console.info(

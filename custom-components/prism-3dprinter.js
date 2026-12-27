@@ -60,7 +60,7 @@ class Prism3DPrinterCard extends HTMLElement {
   static getStubConfig() {
     return {
       printer: '',
-      name: '3D Printer',
+      name: '3D 打印机',
       camera_entity: '',
       image: '/local/community/Prism-Dashboard/images/printer-blank.jpg'
     };
@@ -86,123 +86,123 @@ class Prism3DPrinterCard extends HTMLElement {
       schema: [
         {
           name: 'printer',
-          label: 'Printer Device (Moonraker/Klipper)',
+          label: '打印机设备（Moonraker/Klipper）',
           required: true,
           selector: { device: { filter: printerFilterCombinations } }
         },
         {
           name: 'name',
-          label: 'Printer name (optional)',
+          label: '打印机名称（可选）',
           selector: { text: {} }
         },
         {
           name: 'camera_entity',
-          label: 'Camera entity (e.g. camera.printer_webcam)',
+          label: '摄像头实体（如 camera.printer_webcam）',
           selector: { entity: { domain: 'camera' } }
         },
         {
           name: 'light_switch',
-          label: 'Light switch entity (e.g. light.printer_light)',
+          label: '灯光开关实体（如 light.printer_light）',
           selector: { entity: { domain: ['light', 'switch'] } }
         },
         {
           name: 'image',
-          label: 'Printer image path (optional, supports .png, .jpg, .webp)',
+          label: '打印机图片路径（可选，支持 .png、.jpg、.webp）',
           selector: { text: {} }
         },
         {
           name: 'show_cover_image',
-          label: 'Show 3D model preview (Thumbnail) with print progress',
+          label: '在打印机图片上显示 3D 模型预览（缩略图）与打印进度',
           selector: { boolean: {} }
         },
         {
           name: 'cover_image_entity',
-          label: 'Cover image/thumbnail entity (optional - auto-detected if not set)',
+          label: '封面/缩略图实体（可选，留空自动识别）',
           selector: { entity: { domain: ['camera', 'image'] } }
         },
         {
           name: 'custom_humidity',
-          label: 'Custom humidity sensor (optional)',
+          label: '自定义湿度传感器（可选）',
           selector: { entity: { domain: 'sensor', device_class: 'humidity' } }
         },
         {
           name: 'custom_temperature',
-          label: 'Custom temperature sensor (optional)',
+          label: '自定义温度传感器（可选）',
           selector: { entity: { domain: 'sensor', device_class: 'temperature' } }
         },
         {
           name: 'power_switch',
-          label: 'Power switch (optional)',
+          label: '电源开关（可选）',
           selector: { entity: { domain: 'switch' } }
         },
         {
           name: 'power_switch_icon',
-          label: 'Power switch icon (default: mdi:power)',
+          label: '电源开关图标（默认 mdi:power）',
           selector: { icon: {} }
         },
         // Display Options section - toggle visibility of chips/overlays
         {
           type: 'expandable',
           name: '',
-          title: 'Display Options',
+          title: '显示选项',
           schema: [
             {
               name: 'show_model_fan',
-              label: 'Show Model/Part Fan',
+              label: '显示模型风扇',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_aux_fan',
-              label: 'Show Aux Fan',
+              label: '显示辅助风扇',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_case_fan',
-              label: 'Show Case/Enclosure Fan',
+              label: '显示腔体风扇',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_nozzle_temp',
-              label: 'Show Nozzle Temperature',
+              label: '显示喷嘴温度',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_bed_temp',
-              label: 'Show Bed Temperature',
+              label: '显示热床温度',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_chamber_temp',
-              label: 'Show Chamber Temperature',
+              label: '显示腔体温度',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_humidity',
-              label: 'Show Humidity (if configured)',
+              label: '显示湿度（已配置时）',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_custom_temp',
-              label: 'Show Custom Temperature (if configured)',
+              label: '显示自定义温度（已配置时）',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_layer_info',
-              label: 'Show Layer Information',
+              label: '显示层数信息',
               default: true,
               selector: { boolean: {} }
             },
             {
               name: 'show_time_info',
-              label: 'Show Time Left / ETA',
+              label: '显示剩余时间 / 预计完成时间',
               default: true,
               selector: { boolean: {} }
             }
@@ -212,37 +212,37 @@ class Prism3DPrinterCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Spoolman Integration',
+          title: 'Spoolman 耗材管理',
           schema: [
             {
               name: 'enable_spoolman',
-              label: 'Enable Spoolman spool selection (for printers without AMS/CFS)',
+              label: '启用 Spoolman 料盘选择（适用于无 AMS/CFS 的打印机）',
               selector: { boolean: {} }
             },
             {
               name: 'active_spool_id_entity',
-              label: 'Active Spool ID Entity (Moonraker spool_id sensor for auto-sync)',
+              label: '当前料盘 ID 实体（Moonraker spool_id 传感器，用于自动同步）',
               selector: { entity: { domain: 'sensor' } }
             },
             {
               name: 'filament_usage_entity',
-              label: 'Filament Usage Entity (Used Material Length)',
+              label: '耗材用量实体（已用材料长度）',
               selector: { entity: { domain: 'sensor' } }
             },
             {
               name: 'enable_spoolman_tracking',
-              label: 'Auto-track filament usage to Spoolman after print completes',
+              label: '打印完成后自动将耗材用量回写 Spoolman',
               selector: { boolean: {} }
             },
             {
               name: 'spool_view',
-              label: 'Spool Display Style (Side = circular, Front = AMS-style vertical)',
+              label: '料盘显示样式（侧面＝圆形，正面＝AMS 竖条）',
               default: 'side',
               selector: {
                 select: {
                   options: [
-                    { value: 'side', label: 'Side (Circular - Default)' },
-                    { value: 'front', label: 'Front (AMS-Style)' }
+                    { value: 'side', label: '侧面（圆形，默认）' },
+                    { value: 'front', label: '正面（AMS 竖条）' }
                   ]
                 }
               }
@@ -253,56 +253,56 @@ class Prism3DPrinterCard extends HTMLElement {
         {
           type: 'expandable',
           name: '',
-          title: 'Multi-Printer Camera View',
+          title: '多机位摄像头视图',
           schema: [
             {
               name: 'multi_printer_enabled',
-              label: 'Enable Multi-Printer View (show multiple printers in camera popup)',
+              label: '启用多机位视图（在摄像头弹窗中显示多台打印机）',
               selector: { boolean: {} }
             },
             {
               name: 'multi_printer_2',
-              label: 'Printer 2 (optional)',
+              label: '打印机 2（可选）',
               selector: { device: { filter: printerFilterCombinations } }
             },
             {
               name: 'multi_camera_2',
-              label: 'Printer 2 Camera (auto-detected if not set)',
+              label: '打印机 2 摄像头（留空自动识别）',
               selector: { entity: { domain: 'camera' } }
             },
             {
               name: 'multi_name_2',
-              label: 'Printer 2 Name (optional)',
+              label: '打印机 2 名称（可选）',
               selector: { text: {} }
             },
             {
               name: 'multi_printer_3',
-              label: 'Printer 3 (optional)',
+              label: '打印机 3（可选）',
               selector: { device: { filter: printerFilterCombinations } }
             },
             {
               name: 'multi_camera_3',
-              label: 'Printer 3 Camera (auto-detected if not set)',
+              label: '打印机 3 摄像头（留空自动识别）',
               selector: { entity: { domain: 'camera' } }
             },
             {
               name: 'multi_name_3',
-              label: 'Printer 3 Name (optional)',
+              label: '打印机 3 名称（可选）',
               selector: { text: {} }
             },
             {
               name: 'multi_printer_4',
-              label: 'Printer 4 (optional)',
+              label: '打印机 4（可选）',
               selector: { device: { filter: printerFilterCombinations } }
             },
             {
               name: 'multi_camera_4',
-              label: 'Printer 4 Camera (auto-detected if not set)',
+              label: '打印机 4 摄像头（留空自动识别）',
               selector: { entity: { domain: 'camera' } }
             },
             {
               name: 'multi_name_4',
-              label: 'Printer 4 Name (optional)',
+              label: '打印机 4 名称（可选）',
               selector: { text: {} }
             }
           ]
@@ -589,7 +589,7 @@ class Prism3DPrinterCard extends HTMLElement {
   getPrinterDataForDevice(deviceId, customCameraEntity, customName) {
     if (!this._hass || !deviceId) {
       return {
-        name: customName || 'Unknown Printer',
+        name: customName || '未知打印机',
         progress: 0,
         stateStr: 'unavailable',
         isPrinting: false,
@@ -767,7 +767,7 @@ class Prism3DPrinterCard extends HTMLElement {
 
     // Device name
     const device = this._hass.devices?.[deviceId];
-    const name = customName || device?.name || '3D Printer';
+    const name = customName || device?.name || '3D 打印机';
 
     return {
       deviceId,
@@ -907,7 +907,7 @@ class Prism3DPrinterCard extends HTMLElement {
     updateText('.title', data.name);
     
     // Update status
-    updateText('.status-text', data.stateStr);
+    updateText('.status-text', this._stateLabel(data.stateStr));
     
     // Update printer icon state
     const printerIcon = this.shadowRoot.querySelector('.printer-icon');
@@ -996,11 +996,11 @@ class Prism3DPrinterCard extends HTMLElement {
         if (data.isPowerOn) {
           powerBtn.classList.remove('off');
           powerBtn.classList.add('on');
-          powerBtn.title = 'Power Off';
+          powerBtn.title = '关闭电源';
         } else {
           powerBtn.classList.remove('on');
           powerBtn.classList.add('off');
-          powerBtn.title = 'Power On';
+          powerBtn.title = '打开电源';
         }
       }
     }
@@ -1081,13 +1081,13 @@ class Prism3DPrinterCard extends HTMLElement {
         // Update type text (side view)
         const spoolmanType = spoolmanSlot.querySelector('.spoolman-type');
         if (spoolmanType) {
-          spoolmanType.textContent = spoolData?.type || 'Select';
+          spoolmanType.textContent = spoolData?.type || '未选择';
         }
         
         // Update front view labels
         const frontLabelType = spoolmanSlot.querySelector('.spool-front-label-type');
         if (frontLabelType) {
-          frontLabelType.textContent = spoolData?.type || 'Select';
+          frontLabelType.textContent = spoolData?.type || '未选择';
         }
         
         const frontLabelWeight = spoolmanSlot.querySelector('.spool-front-label-weight');
@@ -1261,11 +1261,11 @@ class Prism3DPrinterCard extends HTMLElement {
       if (newState === 'on') {
         powerBtn.classList.remove('off');
         powerBtn.classList.add('on');
-        powerBtn.title = 'Power Off';
+        powerBtn.title = '关闭电源';
       } else {
         powerBtn.classList.remove('on');
         powerBtn.classList.add('off');
-        powerBtn.title = 'Power On';
+        powerBtn.title = '打开电源';
       }
     }
   }
@@ -1501,7 +1501,7 @@ class Prism3DPrinterCard extends HTMLElement {
     // Get printer name for title
     const deviceId = this.config.printer;
     const device = this._hass.devices?.[deviceId];
-    const printerName = this.config.name || device?.name || '3D Printer';
+    const printerName = this.config.name || device?.name || '3D 打印机';
     
     // Get printer data for info panel
     const data = this.getPrinterData();
@@ -2077,12 +2077,12 @@ class Prism3DPrinterCard extends HTMLElement {
               <div class="prism-info-header-icon">
                 <ha-icon icon="mdi:printer-3d-nozzle" style="width:12px;height:12px;"></ha-icon>
               </div>
-              <span class="prism-info-header-text">Print Info</span>
+              <span class="prism-info-header-text">打印信息</span>
             </div>
             <div class="prism-info-content">
               <div class="prism-info-progress">
                 <div class="prism-info-progress-header">
-                  <span class="prism-info-progress-label">Progress</span>
+                  <span class="prism-info-progress-label">进度</span>
                   <span class="prism-info-progress-value" data-field="progress">${Math.round(data.progress)}%</span>
                 </div>
                 <div class="prism-info-progress-bar">
@@ -2095,7 +2095,7 @@ class Prism3DPrinterCard extends HTMLElement {
                   <ha-icon icon="mdi:clock-outline" style="width:14px;height:14px;"></ha-icon>
                 </div>
                 <div class="prism-info-stat-data">
-                  <div class="prism-info-stat-label">Time Left</div>
+                  <div class="prism-info-stat-label">剩余时间</div>
                   <div class="prism-info-stat-value" data-field="time">${data.printTimeLeft}</div>
                 </div>
               </div>
@@ -2105,7 +2105,7 @@ class Prism3DPrinterCard extends HTMLElement {
                   <ha-icon icon="mdi:layers-triple" style="width:14px;height:14px;"></ha-icon>
                 </div>
                 <div class="prism-info-stat-data">
-                  <div class="prism-info-stat-label">Layer</div>
+                  <div class="prism-info-stat-label">层数</div>
                   <div class="prism-info-stat-value" data-field="layer">${data.currentLayer} <span class="target">/ ${data.totalLayers}</span></div>
                 </div>
               </div>
@@ -2115,7 +2115,7 @@ class Prism3DPrinterCard extends HTMLElement {
                   <ha-icon icon="mdi:printer-3d-nozzle-heat" style="width:14px;height:14px;"></ha-icon>
                 </div>
                 <div class="prism-info-stat-data">
-                  <div class="prism-info-stat-label">Nozzle</div>
+                  <div class="prism-info-stat-label">喷嘴</div>
                   <div class="prism-info-stat-value" data-field="nozzle">${Math.round(data.nozzleTemp)}° <span class="target">/ ${Math.round(data.targetNozzleTemp)}°</span></div>
                 </div>
               </div>
@@ -2125,7 +2125,7 @@ class Prism3DPrinterCard extends HTMLElement {
                   <ha-icon icon="mdi:radiator" style="width:14px;height:14px;"></ha-icon>
                 </div>
                 <div class="prism-info-stat-data">
-                  <div class="prism-info-stat-label">Bed</div>
+                  <div class="prism-info-stat-label">热床</div>
                   <div class="prism-info-stat-value" data-field="bed">${Math.round(data.bedTemp)}° <span class="target">/ ${Math.round(data.targetBedTemp)}°</span></div>
                 </div>
               </div>
@@ -2135,19 +2135,19 @@ class Prism3DPrinterCard extends HTMLElement {
                   <ha-icon icon="mdi:thermometer" style="width:14px;height:14px;"></ha-icon>
                 </div>
                 <div class="prism-info-stat-data">
-                  <div class="prism-info-stat-label">Chamber</div>
+                  <div class="prism-info-stat-label">腔体</div>
                   <div class="prism-info-stat-value" data-field="chamber">${Math.round(data.chamberTemp)}°</div>
                 </div>
               </div>
               
               <div class="prism-info-status">
                 <div class="prism-info-status-dot"></div>
-                <span class="prism-info-status-text" data-field="status">${data.stateStr}</span>
+                <span class="prism-info-status-text" data-field="status">${this._stateLabel(data.stateStr)}</span>
               </div>
               
-              <button class="prism-info-stop-btn" title="Stop Print">
+              <button class="prism-info-stop-btn" title="停止打印">
                 <ha-icon icon="mdi:stop-circle" style="width:16px;height:16px;"></ha-icon>
-                <span>Stop Print</span>
+                <span>停止打印</span>
               </button>
             </div>
           </div>
@@ -2157,12 +2157,12 @@ class Prism3DPrinterCard extends HTMLElement {
             <div class="prism-camera-entity">${entityId}</div>
             <button class="prism-camera-toggle-info active">
               <ha-icon icon="mdi:information" style="width:10px;height:10px;"></ha-icon>
-              <span>Info</span>
+              <span>信息</span>
             </button>
           </div>
           <div class="prism-camera-resize-hint">
             <ha-icon icon="mdi:resize-bottom-right" style="width:12px;height:12px;"></ha-icon>
-            <span>Resize</span>
+            <span>缩放</span>
           </div>
         </div>
         <div class="prism-camera-resize-handle"></div>
@@ -2218,7 +2218,7 @@ class Prism3DPrinterCard extends HTMLElement {
       
       if (stopEntity) {
         // Confirm before stopping
-        if (confirm('Are you sure you want to stop the print?')) {
+        if (confirm('确定要停止当前打印吗？')) {
           try {
             // Determine the domain from entity_id
             const domain = stopEntity.split('.')[0];
@@ -2236,7 +2236,7 @@ class Prism3DPrinterCard extends HTMLElement {
           }
         }
       } else {
-        alert('Stop entity not found. Please check your Moonraker/Klipper integration.');
+        alert('未找到停止打印实体，请检查 Moonraker/Klipper 集成。');
       }
     };
     
@@ -2383,7 +2383,7 @@ class Prism3DPrinterCard extends HTMLElement {
       
       // Update status
       const statusText = overlay.querySelector('[data-field="status"]');
-      if (statusText) statusText.textContent = newData.stateStr;
+      if (statusText) statusText.textContent = this._stateLabel(newData.stateStr);
     }, 2000);
     
     console.log('Prism 3DPrinter: Camera popup opened:', entityId);
@@ -3020,8 +3020,8 @@ class Prism3DPrinterCard extends HTMLElement {
             <div class="prism-multi-title-icon">
               <ha-icon icon="mdi:view-grid"></ha-icon>
             </div>
-            <span>Multi-Printer View</span>
-            <span class="prism-multi-badge">${printerCount} Printers</span>
+            <span>多机位视图</span>
+            <span class="prism-multi-badge">${printerCount} 台打印机</span>
           </div>
           <button class="prism-multi-close">
             <ha-icon icon="mdi:close"></ha-icon>
@@ -3038,12 +3038,12 @@ class Prism3DPrinterCard extends HTMLElement {
                   <span>${printer.name}</span>
                 </div>
                 <div class="prism-multi-cell-actions">
-                  <button class="prism-multi-light-btn" data-light-idx="${idx}" data-device-id="${printer.deviceId}" title="Toggle Light">
+                  <button class="prism-multi-light-btn" data-light-idx="${idx}" data-device-id="${printer.deviceId}" title="开关灯光">
                     <ha-icon icon="mdi:lightbulb-outline"></ha-icon>
                   </button>
                   <div class="prism-multi-cell-status ${printer.isPrinting ? 'printing' : printer.isPaused ? 'paused' : 'idle'}">
                     <div class="prism-multi-status-dot"></div>
-                    <span data-field="status-${idx}">${printer.stateStr}</span>
+                    <span data-field="status-${idx}">${this._stateLabel(printer.stateStr)}</span>
                   </div>
                 </div>
               </div>
@@ -3051,7 +3051,7 @@ class Prism3DPrinterCard extends HTMLElement {
               <div class="prism-multi-info-panel">
                 <div class="prism-multi-progress-section">
                   <div class="prism-multi-progress-header">
-                    <span class="prism-multi-progress-label">Progress</span>
+                    <span class="prism-multi-progress-label">进度</span>
                     <span class="prism-multi-progress-value" data-field="progress-${idx}">${Math.round(printer.progress)}%</span>
                   </div>
                   <div class="prism-multi-progress-bar">
@@ -3060,19 +3060,19 @@ class Prism3DPrinterCard extends HTMLElement {
                 </div>
                 <div class="prism-multi-stats">
                   <div class="prism-multi-stat">
-                    <span class="prism-multi-stat-label">Time Left</span>
+                    <span class="prism-multi-stat-label">剩余时间</span>
                     <span class="prism-multi-stat-value" data-field="time-${idx}">${printer.printTimeLeft}</span>
                   </div>
                   <div class="prism-multi-stat">
-                    <span class="prism-multi-stat-label">Layer</span>
+                    <span class="prism-multi-stat-label">层数</span>
                     <span class="prism-multi-stat-value" data-field="layer-${idx}">${printer.currentLayer} <span class="target">/ ${printer.totalLayers}</span></span>
                   </div>
                   <div class="prism-multi-stat">
-                    <span class="prism-multi-stat-label">Nozzle</span>
+                    <span class="prism-multi-stat-label">喷嘴</span>
                     <span class="prism-multi-stat-value" data-field="nozzle-${idx}">${Math.round(printer.nozzleTemp)}° <span class="target">/ ${Math.round(printer.targetNozzleTemp)}°</span></span>
                   </div>
                   <div class="prism-multi-stat">
-                    <span class="prism-multi-stat-label">Bed</span>
+                    <span class="prism-multi-stat-label">热床</span>
                     <span class="prism-multi-stat-value" data-field="bed-${idx}">${Math.round(printer.bedTemp)}° <span class="target">/ ${Math.round(printer.targetBedTemp)}°</span></span>
                   </div>
                 </div>
@@ -3084,11 +3084,11 @@ class Prism3DPrinterCard extends HTMLElement {
           <div class="prism-multi-footer-left">
             <button class="prism-multi-toggle-info active">
               <ha-icon icon="mdi:information"></ha-icon>
-              <span>Info</span>
+              <span>信息</span>
             </button>
           </div>
           <div class="prism-multi-resize-hint">
-            <span>Drag corner to resize</span>
+            <span>拖动右下角调整大小</span>
           </div>
         </div>
         <div class="prism-multi-resize-handle"></div>
@@ -3315,7 +3315,7 @@ class Prism3DPrinterCard extends HTMLElement {
         
         // Update status
         const statusText = overlay.querySelector(`[data-field="status-${idx}"]`);
-        if (statusText) statusText.textContent = newData.stateStr;
+        if (statusText) statusText.textContent = this._stateLabel(newData.stateStr);
         
         // Update status badge class
         const cell = overlay.querySelector(`[data-printer-idx="${idx}"]`);
@@ -3524,7 +3524,7 @@ class Prism3DPrinterCard extends HTMLElement {
         <div class="spoolman-select-header">
           <div class="spoolman-select-title">
             <ha-icon icon="mdi:selection-ellipse"></ha-icon>
-            <span>Select Spool</span>
+            <span>选择料盘</span>
           </div>
           <button class="spoolman-select-close">
             <ha-icon icon="mdi:close"></ha-icon>
@@ -3534,7 +3534,7 @@ class Prism3DPrinterCard extends HTMLElement {
           ${spools.length === 0 ? `
             <div class="spoolman-no-spools">
               <ha-icon icon="mdi:alert-circle-outline"></ha-icon>
-              <span>No active spools found in Spoolman</span>
+              <span>Spoolman 中没有可用料盘</span>
             </div>
           ` : spools.map(spool => `
             <div class="spoolman-select-item ${spool.entityId === selectedEntityId ? 'selected' : ''}"
@@ -3930,7 +3930,7 @@ class Prism3DPrinterCard extends HTMLElement {
     // Get printer name from device
     const deviceId = this.config.printer;
     const device = this._hass.devices?.[deviceId];
-    const name = this.config.name || device?.name || '3D Printer';
+    const name = this.config.name || device?.name || '3D 打印机';
     
     // Camera: Use configured camera_entity or auto-detected from camera domain
     let resolvedCameraEntity = this.config.camera_entity || cameraEntityAuto;
@@ -4038,7 +4038,7 @@ class Prism3DPrinterCard extends HTMLElement {
       caseFanSpeed: 40,
       currentLayer: 12,
       totalLayers: 28,
-      name: this.config?.name || '3D Printer',
+      name: this.config?.name || '3D 打印机',
       cameraEntity: null,
       cameraImage: null,
       printerImg: this.config?.image || '/local/community/Prism-Dashboard/images/printer-blank.jpg',
@@ -5383,18 +5383,18 @@ class Prism3DPrinterCard extends HTMLElement {
                     <h2 class="title">${data.name}</h2>
                     <div class="status-row">
                         <div class="status-dot"></div>
-                        <span class="status-text">${data.stateStr}</span>
+                        <span class="status-text">${this._stateLabel(data.stateStr)}</span>
                     </div>
                 </div>
             </div>
             <div class="header-right">
                 ${data.lightEntity ? `
-                <button class="header-icon-btn btn-light ${data.isLightOn ? 'active' : ''}" title="Light">
+                <button class="header-icon-btn btn-light ${data.isLightOn ? 'active' : ''}" title="灯光">
                     <ha-icon icon="mdi:lightbulb${data.isLightOn ? '' : '-outline'}"></ha-icon>
                 </button>
                 ` : ''}
                 ${data.cameraEntity ? `
-                <button class="header-icon-btn btn-camera ${this.showCamera ? 'active' : ''}" title="Toggle Camera">
+                <button class="header-icon-btn btn-camera ${this.showCamera ? 'active' : ''}" title="切换摄像头">
                     <ha-icon icon="mdi:camera${this.showCamera ? '' : '-outline'}"></ha-icon>
                 </button>
                 ` : ''}
@@ -5427,7 +5427,7 @@ class Prism3DPrinterCard extends HTMLElement {
                             <div class="spool-front-ao-corners"></div>
                             <!-- Labels inside filament -->
                             <div class="spool-front-label">
-                                <span class="spool-front-label-type">${data.spoolmanData?.type || 'Select'}</span>
+                                <span class="spool-front-label-type">${data.spoolmanData?.type || '未选择'}</span>
                                 ${data.spoolmanData ? `<span class="spool-front-label-weight">${Math.round(data.spoolmanData.remaining)}g</span>` : ''}
                             </div>
                         </div>
@@ -5435,7 +5435,7 @@ class Prism3DPrinterCard extends HTMLElement {
                     </div>
                 </div>
                 <div class="spoolman-info">
-                    <div class="spoolman-type">${data.spoolmanData?.type || 'Select'}</div>
+                    <div class="spoolman-type">${data.spoolmanData?.type || '未选择'}</div>
                 </div>
                 ` : `
                 <!-- Side View (circular spool - default) -->
@@ -5445,7 +5445,7 @@ class Prism3DPrinterCard extends HTMLElement {
                     ${data.spoolmanData ? `<div class="remaining-badge">${Math.round(data.spoolmanData.remaining)}g</div>` : ''}
                 </div>
                 <div class="spoolman-info">
-                    <div class="spoolman-type">${data.spoolmanData?.type || 'Select'}</div>
+                    <div class="spoolman-type">${data.spoolmanData?.type || '未选择'}</div>
                 </div>
                 `}
             </div>
@@ -5455,7 +5455,7 @@ class Prism3DPrinterCard extends HTMLElement {
         <div class="main-visual ${!data.isLightOn ? 'light-off' : ''}">
             ${data.powerSwitch ? `
             <div class="power-btn-container">
-                <button class="power-corner-btn btn-power ${data.isPowerOn ? 'on' : 'off'}" title="Power ${data.isPowerOn ? 'Off' : 'On'}">
+                <button class="power-corner-btn btn-power ${data.isPowerOn ? 'on' : 'off'}" title="${data.isPowerOn ? '关闭电源' : '打开电源'}">
                     <span class="power-icon"><ha-icon icon="${data.powerSwitchIcon}"></ha-icon></span>
                 </button>
             </div>
@@ -5472,8 +5472,8 @@ class Prism3DPrinterCard extends HTMLElement {
                 ${data.showCoverImage ? `
                 <div class="cover-image-container">
                     <div class="cover-image-wrapper ${data.isPrinting ? 'printing' : ''} ${data.isPaused ? 'paused' : ''} ${data.isIdle ? 'idle' : ''}">
-                        <img src="${data.coverImageUrl}" class="cover-image" alt="3D Model Ghost" />
-                        <img src="${data.coverImageUrl}" class="cover-image-progress" style="--progress-height: ${data.progress}%;" alt="3D Model" />
+                        <img src="${data.coverImageUrl}" class="cover-image" alt="3D 模型（半透明）" />
+                        <img src="${data.coverImageUrl}" class="cover-image-progress" style="--progress-height: ${data.progress}%;" alt="3D 模型" />
                         <div class="cover-progress-badge">${Math.round(data.progress)}%</div>
                     </div>
                 </div>
@@ -5485,7 +5485,7 @@ class Prism3DPrinterCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:fan"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value" data-field="model-fan">${Math.round(data.modelFanSpeed)}%</span>
-                            <span class="pill-label">Model</span>
+                            <span class="pill-label">模型</span>
                         </div>
                     </div>
                     ` : ''}
@@ -5494,7 +5494,7 @@ class Prism3DPrinterCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:weather-windy"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value" data-field="aux-fan">${Math.round(data.auxFanSpeed)}%</span>
-                            <span class="pill-label">Aux</span>
+                            <span class="pill-label">辅助</span>
                         </div>
                     </div>
                     ` : ''}
@@ -5503,7 +5503,7 @@ class Prism3DPrinterCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:fan-alert"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value" data-field="case-fan">${Math.round(data.caseFanSpeed)}%</span>
-                            <span class="pill-label">Case</span>
+                            <span class="pill-label">腔体</span>
                         </div>
                     </div>
                     ` : ''}
@@ -5512,7 +5512,7 @@ class Prism3DPrinterCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:water-percent" style="color: #60a5fa;"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value" data-field="humidity">${Math.round(data.humidity)}%</span>
-                            <span class="pill-label">Humid</span>
+                            <span class="pill-label">湿度</span>
                         </div>
                     </div>
                     ` : ''}
@@ -5542,7 +5542,7 @@ class Prism3DPrinterCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:thermometer" style="color: #4ade80;"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value" data-field="chamber-temp">${Math.round(data.chamberTemp)}°</span>
-                            <span class="pill-label">Box</span>
+                            <span class="pill-label">腔温</span>
                         </div>
                     </div>
                     ` : ''}
@@ -5551,7 +5551,7 @@ class Prism3DPrinterCard extends HTMLElement {
                         <div class="pill-icon-container"><ha-icon icon="mdi:thermometer-lines" style="color: #a78bfa;"></ha-icon></div>
                         <div class="pill-content">
                             <span class="pill-value" data-field="custom-temp">${Math.round(data.customTemp)}°</span>
-                            <span class="pill-label">Custom</span>
+                            <span class="pill-label">自定义</span>
                         </div>
                     </div>
                     ` : ''}
@@ -5563,13 +5563,13 @@ class Prism3DPrinterCard extends HTMLElement {
         <div class="stats-row">
             ${this.config.show_time_info !== false ? `
             <div class="stat-group">
-                <span class="stat-label">Time Left</span>
+                <span class="stat-label">剩余时间</span>
                 <span class="stat-val">${data.printTimeLeft}</span>
             </div>
             ` : '<div class="stat-group"></div>'}
             ${this.config.show_layer_info !== false ? `
             <div class="stat-group" style="align-items: flex-end;">
-                <span class="stat-label">Layer</span>
+                <span class="stat-label">层数</span>
                 <span class="stat-val">${data.isIdle ? '--' : data.currentLayer} <span style="font-size: 0.875rem; opacity: 0.4;">/ ${data.isIdle ? '--' : data.totalLayers}</span></span>
             </div>
             ` : '<div class="stat-group"></div>'}
@@ -5581,15 +5581,15 @@ class Prism3DPrinterCard extends HTMLElement {
         </div>
 
         <div class="controls">
-            <button class="btn btn-secondary btn-home" ${data.isIdle ? '' : 'disabled'} title="Home All Axes">
+            <button class="btn btn-secondary btn-home" ${data.isIdle ? '' : 'disabled'} title="全部轴归零">
                 <ha-icon icon="mdi:home"></ha-icon>
             </button>
-            <button class="btn btn-secondary btn-stop" ${data.isIdle ? 'disabled' : ''} title="Stop Print">
+            <button class="btn btn-secondary btn-stop" ${data.isIdle ? 'disabled' : ''} title="停止打印">
                 <ha-icon icon="mdi:stop"></ha-icon>
             </button>
             <button class="btn btn-primary btn-pause ${data.isPrinting ? 'printing' : ''}" ${data.isIdle ? 'disabled' : ''}>
                 <ha-icon icon="${data.isPaused ? 'mdi:play' : 'mdi:pause'}"></ha-icon>
-                ${data.isPaused ? 'Resume Print' : data.isPrinting ? 'Pause Print' : 'Control'}
+                ${data.isPaused ? '继续打印' : data.isPrinting ? '暂停打印' : '控制'}
             </button>
         </div>
 
@@ -5597,6 +5597,27 @@ class Prism3DPrinterCard extends HTMLElement {
     `;
 
     this.setupListeners();
+  }
+
+  // Map printer status values to Chinese display labels
+  _stateLabel(raw) {
+    if (raw === null || raw === undefined || raw === '') return '--';
+    const s = String(raw).trim();
+    const key = s.toLowerCase();
+    const map = {
+      'idle': '空闲', 'printing': '打印中', 'print': '打印中', 'prepare': '准备中',
+      'preparing': '准备中', 'heating': '加热中', 'homing': '回零中',
+      'paused': '已暂停', 'pause': '已暂停', 'pausiert': '已暂停',
+      'finished': '已完成', 'finish': '已完成', 'complete': '已完成', 'completed': '已完成',
+      'stopped': '已停止', 'stop': '已停止', 'cancelled': '已取消', 'canceled': '已取消',
+      'error': '故障', 'failed': '失败', 'failure': '失败', 'standby': '待机', 'ready': '就绪',
+      'busy': '忙碌中', 'offline': '离线', 'unavailable': '不可用', 'unknown': '未知',
+      'druckt': '打印中', 'kalibrierung': '校准中', 'calibrating': '校准中',
+      'scanning': '扫描中', 'leveling': '调平中', 'cooling': '冷却中', 'waiting': '等待中'
+    };
+    if (map[key]) return map[key];
+    if (key === 'idle') return '空闲';
+    return s.charAt(0).toUpperCase() + s.slice(1);
   }
 
   getCardSize() {
@@ -5609,8 +5630,7 @@ customElements.define('prism-3dprinter', Prism3DPrinterCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: 'prism-3dprinter',
-  name: 'Prism 3D Printer',
+  name: 'Prism 3D 打印机',
   preview: true,
-  description: '3D Printer card for Moonraker/Klipper printers (Voron, Prusa, RatRig, etc.)'
+  description: '适用于 Moonraker/Klipper 打印机（Voron、Prusa、RatRig 等）的 3D 打印机卡片（中文界面）'
 });
-

@@ -7,7 +7,7 @@ class PrismShutterLightCard extends HTMLElement {
   }
 
   static getStubConfig() {
-    return { entity: "cover.example_shutter", name: "Shutter" }
+    return { entity: "cover.example_shutter", name: "窗帘" }
   }
 
   static getConfigForm() {
@@ -24,7 +24,7 @@ class PrismShutterLightCard extends HTMLElement {
         },
         {
           name: "hide_slider",
-          label: "Slider-Linie ausblenden",
+          label: "隐藏滑块轨道线",
           selector: { boolean: {} }
         }
       ]
@@ -33,7 +33,7 @@ class PrismShutterLightCard extends HTMLElement {
 
   setConfig(config) {
     if (!config.entity) {
-      throw new Error('Please define an entity');
+      throw new Error('请配置实体');
     }
     this.config = config;
     this.render();
@@ -59,10 +59,10 @@ class PrismShutterLightCard extends HTMLElement {
     const isGerman = lang.startsWith('de');
     
     const translations = {
-      'closed': isGerman ? 'Geschlossen' : 'Closed',
-      'open': isGerman ? 'Offen' : 'Open',
-      'open_percent': isGerman ? '% Offen' : '% Open',
-      'shutter': isGerman ? 'Rollladen' : 'Shutter'
+      'closed': '已关闭',
+      'open': '已打开',
+      'open_percent': '% 打开',
+      'shutter': '窗帘'
     };
     
     return translations[key] || key;
@@ -430,7 +430,7 @@ customElements.define('prism-shutter-light', PrismShutterLightCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-shutter-light",
-  name: "Prism Shutter Light",
+  name: "Prism 窗帘（浅色）",
   preview: true,
-  description: "A custom shutter card with inlet styling"
+  description: "自定义窗帘卡片"
 });

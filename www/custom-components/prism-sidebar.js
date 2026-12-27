@@ -49,38 +49,38 @@ class PrismSidebarCard extends HTMLElement {
             schema: [
                 {
                     name: "width",
-                    label: "Sidebar width (optional, e.g. 350px)",
+                    label: "侧边栏宽度（可选，如 350px）",
                     selector: { text: {} }
                 },
                 // Clock Section
                 {
                     type: 'expandable',
                     name: '',
-                    title: '🕐 Clock',
+                    title: '🕐 时钟',
                     schema: [
                         {
                             name: "hide_clock",
-                            label: "Hide clock (time and date)",
+                            label: "隐藏时钟（时间与日期）",
                             selector: { boolean: {} }
                         },
                         {
                             name: "hide_time",
-                            label: "Hide time (show date only)",
+                            label: "隐藏时间（仅显示日期）",
                             selector: { boolean: {} }
                         },
                         {
                             name: "hide_date",
-                            label: "Hide date (show time only)",
+                            label: "隐藏日期（仅显示时间）",
                             selector: { boolean: {} }
                         },
                         {
                             name: "time_format",
-                            label: "Time format",
+                            label: "时间格式",
                             selector: { 
                                 select: { 
                                     options: [
-                                        { value: "24h", label: "24 hour (14:30)" },
-                                        { value: "12h", label: "12 hour (2:30 PM)" }
+                                        { value: "24h", label: "24 小时制（14:30）" },
+                                        { value: "12h", label: "12 小时制（下午 2:30）" }
                                     ]
                                 } 
                             },
@@ -88,12 +88,12 @@ class PrismSidebarCard extends HTMLElement {
                         },
                         {
                             name: "date_format",
-                            label: "Date format",
+                            label: "日期格式",
                             selector: { 
                                 select: { 
                                     options: [
-                                        { value: "full", label: "Wednesday, 5. Mar" },
-                                        { value: "short", label: "Wed, 5. Mar" },
+                                        { value: "full", label: "星期三，3月5日" },
+                                        { value: "short", label: "周三，3月5日" },
                                         { value: "numeric", label: "05.03.2026" },
                                         { value: "numeric_us", label: "03/05/2026" },
                                         { value: "iso", label: "2026-03-05" }
@@ -108,37 +108,37 @@ class PrismSidebarCard extends HTMLElement {
                 {
                     type: 'expandable',
                     name: '',
-                    title: '📷 Camera',
+                    title: '📷 摄像头',
                     schema: [
                         {
                             name: "camera_entity",
-                            label: "Camera entity",
+                            label: "摄像头实体",
                             selector: { entity: { domain: "camera" } }
                         },
                         {
                             name: "camera_entity_2",
-                            label: "Camera entity 2",
+                            label: "摄像头实体 2",
                             selector: { entity: { domain: "camera" } }
                         },
                         {
                             name: "camera_entity_3",
-                            label: "Camera entity 3",
+                            label: "摄像头实体 3",
                             selector: { entity: { domain: "camera" } }
                         },
                         {
                             name: "rotation_interval",
-                            label: "Rotation interval",
+                            label: "轮播间隔",
                             selector: { number: { min: 3, max: 60, step: 1, unit_of_measurement: "s" } },
                             default: 10
                         },
                         {
                             name: "camera_live_stream",
-                            label: "Use live stream (instead of snapshot)",
+                            label: "使用实时画面（替代抓拍）",
                             selector: { boolean: {} }
                         },
                         {
                             name: "camera_refresh_interval",
-                            label: "Snapshot refresh interval (only for snapshot mode)",
+                            label: "抓拍刷新间隔（仅抓拍模式）",
                             selector: { number: { min: 1, max: 30, step: 1, unit_of_measurement: "s" } },
                             default: 5
                         }
@@ -148,21 +148,21 @@ class PrismSidebarCard extends HTMLElement {
                 {
                     type: 'expandable',
                     name: '',
-                    title: '📅 Calendar',
+                    title: '📅 日历',
                     schema: [
                         {
                             name: "calendar_entity",
-                            label: "Calendar entity",
+                            label: "日历实体",
                             selector: { entity: { domain: "calendar" } }
                         },
                         {
                             name: "use_custom_popup_calendar",
-                            label: "Use Custom Popup",
+                            label: "使用自定义弹窗",
                             selector: { boolean: {} }
                         },
                         {
                             name: "popup_cards_calendar",
-                            label: "Custom Popup Cards (YAML - array of card configs)",
+                            label: "自定义弹窗卡片（YAML，卡片配置数组）",
                             selector: { object: {} }
                         }
                     ]
@@ -171,43 +171,43 @@ class PrismSidebarCard extends HTMLElement {
                 {
                     type: 'expandable',
                     name: '',
-                    title: '🌤️ Weather',
+                    title: '🌤️ 天气',
                     schema: [
                         {
                             name: "temperature_entity",
-                            label: "Temperature entity",
+                            label: "温度实体",
                             selector: { entity: { domain: "sensor" } }
                         },
                         {
                             name: "temperature_title",
-                            label: "Temperature section title",
+                            label: "温度区标题",
                             selector: { text: {} }
                         },
                         {
                             name: "weather_entity",
-                            label: "Weather entity",
+                            label: "天气实体",
                             selector: { entity: { domain: "weather" } }
                         },
                         {
                             name: "forecast_days",
-                            label: "Forecast days",
+                            label: "预报天数",
                             selector: { number: { min: 1, max: 7, step: 1, unit_of_measurement: "days" } },
                             default: 3
                         },
                         {
                             name: "graph_hours",
-                            label: "Graph hours to show (requires mini-graph-card from HACS)",
+                            label: "趋势图显示小时数（需 HACS 的 mini-graph-card）",
                             selector: { number: { min: 1, max: 168, step: 1, unit_of_measurement: "h" } },
                             default: 24
                         },
                         {
                             name: "use_custom_popup_weather",
-                            label: "Use Custom Popup",
+                            label: "使用自定义弹窗",
                             selector: { boolean: {} }
                         },
                         {
                             name: "popup_cards_weather",
-                            label: "Custom Popup Cards (YAML - array of card configs)",
+                            label: "自定义弹窗卡片（YAML，卡片配置数组）",
                             selector: { object: {} }
                         }
                     ]
@@ -216,31 +216,31 @@ class PrismSidebarCard extends HTMLElement {
                 {
                     type: 'expandable',
                     name: '',
-                    title: '⚡ Energy',
+                    title: '⚡ 能源',
                     schema: [
                         {
                             name: "grid_entity",
-                            label: "Grid entity",
+                            label: "电网实体",
                             selector: { entity: {} }
                         },
                         {
                             name: "solar_entity",
-                            label: "Solar entity",
+                            label: "光伏实体",
                             selector: { entity: {} }
                         },
                         {
                             name: "home_entity",
-                            label: "Home entity",
+                            label: "家庭用电实体",
                             selector: { entity: {} }
                         },
                         {
                             name: "use_custom_popup_energy",
-                            label: "Use Custom Popup",
+                            label: "使用自定义弹窗",
                             selector: { boolean: {} }
                         },
                         {
                             name: "popup_cards_energy",
-                            label: "Custom Popup Cards (YAML - array of card configs)",
+                            label: "自定义弹窗卡片（YAML，卡片配置数组）",
                             selector: { object: {} }
                         }
                     ]
@@ -249,21 +249,21 @@ class PrismSidebarCard extends HTMLElement {
                 {
                     type: 'expandable',
                     name: '',
-                    title: '🎴 Custom Card',
+                    title: '🎴 自定义卡片',
                     schema: [
                         {
                             name: "custom_card",
-                            label: "Custom card config (YAML)",
+                            label: "自定义卡片配置（YAML）",
                             selector: { object: {} }
                         },
                         {
                             name: "use_custom_popup_card",
-                            label: "Use Custom Popup (opens popup when clicked)",
+                            label: "使用自定义弹窗（点击时打开弹窗）",
                             selector: { boolean: {} }
                         },
                         {
                             name: "popup_cards_custom",
-                            label: "Custom Popup Cards (YAML - array of card configs)",
+                            label: "自定义弹窗卡片（YAML，卡片配置数组）",
                             selector: { object: {} }
                         }
                     ]
@@ -286,7 +286,7 @@ class PrismSidebarCard extends HTMLElement {
         this.solarEntity = this.config.solar_entity || 'sensor.example';
         this.homeEntity = this.config.home_entity || 'sensor.example';
         this.calendarEntity = this.config.calendar_entity || 'calendar.example';
-        this.temperatureTitle = this.config.temperature_title || 'Outdoor';
+        this.temperatureTitle = this.config.temperature_title || '室外';
         this.customCardConfig = this.config.custom_card || null;
         
         // Custom Popup Configs
@@ -509,7 +509,7 @@ class PrismSidebarCard extends HTMLElement {
         if (!slot) return;
         
         // Show loading state
-        slot.innerHTML = '<div style="padding: 20px; color: rgba(255,255,255,0.5); text-align: center; font-size: 12px;">Loading...</div>';
+        slot.innerHTML = '<div style="padding: 20px; color: rgba(255,255,255,0.5); text-align: center; font-size: 12px;">加载中…</div>';
         
         const card = await this._createCustomCard();
         if (card) {
@@ -517,7 +517,7 @@ class PrismSidebarCard extends HTMLElement {
             this._customCardElement = card;
             slot.appendChild(card);
         } else {
-            slot.innerHTML = '<div style="padding: 20px; color: rgba(255,255,255,0.4); text-align: center; font-size: 12px;">Could not load card</div>';
+            slot.innerHTML = '<div style="padding: 20px; color: rgba(255,255,255,0.4); text-align: center; font-size: 12px;">无法加载卡片</div>';
         }
     }
     
@@ -720,7 +720,7 @@ class PrismSidebarCard extends HTMLElement {
         if (camNameEl && cameraState) {
             camNameEl.textContent = cameraState.attributes.friendly_name || cameraEntity.split('.')[1];
         } else if (camNameEl) {
-            camNameEl.textContent = cameraEntity.split('.')[1] || 'Camera';
+            camNameEl.textContent = cameraEntity.split('.')[1] || '摄像头';
         }
     }
 
@@ -1005,11 +1005,11 @@ class PrismSidebarCard extends HTMLElement {
                     console.log('[Prism Sidebar] Forecast timeout - still no data');
                     forecastGridEl.innerHTML = `
                         <div style="grid-column: 1 / -1; text-align: center; color: rgba(255,255,255,0.5); padding: 20px;">
-                            <div style="font-size: 12px; margin-bottom: 8px;">Forecast not available</div>
+                            <div style="font-size: 12px; margin-bottom: 8px;">暂无天气预报</div>
                             <div style="font-size: 10px; color: rgba(255,255,255,0.3);">
                                 ${this.weatherEntity}<br>
-                                <small>Please use a weather integration that supports forecast<br>
-                                (e.g. Open-Meteo, Met.no, or update OpenWeatherMap)</small>
+                                <small>请使用支持天气预报的天气集成<br>
+                                （如 Open-Meteo、Met.no，或更新 OpenWeatherMap）</small>
                             </div>
                         </div>
                     `;
@@ -1104,7 +1104,7 @@ class PrismSidebarCard extends HTMLElement {
         const homeState = this._hass?.states[this.homeEntity];
 
         const cameraImage = cameraState?.attributes?.entity_picture || 'https://images.unsplash.com/photo-1558435186-d31d1eb6fa3c?q=80&w=600&auto=format&fit=crop';
-        const cameraName = cameraState?.attributes?.friendly_name || cameraEntity.split('.')[1] || 'Camera';
+        const cameraName = cameraState?.attributes?.friendly_name || cameraEntity.split('.')[1] || '摄像头';
         const currentTemp = temperatureState?.state || '0';
         const calendarTitle = calendarState?.attributes?.message || this._t('no_events');
         const calendarSub = calendarState?.attributes?.all_day ? this._t('all_day') : 
@@ -2419,7 +2419,7 @@ class PrismSidebarCard extends HTMLElement {
                 <div class="camera-overlay"></div>
                 ${this.cameraLiveStream ? `
                 <div class="live-badge">
-                    <div class="pulse"></div> LIVE
+                    <div class="pulse"></div> 实时
                 </div>
                 ` : ''}
                 <div class="cam-name" id="cam-name">${cameraName}</div>
@@ -2431,7 +2431,7 @@ class PrismSidebarCard extends HTMLElement {
             <div class="clock-box">
                 <div class="clock-glow"></div>
                 ${!this.hideTime ? `<div class="clock-time" id="clock-time">08:12</div>` : ''}
-                ${!this.hideDate ? `<div class="clock-date" id="clock-date">Wednesday, 24. Dec</div>` : ''}
+                ${!this.hideDate ? `<div class="clock-date" id="clock-date">12月24日 星期三</div>` : ''}
             </div>
             ` : ''}
 
@@ -2479,7 +2479,7 @@ class PrismSidebarCard extends HTMLElement {
                         <ha-icon class="flow-icon" icon="mdi:transmission-tower"></ha-icon>
                     </div>
                     <span class="flow-val" id="val-grid">${gridValue}</span>
-                    <span class="flow-label">Grid</span>
+                    <span class="flow-label">电网</span>
                     <div class="glow-line"></div>
                 </div>
                 <div class="energy-flow-item solar" id="energy-solar">
@@ -2487,7 +2487,7 @@ class PrismSidebarCard extends HTMLElement {
                         <ha-icon class="flow-icon" icon="mdi:solar-power-variant"></ha-icon>
                     </div>
                     <span class="flow-val" id="val-solar">${solarValue}</span>
-                    <span class="flow-label">Solar</span>
+                    <span class="flow-label">光伏</span>
                     <div class="glow-line"></div>
                 </div>
                 <div class="energy-flow-item home" id="energy-home">
@@ -2495,7 +2495,7 @@ class PrismSidebarCard extends HTMLElement {
                         <ha-icon class="flow-icon" icon="mdi:home-lightning-bolt"></ha-icon>
                     </div>
                     <span class="flow-val" id="val-home">${homeValue}</span>
-                    <span class="flow-label">Home</span>
+                    <span class="flow-label">家庭</span>
                     <div class="glow-line"></div>
                 </div>
             </div>
@@ -2540,8 +2540,8 @@ class PrismSidebarCard extends HTMLElement {
             miniGraphSlot.innerHTML = `
                 <div style="text-align: center; padding: 20px; color: rgba(255,255,255,0.5); font-size: 12px;">
                     <ha-icon icon="mdi:alert-circle-outline" style="margin-bottom: 8px;"></ha-icon>
-                    <div>mini-graph-card nicht installiert</div>
-                    <div style="font-size: 10px; margin-top: 4px;">Installiere es über HACS</div>
+                    <div>未安装 mini-graph-card</div>
+                    <div style="font-size: 10px; margin-top: 4px;">请通过 HACS 安装</div>
                 </div>
             `;
         }
@@ -2719,7 +2719,7 @@ class PrismSidebarCard extends HTMLElement {
             <div class="popup">
                 <div class="popup-header">
                     <ha-icon icon="mdi:calendar" style="--mdc-icon-size: 24px; color: #3b82f6;"></ha-icon>
-                    <span>Kommende Termine</span>
+                    <span>即将到来的日程</span>
                     <button class="popup-close">
                         <ha-icon icon="mdi:close" style="--mdc-icon-size: 20px;"></ha-icon>
                     </button>
@@ -2728,7 +2728,7 @@ class PrismSidebarCard extends HTMLElement {
                     ${upcomingEvents.length === 0 ? `
                         <div class="calendar-no-events">
                             <ha-icon icon="mdi:calendar-blank" style="--mdc-icon-size: 48px; color: rgba(255,255,255,0.2);"></ha-icon>
-                            <span>Keine Termine</span>
+                            <span>暂无日程</span>
                         </div>
                     ` : upcomingEvents.map(event => {
                         const start = new Date(event.start.dateTime || event.start.date);
@@ -2955,19 +2955,19 @@ class PrismSidebarCard extends HTMLElement {
         
         // Condition translation
         const conditionNames = {
-            'sunny': 'Sonnig',
-            'partlycloudy': 'Teilweise bewölkt',
-            'cloudy': 'Bewölkt',
-            'rainy': 'Regnerisch',
-            'snowy': 'Schnee',
-            'pouring': 'Starkregen',
-            'lightning': 'Gewitter',
-            'fog': 'Nebel',
-            'windy': 'Windig',
-            'clear-night': 'Klare Nacht',
-            'lightning-rainy': 'Gewitter mit Regen',
-            'hail': 'Hagel',
-            'exceptional': 'Außergewöhnlich'
+            'sunny': '晴',
+            'partlycloudy': '局部多云',
+            'cloudy': '多云',
+            'rainy': '有雨',
+            'snowy': '有雪',
+            'pouring': '大雨',
+            'lightning': '雷雨',
+            'fog': '雾',
+            'windy': '大风',
+            'clear-night': '晴夜',
+            'lightning-rainy': '雷阵雨',
+            'hail': '冰雹',
+            'exceptional': '极端天气'
         };
         
         const mainIcon = iconMap[condition] || 'mdi:weather-cloudy';
@@ -2986,7 +2986,7 @@ class PrismSidebarCard extends HTMLElement {
             <div class="popup">
                 <div class="popup-header">
                     <ha-icon icon="mdi:weather-partly-cloudy" style="--mdc-icon-size: 24px; color: #f59e0b;"></ha-icon>
-                    <span>Wetter</span>
+                    <span>天气</span>
                     <button class="popup-close">
                         <ha-icon icon="mdi:close" style="--mdc-icon-size: 20px;"></ha-icon>
                     </button>
@@ -3026,14 +3026,14 @@ class PrismSidebarCard extends HTMLElement {
                     ` : `
                         <div class="calendar-no-events">
                             <ha-icon icon="mdi:weather-cloudy-alert" style="--mdc-icon-size: 48px; color: rgba(255,255,255,0.2);"></ha-icon>
-                            <span>Keine Vorhersage verfügbar</span>
+                            <span>暂无天气预报</span>
                         </div>
                     `}
                 </div>
                 <div class="popup-footer">
                     <button class="popup-more-info-btn">
                         <ha-icon icon="mdi:open-in-new" style="--mdc-icon-size: 16px;"></ha-icon>
-                        Mehr Details
+                        更多详情
                     </button>
                 </div>
             </div>
@@ -3361,7 +3361,7 @@ class PrismSidebarCard extends HTMLElement {
                 </div>
                 <div class="prism-custom-popup-content">
                     <div class="prism-custom-popup-cards">
-                        <div class="prism-custom-popup-loading">Loading cards...</div>
+                        <div class="prism-custom-popup-loading">正在加载卡片…</div>
                     </div>
                 </div>
             </div>
@@ -3467,7 +3467,7 @@ class PrismSidebarCard extends HTMLElement {
     // Render custom cards in popup using HA's official card helpers (like prism-button)
     async _renderCustomPopupCards(container, cardConfigs) {
         if (!cardConfigs || cardConfigs.length === 0) {
-            container.innerHTML = '<div class="prism-custom-popup-error">No cards configured</div>';
+            container.innerHTML = '<div class="prism-custom-popup-error">未配置卡片</div>';
             return;
         }
         
@@ -3516,20 +3516,21 @@ class PrismSidebarCard extends HTMLElement {
                 console.error('Prism Sidebar Custom Popup: Failed to create card', cardConfig, e);
                 const errorDiv = document.createElement('div');
                 errorDiv.className = 'prism-custom-popup-error';
-                errorDiv.textContent = `Failed to load card: ${cardConfig.type || 'unknown'}`;
+                errorDiv.textContent = `加载卡片失败：${cardConfig.type || '未知'}`;
                 container.appendChild(errorDiv);
             }
         }
         
         // If no cards were added, show message
         if (container.children.length === 0) {
-            container.innerHTML = '<div class="prism-custom-popup-error">No cards could be loaded</div>';
+            container.innerHTML = '<div class="prism-custom-popup-error">无法加载卡片</div>';
         }
     }
 
     // Get locale for date/time formatting based on HA language
     _getLocale() {
         const lang = this._hass?.language || this._hass?.locale?.language || 'en';
+        if (lang.startsWith('zh')) return 'zh-CN';
         return lang.startsWith('de') ? 'de-DE' : 'en-US';
     }
 
@@ -3539,14 +3540,14 @@ class PrismSidebarCard extends HTMLElement {
         const isGerman = lang.startsWith('de');
         
         const translations = {
-            'all_day': isGerman ? 'Ganztägig' : 'All day',
-            'no_events': isGerman ? 'Keine Termine' : 'No events',
-            'today': isGerman ? 'Heute' : 'Today',
-            'tomorrow': isGerman ? 'Morgen' : 'Tomorrow',
-            'untitled': isGerman ? 'Ohne Titel' : 'Untitled',
-            'no_event': isGerman ? 'Kein Termin' : 'No event',
-            'show_all_events': isGerman ? 'Alle Termine anzeigen' : 'Show all events',
-            'forecast': isGerman ? 'Vorhersage' : 'Forecast'
+            'all_day': '全天',
+            'no_events': '暂无日程',
+            'today': '今天',
+            'tomorrow': '明天',
+            'untitled': '未命名',
+            'no_event': '暂无日程',
+            'show_all_events': '显示全部日程',
+            'forecast': '天气预报'
         };
         
         return translations[key] || key;
@@ -3632,8 +3633,7 @@ customElements.define('prism-sidebar', PrismSidebarCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
     type: "prism-sidebar",
-    name: "Prism Sidebar",
+    name: "Prism 侧边栏",
     preview: true,
-    description: "Full height sidebar with clock, camera, weather and energy stats"
+    description: "全高侧边栏：时钟、摄像头、天气与能源统计"
 });
-

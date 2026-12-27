@@ -9,7 +9,7 @@ class Prism3DPrinterCard extends HTMLElement {
   static getStubConfig() {
     return {
       entity: "sensor.3d_printer",
-      name: "3D Printer",
+      name: "3D 打印机",
       camera_entity: "camera.3d_printer",
       image: "/local/community/Prism-Dashboard/images/printer-blank.jpg",
     };
@@ -41,7 +41,7 @@ class Prism3DPrinterCard extends HTMLElement {
 
   setConfig(config) {
     if (!config.entity) {
-      throw new Error("Please define an entity");
+      throw new Error("请配置实体");
     }
     // Shallow copy to avoid read-only issues
     this.config = { ...config };
@@ -89,7 +89,7 @@ class Prism3DPrinterCard extends HTMLElement {
     const fanSpeed = attr.fan_speed ?? 0;
     const currentLayer = attr.current_layer ?? 0;
     const totalLayers = attr.total_layers ?? 0;
-    const name = cfg.name || attr.friendly_name || "3D Printer";
+    const name = cfg.name || attr.friendly_name || "3D 打印机";
 
     const cameraEntity = cfg.camera_entity;
     const cameraState =
@@ -117,6 +117,17 @@ class Prism3DPrinterCard extends HTMLElement {
       cameraImage,
       isLightOn,
     };
+  }
+
+  _stateLabel(raw) {
+    if (raw === null || raw === undefined || raw === '') return '--';
+    const key = String(raw).trim().toLowerCase();
+    const map = {
+      'idle': '空闲', 'printing': '打印中', 'prepare': '准备中', 'paused': '已暂停',
+      'finished': '已完成', 'complete': '已完成', 'stopped': '已停止', 'error': '故障',
+      'standby': '待机', 'offline': '离线', 'unavailable': '不可用', 'unknown': '未知'
+    };
+    return map[key] || raw;
   }
 
   render() {
@@ -427,7 +438,7 @@ class Prism3DPrinterCard extends HTMLElement {
                     : "rgba(255,255,255,0.6)"
                 }">
                   <span class="status-dot"></span>
-                  ${stateStr}
+                  ${this._stateLabel(stateStr)}
                 </span>
                 ${
                   layerInfo
@@ -445,19 +456,19 @@ class Prism3DPrinterCard extends HTMLElement {
               this.showCamera && cameraEntity ? cameraImage : cameraImage
             }" class="printer-img ${
       isLightOn ? "light-on" : "light-off"
-    }" alt="Printer" />
+    }" alt="打印机" />
           </div>
 
           <div class="progress-section">
             <div class="progress-label">
-              <span>Progress</span>
+              <span>进度</span>
               <span style="font-family: monospace; color: white;">${progress}%</span>
             </div>
             <div class="progress-track">
               <div class="progress-bar"></div>
             </div>
             <div class="progress-label" style="justify-content: flex-end; font-family: monospace; font-size: 0.625rem; opacity: 0.6; margin-top: 4px;">
-              -${printTimeLeft} remaining
+              -${printTimeLeft} 剩余
             </div>
           </div>
         </div>
@@ -465,21 +476,21 @@ class Prism3DPrinterCard extends HTMLElement {
         <div class="stats-grid">
           <div class="stat-card">
             <div class="stat-label">
-              <ha-icon icon="mdi:thermometer" style="width: 12px; height: 12px;"></ha-icon> Nozzle
+              <ha-icon icon="mdi:thermometer" style="width: 12px; height: 12px;"></ha-icon> 喷嘴
             </div>
             <span class="stat-value">${nozzleTemp}°</span>
             <span class="stat-target">${targetNozzleTemp}°</span>
           </div>
           <div class="stat-card">
             <div class="stat-label">
-              <ha-icon icon="mdi:radiator" style="width: 12px; height: 12px;"></ha-icon> Bed
+              <ha-icon icon="mdi:radiator" style="width: 12px; height: 12px;"></ha-icon> 热床
             </div>
             <span class="stat-value">${bedTemp}°</span>
             <span class="stat-target">${targetBedTemp}°</span>
           </div>
           <div class="stat-card">
             <div class="stat-label">
-              <ha-icon icon="mdi:fan" style="width: 12px; height: 12px;"></ha-icon> Fan
+              <ha-icon icon="mdi:fan" style="width: 12px; height: 12px;"></ha-icon> 风扇
             </div>
             <span class="stat-value">${fanSpeed}%</span>
             <span class="stat-target">${layerInfo || "-"}</span>
@@ -492,13 +503,13 @@ class Prism3DPrinterCard extends HTMLElement {
               stateStr === "printing" ? "mdi:pause" : "mdi:play"
             }" style="width: 16px; height: 16px;"></ha-icon>
             <span style="font-size: 0.75rem; font-weight: 700;">${
-              stateStr === "printing" ? "Pause" : "Resume"
+              stateStr === "printing" ? "暂停" : "继续"
             }</span>
           </button>
 
           <button class="btn btn-stop" id="stop-btn">
             <ha-icon icon="mdi:stop" style="width: 16px; height: 16px;"></ha-icon>
-            <span style="font-size: 0.75rem; font-weight: 700;">Stop</span>
+            <span style="font-size: 0.75rem; font-weight: 700;">停止</span>
           </button>
 
           <button class="btn btn-light" id="light-btn">
@@ -556,10 +567,10 @@ customElements.define("prism-3dprinter", Prism3DPrinterCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-3dprinter",
-  name: "Prism 3D Printer",
+  name: "Prism 3D 打印机",
   preview: true,
   description:
-    "3D printer status card with glassmorphism styling for temperature, progress and layers",
+    "3D 打印机状态卡片（玻璃拟态风格）：温度、进度与层数",
 });
 
 

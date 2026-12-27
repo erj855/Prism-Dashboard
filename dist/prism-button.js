@@ -14,7 +14,7 @@ class PrismButtonCard extends HTMLElement {
   static getStubConfig() {
     return { 
       entity: "light.example_light", 
-      name: "Example", 
+      name: "示例", 
       icon: "mdi:lightbulb", 
       layout: "horizontal", 
       active_color: "#ffc864",
@@ -53,37 +53,37 @@ class PrismButtonCard extends HTMLElement {
         },
         {
           name: "show_state",
-          label: "Show State (on/off/% below name)",
+          label: "显示状态（名称下方显示开/关/%）",
           default: true,
           selector: { boolean: {} }
         },
         {
           name: "show_brightness_slider",
-          label: "Show Brightness Slider (for lights)",
+          label: "显示亮度滑块（灯光）",
           default: true,
           selector: { boolean: {} }
         },
         {
           name: "slider_entity",
-          label: "Slider Entity (optional, separate entity for brightness)",
+          label: "滑块实体（可选，单独指定亮度的实体）",
           selector: { entity: { domain: "light" } }
         },
         {
           type: "expandable",
           name: "",
-          title: "👆 Tap & Hold Actions",
+          title: "👆 点击与长按动作",
           schema: [
             {
               name: "tap_action",
-              label: "Tap Action (default: toggle)",
+              label: "点击动作（默认：切换）",
               selector: {
                 select: {
                   options: [
-                    { value: "toggle", label: "Toggle" },
-                    { value: "more-info", label: "More Info" },
-                    { value: "navigate", label: "Navigate" },
-                    { value: "call-service", label: "Call Service" },
-                    { value: "none", label: "None" }
+                    { value: "toggle", label: "切换" },
+                    { value: "more-info", label: "更多信息" },
+                    { value: "navigate", label: "跳转" },
+                    { value: "call-service", label: "调用服务" },
+                    { value: "none", label: "无" }
                   ],
                   mode: "dropdown"
                 }
@@ -91,15 +91,15 @@ class PrismButtonCard extends HTMLElement {
             },
             {
               name: "hold_action",
-              label: "Hold Action (default: more-info)",
+              label: "长按动作（默认：更多信息）",
               selector: {
                 select: {
                   options: [
-                    { value: "toggle", label: "Toggle" },
-                    { value: "more-info", label: "More Info" },
-                    { value: "navigate", label: "Navigate" },
-                    { value: "call-service", label: "Call Service" },
-                    { value: "none", label: "None" }
+                    { value: "toggle", label: "切换" },
+                    { value: "more-info", label: "更多信息" },
+                    { value: "navigate", label: "跳转" },
+                    { value: "call-service", label: "调用服务" },
+                    { value: "none", label: "无" }
                   ],
                   mode: "dropdown"
                 }
@@ -107,17 +107,17 @@ class PrismButtonCard extends HTMLElement {
             },
             {
               name: "navigation_path",
-              label: "Navigation Path (e.g. /lovelace/living-room)",
+              label: "跳转路径（如 /lovelace/living-room）",
               selector: { text: {} }
             },
             {
               name: "service",
-              label: "Service (e.g. scene.turn_on, script.turn_on)",
+              label: "服务（如 scene.turn_on、script.turn_on）",
               selector: { text: {} }
             },
             {
               name: "service_data",
-              label: "Service Data (YAML object with service parameters)",
+              label: "服务数据（YAML 对象，包含服务参数）",
               selector: { object: {} }
             }
           ]
@@ -125,36 +125,36 @@ class PrismButtonCard extends HTMLElement {
         {
           type: "expandable",
           name: "",
-          title: "🪟 Popup Mode",
+          title: "🪟 弹窗模式",
           schema: [
             {
               name: "use_as_popup",
-              label: "Use as Popup Trigger (opens popup instead of toggle)",
+              label: "用作弹窗触发（点击打开弹窗而非直接切换）",
               selector: { boolean: {} }
             },
             {
               name: "popup_icon",
-              label: "Popup Icon",
+              label: "弹窗图标",
               selector: { icon: {} }
             },
             {
               name: "popup_title",
-              label: "Popup Title",
+              label: "弹窗标题",
               selector: { text: {} }
             },
             {
               name: "status_entity",
-              label: "Status Entity 1 (show state of this entity on button)",
+              label: "状态实体 1（在按钮上显示该实体状态）",
               selector: { entity: {} }
             },
             {
               name: "status_entity_2",
-              label: "Status Entity 2 (optional, shown next to first)",
+              label: "状态实体 2（可选，显示在第一个旁边）",
               selector: { entity: {} }
             },
             {
               name: "popup_cards",
-              label: "Popup Cards (YAML config for cards inside popup)",
+              label: "弹窗卡片（弹窗内卡片的 YAML 配置）",
               selector: { object: {} }
             }
           ]
@@ -166,7 +166,7 @@ class PrismButtonCard extends HTMLElement {
   setConfig(config) {
     // Entity only required if NOT in popup mode
     if (!config.use_as_popup && !config.entity) {
-      throw new Error('Please define an entity');
+      throw new Error('请配置实体');
     }
     // Create a copy to avoid modifying read-only config object
     this._config = { ...config };
@@ -224,7 +224,7 @@ class PrismButtonCard extends HTMLElement {
     }
     // Update popup cards if popup is open (live updates)
     if (this._popupCards && this._popupCards.length > 0) {
-      console.log('Prism Button: Updating', this._popupCards.length, 'popup cards with new hass');
+      console.log('Prism 按钮: Updating', this._popupCards.length, 'popup cards with new hass');
       this._popupCards.forEach(card => {
         if (card) {
           card.hass = hass;
@@ -819,7 +819,7 @@ class PrismButtonCard extends HTMLElement {
         </div>
         <div class="prism-popup-content">
           <div class="prism-popup-scale-wrapper">
-            <div class="prism-popup-loading">Loading cards...</div>
+            <div class="prism-popup-loading">正在加载卡片…</div>
           </div>
         </div>
       </div>
@@ -857,7 +857,7 @@ class PrismButtonCard extends HTMLElement {
     }
     
     if (!cardsConfig) {
-      scaleWrapper.innerHTML = '<div class="prism-popup-error">No popup_cards configured</div>';
+      scaleWrapper.innerHTML = '<div class="prism-popup-error">未配置 popup_cards</div>';
       return;
     }
     
@@ -884,7 +884,7 @@ class PrismButtonCard extends HTMLElement {
     try {
       helpers = await window.loadCardHelpers?.();
     } catch (e) {
-      console.warn('Prism Button Popup: Could not load card helpers', e);
+      console.warn('Prism 按钮 Popup: Could not load card helpers', e);
     }
     
     for (const cardConfig of cardConfigs) {
@@ -919,17 +919,17 @@ class PrismButtonCard extends HTMLElement {
           this._popupCards.push(cardElement);
         }
       } catch (e) {
-        console.error('Prism Button Popup: Failed to create card', cardConfig, e);
+        console.error('Prism 按钮 Popup: Failed to create card', cardConfig, e);
         const errorDiv = document.createElement('div');
         errorDiv.className = 'prism-popup-error';
-        errorDiv.textContent = `Failed to load card: ${cardConfig.type || 'unknown'}`;
+        errorDiv.textContent = `加载卡片失败：${cardConfig.type || '未知'}`;
         scaleWrapper.appendChild(errorDiv);
       }
     }
     
     // If no cards were added, show message
     if (scaleWrapper.children.length === 0) {
-      scaleWrapper.innerHTML = '<div class="prism-popup-error">No cards could be loaded</div>';
+      scaleWrapper.innerHTML = '<div class="prism-popup-error">无法加载卡片</div>';
     }
     
     // Scale cards to fit available height (same as working prism-sidebar)
@@ -1626,7 +1626,7 @@ customElements.define('prism-button', PrismButtonCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-button",
-  name: "Prism Button",
+  name: "Prism 按钮",
   preview: true,
-  description: "A glassmorphism-styled entity card with neumorphism effects and glowing icon circle"
+  description: "玻璃拟态风格实体卡片：拟物立体效果与发光圆形图标"
 });

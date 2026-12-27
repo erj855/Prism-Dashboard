@@ -194,6 +194,8 @@ Prism-Dashboard/
 
 Prism Dashboard includes **30+ custom cards** (including dark and light theme variants):
 
+> **🇨🇳 中文界面（简体）**：所有卡片的界面文案均已汉化为简体中文，包括可见状态/按钮/标签、弹窗与确认提示、通知文案、可视化编辑器表单的标签与下拉选项、默认名称与卡片注册名称；日期与数字格式在 HA 语言为中文时按 `zh-CN` 输出。仅品牌名、设备型号（如 P3C、A1、DS1819+、AMS）与耗材类型（PLA / PETG 等）保留原文。
+
 ### Room & Navigation
 - **prism-room** – Compact room overview with grouped entities and popup
 - **prism-navigation** – Floating navigation bar for dashboard views

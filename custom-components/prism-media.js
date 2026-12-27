@@ -27,7 +27,7 @@ class PrismMediaCard extends HTMLElement {
 
   setConfig(config) {
     if (!config.entity) {
-      throw new Error('Please define an entity');
+      throw new Error('请配置实体');
     }
     // Create a copy to avoid modifying read-only config object
     this.config = { ...config };
@@ -71,17 +71,17 @@ class PrismMediaCard extends HTMLElement {
     const isGerman = lang.startsWith('de');
     
     const translations = {
-      'playing': isGerman ? 'Wiedergabe' : 'Playing',
-      'paused': isGerman ? 'Pausiert' : 'Paused',
-      'idle': isGerman ? 'Bereit' : 'Idle',
-      'off': isGerman ? 'Aus' : 'Off',
-      'standby': isGerman ? 'Standby' : 'Standby',
-      'buffering': isGerman ? 'Puffern...' : 'Buffering...',
-      'on': isGerman ? 'An' : 'On',
-      'unavailable': isGerman ? 'Nicht verfügbar' : 'Unavailable',
-      'play': isGerman ? 'Play' : 'Play',
-      'pause': isGerman ? 'Pause' : 'Pause',
-      'no_media': isGerman ? 'Keine Medien' : 'No Media'
+      'playing': '播放中',
+      'paused': '已暂停',
+      'idle': '空闲',
+      'off': '关闭',
+      'standby': '待机',
+      'buffering': '缓冲中…',
+      'on': '开启',
+      'unavailable': '不可用',
+      'play': '播放',
+      'pause': '暂停',
+      'no_media': '暂无媒体'
     };
     
     return translations[key] || key;
@@ -496,7 +496,7 @@ customElements.define('prism-media', PrismMediaCard);
 window.customCards = window.customCards || [];
 window.customCards.push({
   type: "prism-media",
-  name: "Prism Media",
+  name: "Prism 媒体播放器",
   preview: true,
-  description: "A custom media player card with inlet controls"
+  description: "自定义媒体播放器卡片"
 });
