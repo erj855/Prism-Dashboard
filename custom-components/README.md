@@ -1101,7 +1101,7 @@ A card for the **Xiaomi / Mijia robot vacuum** (米家扫地机器人, `rockrobo
 | `error` | red blinking | 发生故障 |
 | `unavailable` / missing | dimmed / grey | 设备离线 / 实体不存在 |
 
-The header shows the robot name, the status line, an optional **map button** (opens the map camera's more-info) and a circular **battery ring** (green ≥ 50 %, amber 20–49 %, red < 20 %, pulses while charging). Below the artwork:
+The header shows the robot name, the status line, an optional **map button** (opens the map camera's more-info) and a circular **battery ring** (green ≥ 50 %, amber 20–49 %, red < 20 %, pulses while charging). On cards wider than ~700 px the layout splits horizontally into the **robot controls on the left and the live vacuum map on the right**; narrower cards (e.g. on a phone or a single masonry column) wrap the map panel below the controls. The map is the camera entity configured in `map_camera` (e.g. `camera.xiaomi_cloud_map_extractor`): its picture (`entity_picture` / `access_token`) is embedded in a rounded frame whose background matches the map's own `#135794`, refreshed every 10 s with a cache-busting timestamp, labelled **扫地机地图 · 实时刷新**. When the camera is unavailable the panel dims and shows `地图暂不可用` / `地图实体不存在`; clicking the map opens the camera's more-info. Below the artwork:
 
 - **Action row**: primary button (开始清扫 / 暂停 / 继续清扫 / 重试清扫 depending on state), 回充 (`vacuum.return_to_base`, disabled while docked / returning) and 定位 (`vacuum.locate`, makes the robot announce its location).
 - **Suction control**: segmented buttons built from `fan_speed_list` (Silent 静音 / Standard 标准 / Medium 中 / Turbo 强劲 by default) → `vacuum.set_fan_speed`.
@@ -1148,10 +1148,10 @@ Every entity except `entity` is optional: unconfigured sensors hide their tile /
 | `sensor_dirty_entity` | `sensor` | Sensor remaining life (%) |
 | `total_area_entity` | `sensor` | Total cleaned area (m²) → 累计面积 chip |
 | `total_duration_entity` | `sensor` | Total cleaning time (s) → 累计时长 chip |
-| `map_camera` | `camera` / `image` | Optional map camera → header map button opens its more-info |
+| `map_camera` | `camera` / `image` | Optional map camera → embedded live map panel (right side on wide cards ≥ ~700 px, wrapped below on narrow cards), refreshed every 10 s; clicking it or the header map button opens its more-info |
 
 **Behavior:**
-- **Interactions**: buttons call `vacuum.start` / `pause` / `return_to_base` / `locate` / `set_fan_speed` with a 6 s optimistic state (cleared as soon as the real state changes); the artwork's power button toggles clean / pause and the home button docks; clicking the robot body, the battery ring, the map button, stats tiles, consumable parts, totals chips or the fan options targets the matching more-info / service.
+- **Interactions**: buttons call `vacuum.start` / `pause` / `return_to_base` / `locate` / `set_fan_speed` with a 6 s optimistic state (cleared as soon as the real state changes); the artwork's power button toggles clean / pause and the home button docks; clicking the robot body, the battery ring, the map button, the embedded map panel, stats tiles, consumable parts, totals chips or the fan options targets the matching more-info / service.
 - **Availability**: when the vacuum is `unavailable` / `unknown` (or missing) the card is dimmed and all controls are disabled; a configured but missing sensor shows `--`.
 - **Visual editor**: entity pickers are filtered to the right domains; the battery / stats / consumables are grouped in collapsible sections.
 

@@ -56126,7 +56126,11 @@ window.customCards.push({
  *   side_brush_entity    - 边刷剩余寿命（%）
  *   filter_entity        - 滤网剩余寿命（%）
  *   sensor_dirty_entity  - 传感器剩余寿命（%）
- *   map_camera           - 地图摄像头（可选，显示地图按钮，点按打开 more-info）
+ *   map_camera           - 地图摄像头（可选，实时地图嵌入卡片：宽卡片在右侧、窄卡片
+ *                          自动换行到下方，每 10 秒刷新；头部地图按钮也保留）
+ *
+ * 布局：卡片宽 ≥ 约 700px 时「左控制区 + 右地图」横向并排；更窄时地图换行到下方。
+ * 地图图片取摄像头实体的 entity_picture（含 access_token），每 10 秒带时间戳刷新。
  *
  * 交互：主按钮开始 / 暂停 / 继续，回充按钮 return_to_base，定位按钮 locate；
  * 点击吸力档位调用 vacuum.set_fan_speed；点击统计磁贴 / 耗材 / 累计 / 电池打开
@@ -56167,6 +56171,8 @@ class PrismXiaomiVacuumCard extends HTMLElement {
     this._rendered = false;
     this._pending = { state: null, fan: null };
     this._refreshTimer = null;
+    this._mapTimer = null;
+    this._mapUsable = null;
     this._fanSig = '';
 
     this.shadowRoot.addEventListener('click', (e) => {
@@ -56209,7 +56215,7 @@ class PrismXiaomiVacuumCard extends HTMLElement {
       schema: [
         { name: 'name', label: '卡片名称（留空读取扫地机实体名称）', selector: { text: {} } },
         { name: 'entity', label: '扫地机实体（vacuum）', selector: { entity: { domain: ['vacuum'] } } },
-        { name: 'map_camera', label: '地图摄像头（可选，头部显示地图按钮）', selector: { entity: { domain: ['camera', 'image'] } } },
+        { name: 'map_camera', label: '地图摄像头（可选，实时地图嵌入卡片右侧，每 10 秒刷新）', selector: { entity: { domain: ['camera', 'image'] } } },
         {
           type: 'expandable',
           name: '',
@@ -56263,12 +56269,20 @@ class PrismXiaomiVacuumCard extends HTMLElement {
       this._render();
       this._update();
     }
+    if (!this._mapTimer) {
+      this._mapTimer = setInterval(() => this._refreshMap(), 10000);
+    }
+    this._refreshMap();
   }
 
   disconnectedCallback() {
     if (this._refreshTimer) {
       clearTimeout(this._refreshTimer);
       this._refreshTimer = null;
+    }
+    if (this._mapTimer) {
+      clearInterval(this._mapTimer);
+      this._mapTimer = null;
     }
   }
 
@@ -56560,6 +56574,113 @@ class PrismXiaomiVacuumCard extends HTMLElement {
         .map-btn ha-icon { --mdc-icon-size: 19px; width: 19px; height: 19px; display: flex; align-items: center; justify-content: center; }
         .map-btn:hover { background: rgba(255, 255, 255, 0.09); color: rgba(255, 255, 255, 0.85); border-color: rgba(167, 139, 250, 0.35); }
         .map-btn:active { transform: scale(0.93); }
+
+        /* 主体分栏：宽卡片左侧控制区 + 右侧实时地图；窄卡片自动换行堆叠 */
+        .content {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 14px;
+          align-items: stretch;
+        }
+        .main {
+          flex: 1 1 340px;
+          min-width: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .map-panel {
+          flex: 1 1 300px;
+          min-width: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          cursor: pointer;
+          -webkit-tap-highlight-color: transparent;
+        }
+        .map-panel[hidden] { display: none; }
+        .map-head {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          padding: 0 2px;
+          min-width: 0;
+        }
+        .map-head ha-icon {
+          --mdc-icon-size: 15px;
+          width: 15px;
+          height: 15px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          color: rgba(196, 181, 253, 0.85);
+        }
+        .map-title {
+          font-size: 11.5px;
+          font-weight: 600;
+          letter-spacing: 0.2px;
+          color: rgba(255, 255, 255, 0.62);
+          white-space: nowrap;
+        }
+        .map-live {
+          margin-left: auto;
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          font-size: 10px;
+          color: rgba(255, 255, 255, 0.42);
+          white-space: nowrap;
+        }
+        .map-live::before {
+          content: "";
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #34d399;
+          box-shadow: 0 0 6px rgba(52, 211, 153, 0.8);
+        }
+        .map-panel.is-offline .map-live::before { background: #64748b; box-shadow: none; }
+        .map-frame {
+          position: relative;
+          flex: 1 1 auto;
+          min-height: 280px;
+          aspect-ratio: 310 / 347;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 20px;
+          overflow: hidden;
+          border: 1px solid rgba(255, 255, 255, 0.07);
+          background: #135794; /* 与小米云地图底色一致，contain 留白无缝 */
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 24px -14px rgba(0, 0, 0, 0.6);
+          transition: border-color 0.25s ease;
+        }
+        .map-panel:hover .map-frame { border-color: rgba(167, 139, 250, 0.38); }
+        .map-img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          opacity: 0;
+          transition: opacity 0.35s ease;
+          pointer-events: none;
+        }
+        .map-frame.is-ready .map-img { opacity: 1; }
+        .map-panel.is-offline .map-img { opacity: 0.35; }
+        .map-ph {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 12px;
+          text-align: center;
+          font-size: 11.5px;
+          color: rgba(255, 255, 255, 0.7);
+          pointer-events: none;
+        }
+        .map-frame.is-ready .map-ph { display: none; }
 
         .batt {
           position: relative;
@@ -56907,30 +57028,46 @@ class PrismXiaomiVacuumCard extends HTMLElement {
           </div>
         </div>
 
-        <div class="stage">${this._vacSvg(entityId)}</div>
+        <div class="content">
+          <div class="main">
+            <div class="stage">${this._vacSvg(entityId)}</div>
 
-        <div class="actions">
-          <button class="act-btn primary" type="button" data-act="toggle">
-            <ha-icon icon="mdi:play"></ha-icon><span class="act-label">开始清扫</span>
-          </button>
-          <button class="act-btn" type="button" data-act="return"${entityId ? '' : ' hidden'}>
-            <ha-icon icon="mdi:home"></ha-icon><span class="act-label">回充</span>
-          </button>
-          <button class="icon-btn" type="button" data-act="locate" title="找到机器人（发声定位）" aria-label="找到机器人"${entityId ? '' : ' hidden'}>
-            <ha-icon icon="mdi:map-marker-radius"></ha-icon>
-          </button>
+            <div class="actions">
+              <button class="act-btn primary" type="button" data-act="toggle">
+                <ha-icon icon="mdi:play"></ha-icon><span class="act-label">开始清扫</span>
+              </button>
+              <button class="act-btn" type="button" data-act="return"${entityId ? '' : ' hidden'}>
+                <ha-icon icon="mdi:home"></ha-icon><span class="act-label">回充</span>
+              </button>
+              <button class="icon-btn" type="button" data-act="locate" title="找到机器人（发声定位）" aria-label="找到机器人"${entityId ? '' : ' hidden'}>
+                <ha-icon icon="mdi:map-marker-radius"></ha-icon>
+              </button>
+            </div>
+
+            <div class="fan-row"${fans.length ? '' : ' hidden'}>
+              <div class="fan-label"><ha-icon icon="mdi:fan"></ha-icon><span>吸力</span></div>
+              <div class="seg">${fansHtml}</div>
+            </div>
+
+            <div class="stats" hidden>${statsHtml}</div>
+
+            <div class="parts" hidden>${partsHtml}</div>
+
+            <div class="totals" hidden>${totalsHtml}</div>
+          </div>
+
+          <div class="map-panel"${mapId ? ` data-more-info="${pxvEsc(mapId)}"` : ' hidden'} title="扫地机地图（点按查看详情）">
+            <div class="map-head">
+              <ha-icon icon="mdi:map-outline"></ha-icon>
+              <span class="map-title">扫地机地图</span>
+              <span class="map-live">实时刷新</span>
+            </div>
+            <div class="map-frame">
+              <img class="map-img" alt="扫地机地图" draggable="false">
+              <div class="map-ph">正在加载地图…</div>
+            </div>
+          </div>
         </div>
-
-        <div class="fan-row"${fans.length ? '' : ' hidden'}>
-          <div class="fan-label"><ha-icon icon="mdi:fan"></ha-icon><span>吸力</span></div>
-          <div class="seg">${fansHtml}</div>
-        </div>
-
-        <div class="stats" hidden>${statsHtml}</div>
-
-        <div class="parts" hidden>${partsHtml}</div>
-
-        <div class="totals" hidden>${totalsHtml}</div>
       </div>`;
 
     this._rendered = true;
@@ -56980,9 +57117,33 @@ class PrismXiaomiVacuumCard extends HTMLElement {
       partsWrap: root.querySelector('.parts'),
       parts: partRefs,
       totalsWrap: root.querySelector('.totals'),
-      totals: totalRefs
+      totals: totalRefs,
+      mapPanel: root.querySelector('.map-panel'),
+      mapFrame: root.querySelector('.map-frame'),
+      mapImg: root.querySelector('.map-img'),
+      mapPh: root.querySelector('.map-ph')
     };
     this._autoName = this._autoName || '';
+
+    // 地图图片加载状态
+    this._mapUsable = null;
+    const mapImgEl = this._refs.mapImg;
+    if (mapImgEl) {
+      mapImgEl.addEventListener('load', () => {
+        if (!mapImgEl.getAttribute('src')) return;
+        const mapIdNow = String(this._config?.map_camera || '').trim();
+        const stNow = this._state(mapIdNow);
+        if (!this._isUsable(stNow)) return; // 离线/缺失时不要把占位盖掉
+        this._refs.mapFrame?.classList.add('is-ready');
+        if (this._refs.mapPh) this._refs.mapPh.textContent = '正在加载地图…';
+      });
+      mapImgEl.addEventListener('error', () => {
+        if (!mapImgEl.getAttribute('src')) return;
+        this._refs.mapFrame?.classList.remove('is-ready');
+        if (this._refs.mapPh) this._refs.mapPh.textContent = '地图加载失败，稍后自动重试';
+      });
+    }
+    this._refreshMap();
   }
 
   // ---------------------------------------------------------------------------
@@ -57165,6 +57326,42 @@ class PrismXiaomiVacuumCard extends HTMLElement {
   }
 
   // ---------------------------------------------------------------------------
+  // 地图摄像头（实时图片，每 10 秒刷新）
+  // ---------------------------------------------------------------------------
+  _refreshMap() {
+    if (!this._rendered || !this._config || !this.shadowRoot) return;
+    const refs = this._refs;
+    if (!refs || !refs.mapPanel || refs.mapPanel.hidden) return;
+    if (typeof document !== 'undefined' && document.hidden) return;
+    const mapId = String(this._config.map_camera || '').trim();
+    if (!mapId) return;
+    const st = this._state(mapId);
+    const usable = this._isUsable(st);
+    refs.mapPanel.classList.toggle('is-offline', !usable);
+    if (!usable) {
+      refs.mapFrame?.classList.remove('is-ready');
+      const ph = !st ? '地图实体不存在'
+        : (st.state === 'unavailable' || st.state === 'unknown') ? '地图暂不可用' : '地图暂无画面';
+      if (refs.mapPh) refs.mapPh.textContent = ph;
+      return;
+    }
+    const pic = String(st?.attributes?.entity_picture || '').trim();
+    const token = String(st?.attributes?.access_token || '').trim();
+    let base = pic;
+    if (!base && token) base = `/api/camera_proxy/${mapId}?token=${encodeURIComponent(token)}`;
+    if (!base) {
+      refs.mapFrame?.classList.remove('is-ready');
+      if (refs.mapPh) refs.mapPh.textContent = '地图暂无画面';
+      return;
+    }
+    if (refs.mapPh && refs.mapFrame && !refs.mapFrame.classList.contains('is-ready')) {
+      refs.mapPh.textContent = '正在加载地图…';
+    }
+    const url = `${base}${base.includes('?') ? '&' : '?'}t=${Date.now()}`;
+    if (refs.mapImg && refs.mapImg.src !== url) refs.mapImg.src = url;
+  }
+
+  // ---------------------------------------------------------------------------
   // 更新
   // ---------------------------------------------------------------------------
   _update() {
@@ -57293,6 +57490,26 @@ class PrismXiaomiVacuumCard extends HTMLElement {
         const mn = String(mState?.attributes?.friendly_name || '').trim();
         const tip = mn ? `查看地图（${mn}）` : '查看地图';
         if (refs.mapBtn.title !== tip) refs.mapBtn.title = tip;
+      }
+    }
+
+    // 内嵌地图面板：显隐 + 摄像头可用性切换时立即刷新 / 显示占位
+    if (refs.mapPanel) {
+      if (refs.mapPanel.hidden !== !mapId) refs.mapPanel.hidden = !mapId;
+      if (mapId) {
+        const mapState = this._state(mapId);
+        const mapUsable = this._isUsable(mapState);
+        if (this._mapUsable !== mapUsable) {
+          this._mapUsable = mapUsable;
+          if (mapUsable) {
+            this._refreshMap();
+          } else {
+            refs.mapPanel.classList.add('is-offline');
+            refs.mapFrame?.classList.remove('is-ready');
+            if (refs.mapPh) refs.mapPh.textContent = !mapState ? '地图实体不存在'
+              : (mapState.state === 'unavailable' || mapState.state === 'unknown') ? '地图暂不可用' : '地图暂无画面';
+          }
+        }
       }
     }
 
@@ -57440,7 +57657,7 @@ window.customCards.push({
   type: 'prism-xiaomi-vacuum',
   name: 'Prism 小米扫地机器人',
   preview: true,
-  description: '米家扫地机器人（rockrobo.vacuum.v1）：白色圆形机身 + LDS 激光塔 + 开关键 / 回充键环形指示灯插画，支持开始 / 暂停 / 继续 / 回充 / 定位、吸力档位、电池环、清扫统计与耗材寿命（全部中文界面）'
+  description: '米家扫地机器人（rockrobo.vacuum.v1）：白色圆形机身 + LDS 激光塔 + 开关键 / 回充键环形指示灯插画，支持开始 / 暂停 / 继续 / 回充 / 定位、吸力档位、电池环、清扫统计与耗材寿命，并可内嵌实时地图摄像头（宽卡片横向并排、窄卡片自动换行；全部中文界面）'
 });
 
 })();
