@@ -57598,6 +57598,22 @@ function pzRgba(hex, alpha) {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
+// "98天10小时13分钟" -> "98天10小时" so the runtime tile fits on narrow cards
+function pzCompactRuntime(v) {
+  const s = String(v ?? '').trim();
+  if (!s || s.length <= 8) return s;
+  const m = s.match(/^\s*(\d+\s*天)?\s*(\d+\s*小时)?\s*(\d+\s*分钟)?\s*(\d+\s*秒)?\s*$/);
+  if (m) {
+    const parts = [m[1], m[2], m[3], m[4]].filter(Boolean).map((p) => p.replace(/\s+/g, ''));
+    if (parts.length >= 2) {
+      const out = parts[0] + parts[1];
+      if (out.length <= 10) return out;
+    }
+    if (parts.length === 1) return parts[0];
+  }
+  return s.slice(0, 8) + '…';
+}
+
 class PrismZtc1Card extends HTMLElement {
   constructor() {
     super();
@@ -58713,15 +58729,19 @@ class PrismZtc1Card extends HTMLElement {
         const isOff = !!id && !!this._state(id) && !this._isUsable(this._state(id));
         stRef.root.classList.toggle('is-offline', isOff || !this._state(id));
         const st = this._state(id);
-        const tip = st
+        let tip = st
           ? `${st.attributes?.friendly_name || s.label}（点按查看历史详情）`
           : (id ? `${s.label}传感器（实体不存在）` : `${s.label}传感器（未配置）`);
+        if (st && s.key === 'runtime') {
+          const rawTip = this._raw(id);
+          if (rawTip !== null) tip = `${st.attributes?.friendly_name || s.label} · ${rawTip}（点按查看历史详情）`;
+        }
         if (stRef.root.title !== tip) stRef.root.title = tip;
       }
       if (id) anyStat = true;
       if (s.key === 'runtime') {
         const raw = this._raw(id);
-        setText(stRef.num, raw === null ? '--' : String(raw));
+        setText(stRef.num, raw === null ? '--' : pzCompactRuntime(raw));
         setText(stRef.unit, '');
       } else {
         const info = this._nums(id);
