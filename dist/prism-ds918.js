@@ -904,8 +904,8 @@ class PrismDs918Card extends HTMLElement {
 
         <div class="stage">
           ${this._nasSvg(cfg.model)}
+          <div class="stage-chip" hidden><ha-icon icon="mdi:clock-outline"></ha-icon><span class="chip-text"></span></div>
         </div>
-        <div class="stage-chip" hidden><ha-icon icon="mdi:clock-outline"></ha-icon><span class="chip-text"></span></div>
 
         <div class="bottom">
           <button class="volume" type="button"${moreInfo(cfg.volume_used_sensor)}>
