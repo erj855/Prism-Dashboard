@@ -1023,6 +1023,69 @@ Replace `2` with your Spoolman spool ID.
 
 ---
 
+### prism-dc1
+
+A card for the **Phicomm DC1 smart power strip** (斐讯 zDC1, 278 × 66 × 30 mm white strip). The illustration follows the real product: a white rounded strip with a subtle pinstripe texture, a glowing **PHICOMM** wordmark and Wi-Fi indicator, the round master power button with its power LED, four USB ports in a 2×2 grid (top-left one is USB 3.0 with a blue tongue), and three new-national-standard five-hole sockets in a row, each with its own pill switch and indicator light above the socket. The artwork is live: sockets glow in their own accent colour when powered, the wordmark / Wi-Fi icon / master LED light up amber while the strip is on, and everything goes dim when the strip is off or offline.
+
+The header shows the strip name, a status line (`总开关开 · 2/3 插座开启`), and a round master power button. Below the artwork are **功率 / 电流 / 电压** tiles, then three outlet controls (name + 开启 / 关闭 / 断电 state, each in its own colour: `#fb923c` / `#34d399` / `#60a5fa` by default), and an optional footer with **总用电** (kWh) and **电费** chips. The card sizes itself to its content (roughly 440px tall at 380px wide).
+
+**Usage:**
+
+```yaml
+# zDC1_1 – all entities as they exist in this HA instance (also the stub config)
+type: custom:prism-dc1
+# name: 客厅排插                                          # optional; default derives "zDC1_1" from the master name
+master_entity: switch.zdc1_1_plug0                       # 总开关 (plug0)
+outlet_1_entity: switch.zdc1_1_plug1                     # 临时插座
+outlet_2_entity: switch.zdc1_1_plug2                     # apple显示器
+outlet_3_entity: switch.zdc1_1_plug3                     # PC电源
+power_entity: sensor.zdc1_1_power                        # W
+current_entity: sensor.zdc1_1_current                    # A
+voltage_entity: sensor.zdc1_1_voltage                    # V
+energy_entity: sensor.zdc1_spent                         # kWh (optional, only zDC1_1 has it)
+cost_entity: sensor.zdc1_spent_cost                      # CNY  (optional, only zDC1_1 has it)
+```
+
+The other three strips use the same pattern (`zdc1_2` / `zdc1_3` / `zdc1_4`) without the two energy options:
+
+```yaml
+# zDC1_2
+type: custom:prism-dc1
+master_entity: switch.zdc1_2_plug0
+outlet_1_entity: switch.zdc1_2_plug1   # 小爱同学
+outlet_2_entity: switch.zdc1_2_plug2   # SCAN
+outlet_3_entity: switch.zdc1_2_plug3   # 工作灯
+power_entity: sensor.zdc1_2_power
+current_entity: sensor.zdc1_2_current
+voltage_entity: sensor.zdc1_2_voltage
+```
+
+Outlet labels are read from the entities' `friendly_name` automatically (临时插座 / apple显示器 / PC电源 / 小爱同学 / SCAN / 工作灯 / NUC / Mi-Screen / BENQ / 屏幕灯 / HomePod / 蔚来); override any of them with `outlet_N_name`.
+
+**Entity options:**
+
+| Option | Domain | Description |
+| --- | --- | --- |
+| `name` | text | Card title. When empty, the card strips `总开关` from the master entity's friendly name (`zDC1_1总开关` → `zDC1_1`), falling back to `斐讯 zDC1 排插` |
+| `master_entity` | `switch` / `input_boolean` | Master switch (plug0). The header power button and the artwork's power button toggle it; while it is off all outlets show `断电` and their switches are disabled |
+| `outlet_1_entity` … `outlet_3_entity` | `switch` / `input_boolean` | The three AC outlet switches (plug1–plug3) |
+| `outlet_N_name` | text | Optional label override for outlet N (default: entity friendly name, else `插座 N`) |
+| `outlet_N_color` | text | Optional accent hex colour for outlet N (defaults `#fb923c`, `#34d399`, `#60a5fa`) |
+| `power_entity` | `sensor` | Power in W → 功率 tile (1 decimal, rounded when ≥ 100 W) |
+| `current_entity` | `sensor` | Current in A → 电流 tile (2 decimals) |
+| `voltage_entity` | `sensor` | Voltage in V → 电压 tile (integer when ≥ 100 V) |
+| `energy_entity` | `sensor` | Optional total energy in kWh → 总用电 chip (2 decimals) |
+| `cost_entity` | `sensor` | Optional cost sensor (unit CNY → `¥0.046`; other units are mapped or appended) → 电费 chip |
+
+**Behavior:**
+- **Interactions**: tap an outlet tile or the matching socket in the artwork to call `switch.turn_on` / `switch.turn_off` for that outlet (optimistic state for ~1.6 s, then it re-syncs with the real state); tap the header power button or the artwork's master button to toggle the master switch; **long-press** (600 ms) an outlet tile / socket / master button to open that switch's more-info dialog; tap the 功率 / 电流 / 电压 / 总用电 / 电费 tiles for their sensor's more-info dialog. Keyboard activation works on the tiles and buttons.
+- **Outlet states**: `开启` (lit tile + glowing socket), `关闭`, `断电` (master off — outlets are unpowered even if their logical switch still reads on), `离线` (entity `unavailable` / `unknown`), `未配置` / `未找到` (no entity configured / entity missing from HA).
+- **Status line**: 未配置实体 → 设备离线 (every configured entity is unavailable) → 总开关不可用 → 总开关关 · 全部断电 → 总开关开 · X/Y 插座开启 (Y counts configured outlets) → X/Y 插座开启 (when no master entity is configured).
+- **Artwork feedback**: `.is-powered` lights the PHICOMM wordmark, Wi-Fi icon, master LED and master ring, and enables the socket glows; each `.socket-group.on` lights its pill LED in the outlet colour. Offline cards grey the stage, stats, outlets and energy chips.
+- **Visual editor**: every entity picker is filtered to the right domain; the three outlets, the metering sensors and the optional energy sensors are grouped in collapsible sections.
+
+---
+
 ### prism-energy
 
 An energy flow card with glassmorphism design for visualizing solar generation, grid import/export, battery storage, home consumption, and EV charging. Optimized for the [OpenEMS/Fenecon Integration](https://github.com/Lamarqe/ha_openems).
