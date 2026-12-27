@@ -777,7 +777,7 @@ filter_used_sensor: sensor.zhimi_cn_13495704_m1_filter_used_time_p_4_2
 
 ### prism-nas
 
-A Synology **DS1819+** (8-bay) card with a dark box-shaped NAS illustration (front / side / top faces, eight hot-swap drive trays with per-drive status LEDs, power button ring, status / LAN LEDs and USB port). It shows the storage volume usage with a progress bar and used / total space, **CPU / 内存 / 系统温度 / 网络** stat tiles, eight drive temperature chips (盘 1–8), an uptime chip and a **风扇模式** segmented control (静音 / 冷却 / 全速). Clicking the volume, stat tiles or drive chips opens the entity's more-info dialog.
+A Synology 8-bay NAS card whose illustration follows the **DS1825+** horizontal chassis (front / side / top faces, a top control strip with the Synology wordmark, STATUS / ALERT LEDs, power button, LAN1 / LAN2 LEDs, a recessed bay cavity with eight vertical hot-swap drive trays in a row — each with a drive LED, key lock and release tab — a model label and a USB 3.2 Gen 1 port on the bottom right, plus rubber feet and floor shadow). The `model` option is printed on the chassis label. It shows the storage volume usage with a progress bar and used / total space, **CPU / 内存 / 系统温度 / 网络** stat tiles, eight drive temperature chips (盘 1–8), an uptime chip and a **风扇模式** segmented control (静音 / 冷却 / 全速). Clicking the volume, stat tiles or drive chips opens the entity's more-info dialog.
 
 **Card size:** the card has `min-height: 880px` (CSS variable `--prism-card-min-height`) and `width: 100%`, the same size shared with `prism-bambu`, `prism-dryer` and `prism-airpurifier`, so the NAS card lines up with the printer, dryer and air purifier cards. The card is a three-row grid (equal flexible header and controls rows around an auto-height subject row), so the NAS artwork stays vertically centred in the card. Change the variable in a theme or with card-mod to resize all of them at once.
 
@@ -820,12 +820,12 @@ drive_count: 8                                             # number of drive bay
 | `drive_prefix` | text | Prefix for the drive sensors: `<prefix><n>_status` and `<prefix><n>_temperature`. Empty hides the drive chips and greys the bay LEDs |
 | `drive_alert_prefix` | text | Prefix for the drive alert binary sensors: `<prefix><n>_exceeded_max_bad_sectors` and `<prefix><n>_below_min_remaining_life`; `on` marks the bay red |
 | `drive_count` | number | Number of bays / drive chips to show (default 8, 0–16) |
-| `model` | text | Prefix of the status line, e.g. `DS1819+ · 运行正常` |
+| `model` | text | Prefix of the status line (e.g. `DS1819+ · 运行正常`) and the model label printed on the chassis artwork |
 
 **Behavior:**
 - **Drive bays**: each tray LED mirrors its drive state — green `normal` / `healthy` / `system_partition`, amber `initializing` / `not_initialized` (or drive temperature ≥ 45 °C), red `crashed` / `degraded` / bad-sector / remaining-life alerts (or ≥ 55 °C), grey when unknown / offline. The same colours drive the eight drive chips (`盘 1`–`盘 8`) with their temperatures.
 - **Fan mode**: clicking a segment calls `select.select_option` with the raw option (`quiet` / `cool` / `full_speed`); the active button follows the entity state and the current mode is repeated on the right of the row.
-- **Status LEDs**: the power-button ring breathes and the LAN LED blinks while the NAS is reachable; both freeze under `prefers-reduced-motion`. The system LED is green when healthy, amber on any volume / drive warning.
+- **Status LEDs**: the power-button ring breathes and both LAN LEDs blink (out of phase) while the NAS is reachable; the ALERT LED lights amber on any volume / drive warning; all animations freeze under `prefers-reduced-motion`. The system LED is green when healthy, amber on any volume / drive warning.
 - **Resilient**: when the primary sensors are unavailable the card shows `设备离线`, greys all LEDs and disables the fan buttons; missing optional entities fall back to `--` or hide their section; DOM references are cached and values only written when changed, keeping 1 Hz sensors cheap.
 - **Visual editor**: every entity picker is filtered to the right domains.
 
