@@ -229,6 +229,7 @@ Prism Dashboard includes **30+ custom cards** (including dark and light theme va
 - **prism-energy** – Energy flow visualization with animations
 - **prism-energy-horizontal** – Horizontal energy flow layout
 - **prism-dc1** – Phicomm DC1 smart power strip card (zDC1): white strip artwork with clickable sockets and master button, per-outlet switches with live state, power / current / voltage tiles and optional energy / cost footer
+- **prism-relay3** – 3-channel relay module card (3路开关模块 / `relay_f8c674`, zDC1-style): white module artwork with three clickable switch + LED + terminal bays in per-channel colours, channel tiles with live state and on-count pill
 
 ### NAS & Storage
 - **prism-nas** – Synology NAS card (DS1819+ three-quarter view with side-panel logo): top control strip (Synology / STATUS / ALERT / power / LAN1–LAN4), metallic bay frame with eight tall hot-swap trays and per-drive LEDs, model label + USB on the bottom lip, storage volume bar, CPU / memory / temperature / network tiles, drive temperature chips and fan speed modes (静音 / 冷却 / 全速)

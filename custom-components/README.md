@@ -1086,6 +1086,47 @@ Outlet labels are read from the entities' `friendly_name` automatically (临时�
 
 ---
 
+### prism-relay3
+
+A card for a **3-channel in-wall relay module** (3路开关模块, qlwz ESP8266 firmware — in this HA instance the MQTT device `relay_f8c674` at `192.168.50.45`, exposed as `light.relay_f8c674_l1` / `_l2` / `_l3`). It reuses the **prism-dc1 design language**: a dark warm card with a white hardware illustration in the centre and three colour-coded channel tiles underneath.
+
+The illustration is a white DIN-rail style relay module in three-quarter front view: a bold **3路开关** wordmark, a Wi-Fi indicator, a device power LED and **RELAY MODULE** sub-label on the left, then three terminal bays. Each bay has a pill switch with its LED bar above a plate with two screw terminals and a status bar; the bay is directly clickable — it glows, outlines and lights its LED in the channel colour when the channel is on, and the wordmark / Wi-Fi icon / power LED light up amber whenever any channel is active.
+
+The header shows the card name, a status line (`1 / 3 路开启`, `全部开启`, `全部关闭` or `设备离线`) and a rounded count pill (`2/3`). Below the artwork are three channel tiles (LED dot + name + `开启 / 关闭 / 离线` state) in the channel colours `#fb923c` / `#34d399` / `#60a5fa` by default. The card is roughly 306 px tall at 380 px wide.
+
+**Usage:**
+
+```yaml
+# 3路开关模块 relay_f8c674 — the entities as they exist in this HA instance (also the stub config)
+type: custom:prism-relay3
+name: 3路开关                                         # optional; default 3路开关
+channel_1_entity: light.relay_f8c674_l1               # NUC散热
+channel_2_entity: light.relay_f8c674_l2               # 插线板
+channel_3_entity: light.relay_f8c674_l3               # 充电器
+# channel_1_name: 机柜风扇                           # optional label overrides
+# channel_1_color: '#fb923c'                         # optional accent hex colours
+```
+
+Channel labels are read from the entities' `friendly_name` automatically (NUC散热 / 插线板 / 充电器); override any of them with `channel_N_name`.
+
+**Entity options:**
+
+| Option | Domain | Description |
+| --- | --- | --- |
+| `name` | text | Card title (default `3路开关`) |
+| `channel_1_entity` … `channel_3_entity` | `light` / `switch` / `input_boolean` / `fan` | The three relay channels (M1 / M2 / M3) |
+| `channel_N_name` | text | Optional label override for channel N (default: entity friendly name, else `第 N 路`) |
+| `channel_N_color` | text | Optional accent hex colour for channel N (defaults `#fb923c`, `#34d399`, `#60a5fa`) |
+
+**Behavior:**
+- **Interactions**: tap a channel tile or the matching bay in the artwork to toggle that channel — `light.turn_on` / `light.turn_off` for `light.*` entities (`switch.*`, `fan.*` and `input_boolean.*` use their own domain's `turn_on` / `turn_off`), with an optimistic state for ~1.6 s before re-syncing with the real state; **long-press** (600 ms) a tile or bay to open that entity's more-info dialog. Keyboard activation works on the tiles.
+- **Channel states**: `开启` (lit tile + glowing bay), `关闭`, `离线` (entity `unavailable` / `unknown`), `未配置` / `未找到` (no entity configured / entity missing from HA).
+- **Status line**: 未配置实体 → 设备离线 (every configured entity is unavailable) → 全部关闭 → `X / 3 路开启` → 全部开启. The count pill mirrors this (`0/3` … `3/3`, `--` while offline).
+- **Artwork feedback**: `.is-active` turns the wordmark, Wi-Fi icon and power LED amber and enables the stage glow; each `.bay.on` lights its pill LED, plate outline, terminal bar and channel number in the channel colour. Offline cards grey the stage and tiles.
+- **Visual editor**: entity pickers are filtered to `light` / `switch` / `input_boolean` / `fan`; the three channels are grouped in collapsible sections.
+
+---
+
 ### prism-xiaomi-vacuum
 
 A card for the **Xiaomi / Mijia robot vacuum** (米家扫地机器人, `rockrobo.vacuum.v1`). The illustration shows the real robot from above: a white round body with its thickness, a raised **LDS laser turret** (dark glass with a cyan scan beam), the two physical buttons (power / home) inside a pill-shaped key cluster surrounded by the **LED ring**, the 米家 wordmark, the dust-bin lid seam and the front bumper band with the ultrasonic sensor window. The artwork reacts to the live vacuum state:
