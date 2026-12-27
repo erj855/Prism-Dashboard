@@ -775,6 +775,64 @@ filter_used_sensor: sensor.zhimi_cn_13495704_m1_filter_used_time_p_4_2
 
 ---
 
+### prism-nas
+
+A Synology **DS1819+** (8-bay) card with a dark box-shaped NAS illustration (front / side / top faces, eight hot-swap drive trays with per-drive status LEDs, power button ring, status / LAN LEDs and USB port). It shows the storage volume usage with a progress bar and used / total space, **CPU / 内存 / 系统温度 / 网络** stat tiles, eight drive temperature chips (盘 1–8), an uptime chip and a **风扇模式** segmented control (静音 / 冷却 / 全速). Clicking the volume, stat tiles or drive chips opens the entity's more-info dialog.
+
+**Card size:** the card has `min-height: 880px` (CSS variable `--prism-card-min-height`) and `width: 100%`, the same size shared with `prism-bambu`, `prism-dryer` and `prism-airpurifier`, so the NAS card lines up with the printer, dryer and air purifier cards. The card is a three-row grid (equal flexible header and controls rows around an auto-height subject row), so the NAS artwork stays vertically centred in the card. Change the variable in a theme or with card-mod to resize all of them at once.
+
+**Usage:**
+
+```yaml
+# Example for the Synology DSM integration (device "xjtd"), also the card's stub config
+type: custom:prism-nas
+name: 群晖 NAS
+model: DS1819+                                            # label before the status text
+volume_used_sensor: sensor.xjtd_volume_1_volume_used      # volume usage (%)
+volume_used_space_sensor: sensor.xjtd_volume_1_used_space # used space (TB)
+volume_total_size_sensor: sensor.xjtd_volume_1_total_size # total space (TB)
+volume_status_sensor: sensor.xjtd_volume_1_status         # normal / degraded / crashed …
+cpu_sensor: sensor.xjtd_cpu_utilization_total             # CPU (%) → first stat tile
+memory_sensor: sensor.xjtd_memory_usage_real              # memory (%) → second stat tile
+temperature_sensor: sensor.xjtd_temperature               # system temperature (°C) → third tile
+uptime_sensor: sensor.xjtd_last_boot                      # last boot timestamp → “已运行 …” chip
+download_sensor: sensor.xjtd_download_throughput          # kB/s → down arrow in the network tile
+upload_sensor: sensor.xjtd_upload_throughput              # kB/s → “↑ …” in the network tile label
+fan_mode_entity: select.cun_chu_xjtd_fan_speed_mode       # options quiet / cool / full_speed → 静音 / 冷却 / 全速
+drive_prefix: sensor.xjtd_drive_                            # drive entities: <prefix><n>_status / <prefix><n>_temperature
+drive_alert_prefix: binary_sensor.xjtd_drive_               # alerts: <prefix><n>_exceeded_max_bad_sectors / _below_min_remaining_life
+drive_count: 8                                             # number of drive bays (0 hides the drive grid)
+```
+
+**Entity options:**
+
+| Option | Domain | Description |
+| --- | --- | --- |
+| `volume_used_sensor` | `sensor` | Volume usage (%). Drives the header percentage, the progress bar colour (green < 80 %, amber ≥ 80 %, red ≥ 90 %) and the volume block |
+| `volume_used_space_sensor` / `volume_total_size_sensor` | `sensor` | Used / total space shown as `16.66 / 57.54 TB` in the volume block |
+| `volume_status_sensor` | `sensor` | Volume status; `normal` is healthy, any other value turns the card amber with `存储卷 …` in the status line |
+| `cpu_sensor` | `sensor` | CPU utilization (%) – tile turns amber ≥ 70 %, red ≥ 90 % |
+| `memory_sensor` | `sensor` | Memory usage (%) – tile turns amber ≥ 80 %, red ≥ 95 % |
+| `temperature_sensor` | `sensor` | System temperature (°C) – tile turns amber ≥ 45 °C, red ≥ 55 °C |
+| `uptime_sensor` | `sensor` | Last boot timestamp (`device_class: uptime`), rendered as the `已运行 X 天 Y 小时` chip |
+| `download_sensor` / `upload_sensor` | `sensor` | Throughput (kB/s, converted from B/s or MB/s units automatically). The tile shows the download rate and the label shows upload, e.g. `↓ 1.7K` / `网络 ↑0.9K` |
+| `fan_mode_entity` | `select` | Fan speed mode; buttons are built from the entity's `options` and accept `quiet` / `cool` / `full_speed` (also Chinese `静音` / `冷却` / `全速`) |
+| `drive_prefix` | text | Prefix for the drive sensors: `<prefix><n>_status` and `<prefix><n>_temperature`. Empty hides the drive chips and greys the bay LEDs |
+| `drive_alert_prefix` | text | Prefix for the drive alert binary sensors: `<prefix><n>_exceeded_max_bad_sectors` and `<prefix><n>_below_min_remaining_life`; `on` marks the bay red |
+| `drive_count` | number | Number of bays / drive chips to show (default 8, 0–16) |
+| `model` | text | Prefix of the status line, e.g. `DS1819+ · 运行正常` |
+
+**Behavior:**
+- **Drive bays**: each tray LED mirrors its drive state — green `normal` / `healthy` / `system_partition`, amber `initializing` / `not_initialized` (or drive temperature ≥ 45 °C), red `crashed` / `degraded` / bad-sector / remaining-life alerts (or ≥ 55 °C), grey when unknown / offline. The same colours drive the eight drive chips (`盘 1`–`盘 8`) with their temperatures.
+- **Fan mode**: clicking a segment calls `select.select_option` with the raw option (`quiet` / `cool` / `full_speed`); the active button follows the entity state and the current mode is repeated on the right of the row.
+- **Status LEDs**: the power-button ring breathes and the LAN LED blinks while the NAS is reachable; both freeze under `prefers-reduced-motion`. The system LED is green when healthy, amber on any volume / drive warning.
+- **Resilient**: when the primary sensors are unavailable the card shows `设备离线`, greys all LEDs and disables the fan buttons; missing optional entities fall back to `--` or hide their section; DOM references are cached and values only written when changed, keeping 1 Hz sensors cheap.
+- **Visual editor**: every entity picker is filtered to the right domains.
+
+**Status text logic:** 设备离线 → `DS1819+ · 存储卷…` (volume status not normal) → `DS1819+ · 磁盘 N… 异常 / 注意` (bad or hot drives) → `DS1819+ · 运行正常` → 未配置.
+
+---
+
 ### prism-creality
 
 A Creality 3D printer card with **CFS (Creality Filament System)** support, glassmorphism design, and full feature parity with prism-bambu. Supports K1, K1C, K1 Max, K1 SE, K2, K2 Plus, Ender 3 V3 series.
